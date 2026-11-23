@@ -9,6 +9,8 @@ knitr::opts_chunk$set(
   comment = "#>",
   out.width = "100%"
 )
+# Parquet files load faster than rds files and contain the same data
+options(nflreadr.prefer = "parquet")
 ```
 
 ## Introduction

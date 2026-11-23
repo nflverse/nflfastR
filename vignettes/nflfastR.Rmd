@@ -11,6 +11,8 @@ knitr::opts_chunk$set(
 future::plan("multisession")
 options(dplyr.summarise.inform = FALSE)
 options(nflreadr.verbose = FALSE)
+# Parquet files load faster than rds files and contain the same data
+options(nflreadr.prefer = "parquet")
 ```
 
 If you are new to R or are having trouble understanding the code in the below sections we highly recommend the **nflfastR beginner's guide** in `vignette("beginners_guide")`.

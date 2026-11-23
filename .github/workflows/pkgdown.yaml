@@ -5,6 +5,18 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+    # Without Netlify previews, a PR build only checks that the site builds,
+    # so skip it when nothing that ends up on the site changed.
+    paths:
+      - "R/**"
+      - "man/**"
+      - "vignettes/**"
+      - "pkgdown/**"
+      - "README.md"
+      - "NEWS.md"
+      - "DESCRIPTION"
+      - "LICENSE.md"
+      - ".github/workflows/pkgdown.yaml"
   release:
     types: [published]
   workflow_dispatch:
@@ -23,21 +35,25 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # setup-r and pak install system libraries with apt. Their recommended
+      # packages (mostly Perl modules of devscripts and docs) aren't needed
+      # here and make the job slow when the Ubuntu mirror is slow.
+      - name: Don't install recommended apt packages
+        run: echo 'APT::Install-Recommends "false";' | sudo tee /etc/apt/apt.conf.d/99-no-recommends
+
       - uses: r-lib/actions/setup-pandoc@v2
 
       - uses: r-lib/actions/setup-r@v2
         with:
           use-public-rspm: true
 
-
+      # All packages the site needs are in `Config/Needs/website`. Only hard
+      # dependencies, so that the extra packages don't bring their Suggests.
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: |
-            r-lib/pkgdown
-            nflverse/fastrmodels
-            nflverse/nflreadr
-            local::.
+          extra-packages: local::.
           needs: website
+          dependencies: '"hard"'
 
       - name: Build site
         run: pkgdown::build_site_github_pages(new_process = FALSE, install = FALSE)
