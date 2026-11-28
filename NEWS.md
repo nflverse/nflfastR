@@ -22,7 +22,7 @@
 - `fixed_drive` no longer starts at 2 in games whose opening kickoff was recovered by the kicking team (an onside kick or a muffed or fumbled return) (#506). Such a recovery always started a new drive, also when the only row before it was the GAME row, which already started drive 1, so drive 1 consisted of the GAME row alone. The opening drive is now drive 1, and all `fixed_drive` and `series` values of these games are one lower. This changes 54 games since 2001.
 - `xyac_median_yardage` is now always a double.
 - nflfastR no longer depends on dplyr, janitor, stringr, tibble and tidyr, and now requires nflreadr >= 1.5.0, curl >= 5.0.0 and rlang >= 1.0.0.
-- New option `nflfastR.verbose`. Set `options(nflfastR.verbose = FALSE)` to turn off progress messages. Warnings are still shown.
+- New option `nflfastR.verbose`. Set `options(nflfastR.verbose = FALSE)` to turn off progress messages, including the download progress of `save_raw_pbp()`. Warnings are still shown.
 - `build_nflfastR_pbp()` is now 5 to 8 times faster with unchanged output.
 - `build_nflfastR_pbp()` gained the argument `add_xyac`. Set it to `FALSE` to skip `add_xyac()`.
 - `build_nflfastR_pbp()` no longer drops games without play stats, e.g. right before kickoff.
