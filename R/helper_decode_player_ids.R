@@ -37,6 +37,16 @@
 #' ))
 #' }
 decode_player_ids <- function(pbp, ..., fast = TRUE) {
+  id_cols <- intersect(
+    c("passer_id", "rusher_id", "receiver_id", "id", "fantasy_id"),
+    names(pbp)
+  )
+  id_cols <- c(id_cols, grep("player_id$", names(pbp), value = TRUE))
+  if (nrow(pbp) == 0 || length(id_cols) == 0) {
+    cli_message("Nothing to do. Return passed data frame.")
+    return(pbp)
+  }
+
   # need newer version of nflreadr to use load_players
   rlang::check_installed("nflreadr (>= 1.3.0)", "to decode player IDs.")
 
@@ -56,17 +66,27 @@ decode_player_ids <- function(pbp, ..., fast = TRUE) {
 
   cli_message("Decode player ids...", .cli_fct = cli::cli_ul)
 
-  players <- nflreadr::load_players()
-
-  id_vector <- players$gsis_id
-  names(id_vector) <- players$esb_id
+  # an empty table if the download failed
+  players <- stats_load_players()
+  has_players <- nrow(players) > 0 &&
+    all(c("gsis_id", "esb_id") %chin% names(players))
+  if (has_players) {
+    id_vector <- players$gsis_id
+    names(id_vector) <- players$esb_id
+  } else {
+    warn_players_not_loaded()
+  }
 
   decode_one <- function(id) {
     # this means it's gsis ID. 30 30 2d 30 30 translates to 00-00
     is_gsis <- stringi::stri_sub(id, 5, 16) == "3030-2d30-30"
     # if it's not gsis, it is likely elias. We drop names to avoid confusion
     is_elias <- nchar(id) == 36
-    elias_id <- unname(id_vector[extract_elias(id, decoder = decode_gsis)])
+    elias_id <- if (has_players) {
+      unname(id_vector[extract_elias(id, decoder = decode_gsis)])
+    } else {
+      id
+    }
     data.table::fcase(
       is.na(id),
       NA_character_,
@@ -80,11 +100,6 @@ decode_player_ids <- function(pbp, ..., fast = TRUE) {
 
   by_ref <- in_pipeline(pbp, ...)
   d <- if (by_ref) pbp else as_pbp_dt(pbp)
-  id_cols <- intersect(
-    c("passer_id", "rusher_id", "receiver_id", "id", "fantasy_id"),
-    names(d)
-  )
-  id_cols <- c(id_cols, grep("player_id$", names(d), value = TRUE))
 
   # The same ids show up many times in many columns, so we decode every unique
   # id only once
@@ -103,6 +118,35 @@ decode_player_ids <- function(pbp, ..., fast = TRUE) {
 
   if (by_ref) d else as_input_type(d, pbp)
 }
+
+# Without the players data, Elias IDs can't be decoded. On CI (e.g. the jobs that
+# publish the pbp) that's an error, because nobody sees a warning there before
+# the data is published.
+warn_players_not_loaded <- function(call = rlang::caller_env()) {
+  msg <- "Can't load the players data with {.fun nflreadr::load_players}."
+  retry <- "Check your internet connection, run \\
+    {.run nflreadr::clear_cache()} and try again."
+  if (is_ci()) {
+    cli::cli_abort(
+      c(
+        msg,
+        "x" = "Player IDs that can only be decoded with it (Elias IDs) would \\
+        stay undecoded. This is an error on CI.",
+        "i" = retry
+      ),
+      call = call
+    )
+  }
+  cli::cli_warn(c(
+    msg,
+    "x" = "Player IDs that can only be decoded with it (Elias IDs) are left \\
+    as they are.",
+    "i" = retry
+  ))
+}
+
+# GitHub Actions and other CI services set the environment variable CI
+is_ci <- function() isTRUE(as.logical(Sys.getenv("CI")))
 
 decode_ids <- function(var) {
   furrr::future_map_chr(var, convert_to_gsis_id)
