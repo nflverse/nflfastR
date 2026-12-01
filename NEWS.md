@@ -36,6 +36,7 @@
 - `calculate_stats()` now fails with a clear error if player information can't be loaded, and checks custom `pbp` for all columns it uses.
 - `calculate_standings()` is now defunct. Please use `nflseedR::nfl_standings()` instead. nflfastR no longer suggests nflseedR. (#510)
 - `calculate_win_probability()` now values overtime rows with the overtime model, so nfl4th can value overtime decisions. These rows need `season` and `ot_possession` (derived from `game_id` and `drive` if present) and get `NA` without them. (#625)
+- `decode_player_ids()` no longer fails if the players data can't be loaded. It warns and leaves the IDs that can only be decoded with it as they are. On CI (environment variable `CI` is `true`) it fails with a clear error instead, so automated jobs don't publish undecoded IDs. It also returns data without rows or player IDs unchanged, so `build_nflfastR_pbp()` no longer fails if no game could be loaded. (#664)
 - `update_db()` is deprecated. Please use `update_pbp_db()` instead.
 - `update_pbp_db()` no longer warns about missing raw data when all missing games could be added.
 
