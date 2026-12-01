@@ -237,7 +237,7 @@ test_that("set patches with a wrong column or value fail", {
   expect_snapshot(patch_set_values(pbp, "2019_01_GB_CHI"), error = TRUE)
 })
 
-test_that("patch files with unknown fields or IDs that aren't numbers fail", {
+test_that("patch files with unknown or repeated fields or IDs that aren't numbers fail", {
   expect_snapshot(
     local_pbp_patches(
       "game_id: 2019_01_GB_CHI; play_id: 12a4; action: set; column: down; from: 1; to: 2; reason: r"
@@ -246,6 +246,13 @@ test_that("patch files with unknown fields or IDs that aren't numbers fail", {
   )
   expect_snapshot(
     local_pbp_patches("game_id: 2019_01_GB_CHI; play: 1; reason: r"),
+    error = TRUE
+  )
+  # two records without an empty line between them
+  expect_snapshot(
+    local_pbp_patches(
+      "game_id: 2019_01_GB_CHI; play_id: 1; action: drop_play; reason: r; game_id: 2019_01_GB_CHI; play_id: 2; action: drop_play; reason: r"
+    ),
     error = TRUE
   )
 })

@@ -69,6 +69,16 @@ read_pbp_patches <- function(
     "reason"
   )
   records <- read.dcf(file)
+  # read.dcf() silently keeps only the last value of a repeated field (#661).
+  # Every field in the file must be one value of records. Lines that start with
+  # whitespace continue a value.
+  n_fields <- sum(grepl("^[^[:space:]#]", readLines(file)))
+  if (n_fields != sum(!is.na(records))) {
+    cli::cli_abort(
+      "A record of the patch file has a field more than once. Is the empty \\
+      line between two records missing?"
+    )
+  }
   unknown <- setdiff(colnames(records), fields)
   if (length(unknown) > 0) {
     cli::cli_abort("Unknown field{?s} {.field {unknown}} in the patch file.")
