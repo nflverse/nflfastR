@@ -393,6 +393,7 @@ add_nflscrapr_mutations <- function(pbp) {
       rush_attempt = d$rush_attempt,
       punt_attempt = d$punt_attempt,
       field_goal_attempt = d$field_goal_attempt,
+      extra_point_attempt = d$extra_point_attempt,
       penalty = d$penalty,
       is_penalty_enforced_between_downs = stringi::stri_detect_fixed(
         d$tmp_desc_lower,
@@ -807,6 +808,7 @@ translate_play_type_nfl <- function(
   rush_attempt,
   punt_attempt,
   field_goal_attempt,
+  extra_point_attempt,
   penalty,
   is_penalty_enforced_between_downs
 ) {
@@ -841,6 +843,12 @@ translate_play_type_nfl <- function(
     "pass",
     x == "PENALTY" & rush_attempt == 1 & is_penalty_enforced_between_downs,
     "run",
+    # in 2003 and 2004, extra points aren't XP_KICK but UNSPECIFIED, or PENALTY
+    # if there was a penalty on the try (#660)
+    x == "PENALTY" &
+      extra_point_attempt == 1 &
+      is_penalty_enforced_between_downs,
+    "extra_point",
     x == "PENALTY",
     "no_play",
     x == "PUNT",
@@ -865,6 +873,8 @@ translate_play_type_nfl <- function(
     "punt",
     x == "UNSPECIFIED" & field_goal_attempt == 1,
     "field_goal",
+    x == "UNSPECIFIED" & extra_point_attempt == 1,
+    "extra_point",
     # most of the remaining UNSPECIFIED plays will be declined penalties
     # from punt or fg formation. These don't really count as play so we define
     # them as no_play
