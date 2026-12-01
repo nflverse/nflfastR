@@ -42,7 +42,7 @@
       Error in `patch_value()`:
       ! Patch of "2019_01_GB_CHI": "two" isn't a valid value of column down (<double>).
 
-# patch files with unknown fields or IDs that aren't numbers fail
+# patch files with unknown or repeated fields or IDs that aren't numbers fail
 
     Code
       local_pbp_patches(
@@ -58,4 +58,13 @@
     Condition
       Error in `read_pbp_patches()`:
       ! Unknown field play in the patch file.
+
+---
+
+    Code
+      local_pbp_patches(
+        "game_id: 2019_01_GB_CHI; play_id: 1; action: drop_play; reason: r; game_id: 2019_01_GB_CHI; play_id: 2; action: drop_play; reason: r")
+    Condition
+      Error in `read_pbp_patches()`:
+      ! A record of the patch file has a field more than once. Is the empty line between two records missing?
 
