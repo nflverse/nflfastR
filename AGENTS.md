@@ -139,6 +139,7 @@ This project uses skills from [posit-dev/skills](https://github.com/posit-dev/sk
 
 - If the user asks you to commit, use markdown in the commit message, and don't line wrap.
 - If the commit fixes an issue, include `Fixes #num.` on its own line.
+- If a change affects the output data (pbp, stats, model output), bump the development version in `DESCRIPTION` (e.g. `6.0.0.9002` to `6.0.0.9003`, with `usethis::use_version("dev")`) in the same PR. The built data store the nflfastR version (attribute `nflfastR_version`), so each version must identify exactly what code built them.
 - Only push when the user explicitly requests it, and run the full test suite (`devtools::test()`) first. Don't push if a test fails, unless the user decides so.
 
 ## Writing
