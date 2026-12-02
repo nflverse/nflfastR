@@ -7,6 +7,146 @@ to: LA
 reason: injury timeout of the defense in a drive of the Rams, the wrong
   posteam splits the drive (#496)
 
+game_id: 2006_15_CLE_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/17/06, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2007_14_IND_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/9/07, 20:23:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2008_03_CLE_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 9/21/08, 16:16:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2008_05_TEN_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 10/5/08, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2008_06_STL_WAS
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 10/12/08, 13:03:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2008_08_OAK_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 10/26/08, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2008_13_DEN_NYJ
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 11/30/08, 16:15:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2008_14_WAS_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/7/08, 20:23:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2008_15_PIT_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/14/08, 16:15:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2008_17_JAX_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/28/08, 16:16:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2009_01_KC_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 9/13/09, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2009_03_CLE_BAL
+action: set
+column: start_time
+from: 9/28/09, 00:13:02
+to: 9/27/09, 13:02:00
+reason: kickoff time on the next day in the raw data, time of the game book (#572)
+
+game_id: 2009_05_CIN_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 10/11/09, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2009_08_DEN_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 11/1/09, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2009_12_PIT_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 11/29/09, 20:30:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2009_14_DET_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/13/09, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2009_15_CHI_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/20/09, 16:15:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2010_03_CLE_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 9/26/10, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2010_05_DEN_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 10/10/10, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2010_09_MIA_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 11/7/10, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
 game_id: 2010_12_CAR_CLE
 play_id: 4226
 action: set
@@ -15,6 +155,62 @@ from: CAR
 to: CLE
 reason: review in a drive of the Browns, the wrong posteam splits the
   drive (#496)
+
+game_id: 2010_12_TB_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 11/28/10, 16:15:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2010_13_PIT_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/5/10, 20:30:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2010_15_NO_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/19/10, 13:03:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2010_17_CIN_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 1/2/11, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2011_01_PIT_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 9/11/11, 13:05:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2011_04_NYJ_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 10/2/11, 20:30:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2011_06_HOU_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 10/16/11, 16:06:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2011_08_ARI_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 10/30/11, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
 
 game_id: 2011_10_DET_CHI
 play_id: 2044
@@ -35,6 +231,20 @@ game_id: 2011_10_DET_CHI
 play_id: 2111
 action: drop_play
 reason: phantom copy of the incomplete pass of play 2077 (#516)
+
+game_id: 2011_11_CIN_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 11/20/11, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2011_12_SF_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 11/24/11, 20:29:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
 
 game_id: 2011_13_DET_NO
 play_id: 786
@@ -96,6 +306,34 @@ action: drop_play
 reason: duplicated touchdown record (one for each team) that counts the
   points twice
 
+game_id: 2011_14_IND_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/11/11, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2011_16_CLE_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/24/11, 13:03:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2012_01_CIN_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 9/10/12, 19:10:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2012_04_CLE_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 9/27/12, 20:30:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
 game_id: 2012_04_NO_GB
 play_id: 1085
 action: set
@@ -104,6 +342,34 @@ from: 03:33
 to: 03:34
 reason: wrong game clock
 
+game_id: 2012_06_DAL_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 10/14/12, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2012_10_OAK_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 11/11/12, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2012_13_PIT_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/2/12, 16:25:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2012_15_DEN_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/16/12, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
 game_id: 2012_16_BUF_MIA
 play_id: 2571
 action: set
@@ -111,6 +377,90 @@ column: time
 from: 08:32
 to: 08:31
 reason: wrong game clock
+
+game_id: 2012_16_NYG_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/23/12, 16:25:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2012_18_IND_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 1/6/13, 13:07:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2013_02_CLE_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 9/15/13, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2013_03_HOU_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 9/22/13, 13:03:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2013_06_GB_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 10/13/13, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2013_12_NYJ_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 11/24/13, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2013_13_PIT_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 11/28/13, 20:31:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2013_14_MIN_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/8/13, 13:03:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2013_16_NE_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 12/22/13, 16:25:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2014_01_CIN_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 9/7/14, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2014_04_CAR_BAL
+action: set
+column: start_time
+from: 12/31/69, 19:00:00
+to: 9/28/14, 13:02:00
+reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2014_07_ATL_BAL
+action: set
+column: start_time
+from: 10/20/14, 00:13:04
+to: 10/19/14, 13:02:00
+reason: kickoff time on the next day in the raw data, time of the game book (#572)
 
 game_id: 2015_01_IND_BUF
 play_id: 1185
