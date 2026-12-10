@@ -30,6 +30,16 @@ test_that("scores are right in games with broken team fields in the raw data", {
     pen$penalty_team,
     data.table::fifelse(in_desc == "JAC", "JAX", in_desc)
   )
+  # and the tacklers of PHI's runs and passes belong to Jacksonville
+  tackled <- jax[
+    jax$posteam %in%
+      "PHI" &
+      jax$play_type %in% c("run", "pass") &
+      jax$interception %in% 0 &
+      jax$fumble %in% 0 &
+      !is.na(jax$solo_tackle_1_team),
+  ]
+  expect_all_equal(tackled$solo_tackle_1_team, "JAX")
   # PHI trailed 28-18 before its last touchdown
   last_td <- jax[jax$touchdown %in% 1 & jax$qtr == 4, ]
   expect_equal(utils::tail(last_td$score_differential, 1), -10)

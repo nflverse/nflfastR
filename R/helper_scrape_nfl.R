@@ -126,7 +126,7 @@ get_pbp_nfl <- function(
     paste0("drive_", clean_names_cached(names(drives)))
   )
 
-  stats <- patch_drop_stats(unnest_play_stats(plays), id)
+  stats <- patch_stat_teams(patch_drop_stats(unnest_play_stats(plays), id), id)
 
   pbp_stats <- tidy_play_stats(stats)
 

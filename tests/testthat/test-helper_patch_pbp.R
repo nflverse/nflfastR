@@ -54,6 +54,10 @@ test_that("the patch file is valid, sorted and without overlaps", {
   )
 })
 
+test_that("the games with play stat teams are those of the file", {
+  expect_setequal(names(play_stat_teams()), play_stat_team_games)
+})
+
 test_that("set patches of the patch file fit the parser", {
   patches <- read_pbp_patches()
   patches <- patches[patches$action == "set"]

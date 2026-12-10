@@ -475,6 +475,7 @@ utils::globalVariables(
     "i.rushing_epa",
     "i.season_type",
     "i.special",
+    "i.team",
     "is_gwfg_attempt",
     "is_timeout",
     "kick_distance",
