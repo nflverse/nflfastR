@@ -318,7 +318,7 @@ check_for_dropped_seasons <- function(game_ids) {
 
 raw_pbp_urls <- function(game_ids) {
   # pattern
-  # https://github.com/nflverse/nflverse-pbp/releases/download/{season}/{game_id}.rds
+  # https://github.com/nflverse/nflverse-pbp/releases/download/raw_pbp_{season}/{game_id}.rds
   file.path(
     "https://github.com/nflverse/nflverse-pbp/releases/download",
     paste0("raw_pbp_", substr(game_ids, 1, 4)),
@@ -475,6 +475,7 @@ utils::globalVariables(
     "i.rushing_epa",
     "i.season_type",
     "i.special",
+    "i.team",
     "is_gwfg_attempt",
     "is_timeout",
     "kick_distance",

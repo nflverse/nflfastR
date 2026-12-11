@@ -66,7 +66,7 @@ playstats_of_game <- function(id, p, stat_ids, dir, skip_local) {
     skip_local = skip_local
   )$data$viewer$gameDetail$plays
   plays <- patch_drop_plays(data.table::as.data.table(plays), id)
-  stats <- patch_drop_stats(unnest_play_stats(plays), id)
+  stats <- patch_stat_teams(patch_drop_stats(unnest_play_stats(plays), id), id)
   out <- data.table::data.table(
     game_id = id,
     play_id = stats$playId,

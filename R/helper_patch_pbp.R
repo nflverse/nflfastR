@@ -26,6 +26,10 @@
 #
 # build_playstats() applies the drop_play and drop_stat patches too, so the
 # play stats of calculate_stats() agree with the pbp.
+#
+# inst/play_stat_teams.csv corrects the teams of the raw play stats of games in
+# which they are wrong (patch_stat_teams()), in both the pbp and the play
+# stats. It isn't part of the patch file because it has thousands of rows.
 
 # All patches of the package, split by game ID. Read once per session.
 # with_pbp_patches() replaces them temporarily.
@@ -163,6 +167,70 @@ patch_drop_stats <- function(stats, id) {
     drop <- drop | hit
   }
   if (any(drop)) stats[!drop] else stats
+}
+
+# The games of inst/play_stat_teams.csv, built by data-raw/play_stat_teams.R:
+# the raw data of the Jacksonville home games of 2001 and 2002 names the away
+# team in every play stat. Listed here, so that the file is only read when one
+# of these games is parsed (a test checks that both agree).
+play_stat_team_games <- c(
+  "2001_01_PIT_JAX",
+  "2001_02_TEN_JAX",
+  "2001_03_CLE_JAX",
+  "2001_06_BUF_JAX",
+  "2001_09_CIN_JAX",
+  "2001_11_BAL_JAX",
+  "2001_12_GB_JAX",
+  "2001_16_KC_JAX",
+  "2002_01_IND_JAX",
+  "2002_04_NYJ_JAX",
+  "2002_05_PHI_JAX",
+  "2002_08_HOU_JAX",
+  "2002_10_WAS_JAX",
+  "2002_13_PIT_JAX",
+  "2002_14_CLE_JAX",
+  "2002_16_TEN_JAX"
+)
+
+# The correct teams of play stats that have the wrong team in the raw data,
+# split by game ID. Read once per session.
+play_stat_teams <- function() {
+  if (is.null(patch_env$stat_teams)) {
+    teams <- data.table::fread(
+      system.file("play_stat_teams.csv", package = "nflfastR"),
+      colClasses = c(
+        game_id = "character",
+        play_id = "numeric",
+        stat_id = "numeric",
+        player_name = "character",
+        team = "character"
+      ),
+      # stats without a player have an empty player_name
+      na.strings = ""
+    )
+    patch_env$stat_teams <- split(teams, by = "game_id", keep.by = FALSE)
+  }
+  patch_env$stat_teams
+}
+
+# Sets the correct teams of the raw play stats of a game (unnest_play_stats())
+# by reference. A stat is identified by play, stat ID and player name (missing
+# for stats without a player, and NA matches NA).
+patch_stat_teams <- function(stats, id) {
+  if (!id %chin% play_stat_team_games) {
+    return(stats)
+  }
+  teams <- play_stat_teams()[[id]]
+  stats[
+    teams,
+    on = c(
+      playId = "play_id",
+      statId = "stat_id",
+      "player.displayName" = "player_name"
+    ),
+    teamAbbr := i.team
+  ]
+  stats
 }
 
 # Columns that don't exist when set patches are applied, with the column to

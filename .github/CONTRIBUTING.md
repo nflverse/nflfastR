@@ -72,6 +72,10 @@ reason: wrong game clock
 
 A patch that doesn't fit the raw data (a missing play or stat, a value other than `from`) warns with class `nflfastR_patch_not_applied` and changes nothing. `build_nflfastR_pbp()` and `fast_scraper()` muffle these warnings, because they are for the maintainers: the weekly check below reports them. A `set` patch of a column that doesn't exist or with a value that can't be converted is an error, and `build_nflfastR_pbp()` skips the game, so the tests check both for the patches in the file.
 
+### Teams of play stats
+
+The raw data of the Jacksonville home games of 2001 and 2002 names the away team in every play stat. The parser derives `posteam` and some team columns from the play text, but the play stats (and the stat columns derived from them, e.g. `solo_tackle_1_team`) need the team of each stat. [`inst/play_stat_teams.csv`](https://github.com/nflverse/nflfastR/blob/master/inst/play_stat_teams.csv) lists the correct team of every stat of these games whose team is wrong, identified by `game_id`, `play_id`, `stat_id` and `player_name`. nflfastR sets these teams before anything is derived from the play stats, in both the play-by-play data and the play stats of `calculate_stats()`. The file is built by [`data-raw/play_stat_teams.R`](https://github.com/nflverse/nflfastR/blob/master/data-raw/play_stat_teams.R), which explains the rules and checks the result against the rosters and the final scores. Don't edit it by hand. nflfastR only reads the file when it parses one of the games in `play_stat_team_games` (`R/helper_patch_pbp.R`), so a new game must be added there too (a test checks that both agree).
+
 ### Checking and cleaning the patches
 
 The raw data and the parser change, so a patch can become unnecessary. `check_pbp_patches()` (internal) checks every patch against the current raw data and parser and lists the patches that

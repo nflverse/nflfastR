@@ -71,11 +71,13 @@ get_pbp_nfl <- function(
   # name the same team on every play: as the possession team, the scoring team
   # and the team of every stat, so the home team's touchdowns went to the
   # visitors. posteam is repaired from the play text (fix_posteams()), the
-  # other team fields like in the games above.
+  # teams of the stats by patch_stat_teams() (inst/play_stat_teams.csv). The
+  # team fields derived from the stats are correct then, only safety_team
+  # (from the scoring team) still needs fix_safety_team(). The heuristics of
+  # fix_bad_games() would get the stat teams wrong again, e.g. the fumble
+  # recovery team on muffed punts.
   pos_teams <- unique(stats::na.omit(plays[["possessionTeam.abbreviation"]]))
-  if (length(pos_teams) == 1) {
-    bad_game <- TRUE
-  }
+  one_posteam_game <- length(pos_teams) == 1
 
   # errors of the raw data that are patched one by one, see
   # inst/pbp_patches.dcf
@@ -126,7 +128,7 @@ get_pbp_nfl <- function(
     paste0("drive_", clean_names_cached(names(drives)))
   )
 
-  stats <- patch_drop_stats(unnest_play_stats(plays), id)
+  stats <- patch_stat_teams(patch_drop_stats(unnest_play_stats(plays), id), id)
 
   pbp_stats <- tidy_play_stats(stats)
 
@@ -254,6 +256,8 @@ get_pbp_nfl <- function(
   # fix for games where home_team == away_team and fields are messed up
   if (bad_game) {
     fix_bad_games(combined)
+  } else if (one_posteam_game) {
+    fix_safety_team(combined)
   }
 
   patch_set_values(combined, id, late = TRUE)
@@ -344,15 +348,7 @@ fix_bad_games <- function(pbp) {
       penalty_team
     )
   ]
-  # a safety goes to the team without the ball
-  pbp[
-    !is.na(safety_team),
-    safety_team := data.table::fifelse(
-      posteam == home_team,
-      away_team,
-      home_team
-    )
-  ]
+  fix_safety_team(pbp)
   # fill in return team. this is before we flip posteam for kickoffs
   pbp[
     !is.na(return_team),
@@ -385,6 +381,19 @@ fix_bad_games <- function(pbp) {
     )
   ]
   pbp[]
+}
+
+# A safety goes to the team without the ball. For games whose raw scoring team
+# is wrong. Changes pbp by reference.
+fix_safety_team <- function(pbp) {
+  pbp[
+    !is.na(safety_team),
+    safety_team := data.table::fifelse(
+      posteam == home_team,
+      away_team,
+      home_team
+    )
+  ]
 }
 
 # Changes pbp by reference
