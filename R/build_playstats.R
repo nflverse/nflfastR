@@ -62,7 +62,7 @@ build_playstats <- function(
 playstats_of_game <- function(id, p, stat_ids, dir, skip_local) {
   plays <- fetch_raw(
     id,
-    dir = if (!skip_local) dir,
+    dir = if (!isTRUE(skip_local)) dir,
     download_missing = TRUE
   )$data$viewer$gameDetail$plays
   plays <- patch_drop_plays(data.table::as.data.table(plays), id)

@@ -17,6 +17,14 @@
       ! Can't load the test model.
       x boom
 
+# fetch_raw reads the local file and errors if it is missing
+
+    Code
+      fetch_raw("2021_02_DAL_LAC", dir = dir)
+    Condition
+      Error in `fetch_raw()`:
+      ! File '<dir>/2021/2021_02_DAL_LAC.rds' doesn't exist!
+
 # cli_message interpolates in the caller and respects verbose
 
     Code

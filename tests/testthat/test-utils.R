@@ -34,6 +34,18 @@ test_that("load_booster names the model and the xgboost versions", {
   expect_null(nflfastR_cache$test_error)
 })
 
+test_that("fetch_raw reads the local file and errors if it is missing", {
+  dir <- withr::local_tempdir()
+  dir.create(file.path(dir, "2021"))
+  saveRDS(list(x = 1), file.path(dir, "2021", "2021_01_DAL_TB.rds"))
+  expect_identical(fetch_raw("2021_01_DAL_TB", dir = dir), list(x = 1))
+  expect_snapshot(
+    fetch_raw("2021_02_DAL_LAC", dir = dir),
+    error = TRUE,
+    transform = \(x) gsub(dir, "<dir>", x, fixed = TRUE)
+  )
+})
+
 test_that("is_valid_game_id checks season, week and teams", {
   expect_identical(
     is_valid_game_id(c(
