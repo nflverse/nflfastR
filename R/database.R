@@ -89,7 +89,10 @@ update_pbp_db <- function(
     )
   }
 
-  rule_header("Update nflverse Play-by-Play Data in Connected Database")
+  print_rule(
+    "Update nflverse Play-by-Play Data in Connected Database",
+    version = TRUE
+  )
 
   # msg_name is the table name used in cli messages. We need it because `name`
   # could be a call to DBI::SQL() or DBI::Id()
@@ -111,7 +114,7 @@ update_pbp_db <- function(
         msg_name = msg_name
       )
     } else {
-      rule_footer("ABORTED")
+      print_rule("ABORTED")
       return(invisible(conn))
     }
   }
@@ -148,7 +151,7 @@ update_pbp_db <- function(
           msg_name = msg_name
         )
       } else {
-        rule_footer("ABORTED")
+        print_rule("ABORTED")
         return(invisible(conn))
       }
     }
@@ -219,7 +222,7 @@ update_pbp_db <- function(
     "Database update completed",
     .cli_fct = cli::cli_alert_success
   )
-  rule_footer("DONE")
+  print_rule("DONE")
 
   invisible(conn)
 }

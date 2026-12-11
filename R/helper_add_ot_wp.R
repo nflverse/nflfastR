@@ -205,17 +205,17 @@ ot_pmf <- function(mu, shape) {
 
 ot_load_boosters <- function() {
   list(
-    out = load_sysdata_booster(
+    out = load_booster(
       "ot_wp_out",
       ot_wp_models$out_raw,
-      ot_wp_models$xgboost_version,
-      "overtime win probability model (drive outcome)"
+      "overtime win probability model (drive outcome)",
+      ot_wp_models$xgboost_version
     ),
-    dur = load_sysdata_booster(
+    dur = load_booster(
       "ot_wp_dur",
       ot_wp_models$dur_raw,
-      ot_wp_models$xgboost_version,
-      "overtime win probability model (drive duration)"
+      "overtime win probability model (drive duration)",
+      ot_wp_models$xgboost_version
     )
   )
 }

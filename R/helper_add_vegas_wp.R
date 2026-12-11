@@ -167,11 +167,11 @@ wp_vegas_offset <- function(x, beta, k) {
 }
 
 wp_vegas_booster <- function(model = wp_vegas_model) {
-  load_sysdata_booster(
+  load_booster(
     "wp_vegas",
     model$trees_raw,
-    model$xgboost_version,
-    "win probability model"
+    "win probability model",
+    model$xgboost_version
   )
 }
 

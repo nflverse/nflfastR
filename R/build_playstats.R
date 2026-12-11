@@ -60,10 +60,10 @@ build_playstats <- function(
 # inst/pbp_patches.dcf), so the play stats agree with the pbp. Plays without
 # stats have no rows.
 playstats_of_game <- function(id, p, stat_ids, dir, skip_local) {
-  plays <- load_raw_game(
+  plays <- fetch_raw(
     id,
-    dir = dir,
-    skip_local = skip_local
+    dir = if (!isTRUE(skip_local)) dir,
+    download_missing = TRUE
   )$data$viewer$gameDetail$plays
   plays <- patch_drop_plays(data.table::as.data.table(plays), id)
   stats <- patch_stat_teams(patch_drop_stats(unnest_play_stats(plays), id), id)
