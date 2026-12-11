@@ -65,14 +65,14 @@ build_nflfastR_pbp <- function(
     cli::cli_abort("Param {.arg game_ids} is not a valid vector!")
   }
 
-  if (isTRUE(decode) && !is_installed("gsisdecoder")) {
+  if (isTRUE(decode) && !rlang::is_installed("gsisdecoder")) {
     cli::cli_abort(
       "Package {.pkg gsisdecoder} required for decoding. Please install it with {.code install.packages(\"gsisdecoder\")}."
     )
   }
 
   if (isTRUE(rules) && is_verbose()) {
-    rule_header("Build nflfastR Play-by-Play Data")
+    print_rule("Build nflfastR Play-by-Play Data", version = TRUE)
   }
 
   # nflfastR v6 stopped supporting the 1999 and 2000 seasons because of
@@ -110,7 +110,7 @@ build_nflfastR_pbp <- function(
   }
 
   if (isTRUE(rules) && is_verbose()) {
-    rule_footer("DONE")
+    print_rule("DONE")
   }
 
   make_nflverse_data(ret)

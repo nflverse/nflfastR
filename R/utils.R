@@ -13,10 +13,9 @@ cli_message <- function(
     return(invisible())
   }
   # One string, because cli_ul() makes one bullet per element
-  .cli_fct(paste0(my_time(), " | ", paste(msg, collapse = "")), .envir = .envir)
+  time <- strftime(Sys.time(), format = "%H:%M:%S")
+  .cli_fct(paste0(time, " | ", paste(msg, collapse = "")), .envir = .envir)
 }
-
-my_time <- function() strftime(Sys.time(), format = "%H:%M:%S")
 
 # custom mode function from https://stackoverflow.com/questions/2547402/is-there-a-built-in-function-for-finding-the-mode/8189441
 custom_mode <- function(x, na.rm = TRUE) {
@@ -27,25 +26,14 @@ custom_mode <- function(x, na.rm = TRUE) {
   return(ux[which.max(tabulate(match(x, ux)))])
 }
 
-rule_header <- function(x) {
-  print(cli::rule(
-    left = cli::style_bold(x),
-    right = paste("nflfastR version", utils::packageVersion("nflfastR"))
-  ))
-}
-
-rule_footer <- function(x) {
-  print(cli::rule(
-    left = cli::style_bold(x)
-  ))
-}
-
-# read rds that has been pre-fetched
-read_raw_rds <- function(raw) {
-  con <- gzcon(rawConnection(raw))
-  ret <- readRDS(con)
-  on.exit(close(con))
-  ret
+# A rule with the title x, e.g. at the start and end of build_nflfastR_pbp()
+print_rule <- function(x, version = FALSE) {
+  right <- if (version) {
+    paste("nflfastR version", utils::packageVersion("nflfastR"))
+  } else {
+    ""
+  }
+  print(cli::rule(left = cli::style_bold(x), right = right))
 }
 
 # TRUE for each game ID with a plausible season, week and team abbreviations,
@@ -66,36 +54,6 @@ is_valid_game_id <- function(game_ids) {
     seasons &
     substr(game_ids, 6, 7) %chin% sprintf("%02d", 1:22) &
     team_check
-}
-
-# check if a package is installed
-is_installed <- function(pkg) requireNamespace(pkg, quietly = TRUE)
-
-# load raw game files esp. for debugging
-load_raw_game <- function(
-  game_id,
-  dir = getOption("nflfastR.raw_directory", default = NULL),
-  skip_local = FALSE
-) {
-  season <- substr(game_id, 1, 4)
-
-  local_file <- file.path(
-    dir,
-    season,
-    paste0(game_id, ".rds")
-  )
-
-  if (
-    length(local_file) == 1 && file.exists(local_file) && isFALSE(skip_local)
-  ) {
-    # cli::cli_progress_step("Load locally from {.path {local_file}}")
-    raw <- readRDS(local_file)
-  } else {
-    # nflreadr::rds_from_url() turns the list into a data.table
-    raw <- fetch_raw(game_id, dir = NULL)
-  }
-
-  raw
 }
 
 # Identify sessions with sequential future resolving
@@ -142,63 +100,43 @@ str_split_and_extract <- function(string, pattern, i) {
   split_list[, i]
 }
 
-# slightly modified version of purrr::possibly
-please_work <- function(.f, otherwise = data.frame(), quiet = FALSE) {
-  function(...) {
-    tryCatch(
-      expr = .f(...),
-      error = function(e) {
-        if (isFALSE(quiet)) {
-          cli::cli_alert_warning(conditionMessage(e))
-        }
-        otherwise
-      }
-    )
-  }
-}
-
+# The raw data of one game, from the local file in dir (see save_raw_pbp()) or
+# downloaded if dir is NULL. A missing local file is an error, or is downloaded
+# with download_missing = TRUE.
 # THIS IS CALLED FROM INSIDE get_pbp_nfl
 # MODIFY WITH CAUTION
 fetch_raw <- function(
   game_id,
-  dir = getOption("nflfastR.raw_directory", default = NULL)
+  dir = getOption("nflfastR.raw_directory", default = NULL),
+  download_missing = FALSE
 ) {
-  season <- substr(game_id, 1, 4)
-
-  if (is.null(dir)) {
-    to_load <- raw_pbp_urls(game_id)
-
-    fetched <- curl::curl_fetch_memory(to_load)
-
-    if (fetched$status_code == 404 && isTRUE(is_valid_game_id(game_id))) {
-      cli::cli_abort(
-        "The requested GameID {.val {game_id}} is not loaded yet, please try again later!"
-      )
-    } else if (fetched$status_code == 500) {
-      cli::cli_abort(
-        "The data hosting servers are down, please try again later!"
-      )
-    } else if (fetched$status_code == 404) {
-      cli::cli_abort("The requested GameID {.val {game_id}} is invalid!")
+  if (!is.null(dir)) {
+    local_file <- file.path(dir, substr(game_id, 1, 4), paste0(game_id, ".rds"))
+    if (file.exists(local_file)) {
+      return(readRDS(local_file))
     }
-
-    out <- read_raw_rds(fetched$content)
-  } else {
-    # build path to locally stored game files
-    local_file <- file.path(
-      dir,
-      season,
-      paste0(game_id, ".rds")
-    )
-
-    if (!file.exists(local_file)) {
+    if (!download_missing) {
       cli::cli_abort("File {.path {local_file}} doesn't exist!")
     }
-
-    out <- readRDS(local_file)
   }
 
-  out
+  fetched <- curl::curl_fetch_memory(raw_pbp_urls(game_id))
+
+  if (fetched$status_code == 404 && isTRUE(is_valid_game_id(game_id))) {
+    cli::cli_abort(
+      "The requested GameID {.val {game_id}} is not loaded yet, please try again later!"
+    )
+  } else if (fetched$status_code == 500) {
+    cli::cli_abort(
+      "The data hosting servers are down, please try again later!"
+    )
+  } else if (fetched$status_code == 404) {
+    cli::cli_abort("The requested GameID {.val {game_id}} is invalid!")
+  }
+
+  con <- gzcon(rawConnection(fetched$content))
+  on.exit(close(con))
+  readRDS(con)
 }
 
 # Not called inside the package, but needed: devtools::release() calls it and
@@ -218,43 +156,36 @@ release_bullets <- function() {
 # Cache for objects that are expensive to create, e.g. loaded models
 nflfastR_cache <- new.env(parent = emptyenv())
 
+# A model of fastrmodels (stored as raw vectors since fastrmodels v2)
 load_model <- function(name) {
-  key <- paste0("model_", name)
-  if (!is.null(nflfastR_cache[[key]])) {
-    return(nflfastR_cache[[key]])
-  }
-
-  model <- switch(
-    name,
-    "cp" = fastrmodels::cp_model,
-    "wp" = fastrmodels::wp_model,
-    "xyac" = fastrmodels::xyac_model
+  load_booster(
+    paste0("fastrmodels_", name),
+    switch(
+      name,
+      "cp" = fastrmodels::cp_model,
+      "wp" = fastrmodels::wp_model,
+      "xyac" = fastrmodels::xyac_model
+    ),
+    paste("fastrmodels", name, "model")
   )
-
-  # fastrmodels v2 introduced raw model vectors to make sure the models
-  # are compatible with future xgboost versions
-  out <- if (is.raw(model)) {
-    xgboost::xgb.load.raw(model)
-  } else {
-    model
-  }
-  assign(key, out, envir = nflfastR_cache)
-  out
 }
 
-# Loads an xgboost model that is stored as raw vector in R/sysdata.rda and
-# caches it under `key`. `version` is the xgboost version that saved the model
-# and `what` its name in the error message.
-load_sysdata_booster <- function(key, raw, version, what) {
-  key <- paste0("sysdata_", key)
+# Loads an xgboost model that is stored as raw vector and caches it under
+# `key`. raw is only evaluated if the model isn't cached yet. `what` is the
+# name of the model in the error message and `version` the xgboost version
+# that saved it (NULL if unknown).
+load_booster <- function(key, raw, what, version = NULL) {
   if (is.null(nflfastR_cache[[key]])) {
     booster <- tryCatch(
       xgboost::xgb.load.raw(raw),
       error = function(e) {
+        installed <- as.character(utils::packageVersion("xgboost"))
         cli::cli_abort(
           c(
             "Can't load the {what}.",
-            "i" = "It was saved with xgboost {.val {version}} and you have {.val {as.character(utils::packageVersion('xgboost'))}}.",
+            "i" = if (!is.null(version)) {
+              "It was saved with xgboost {.val {version}} and you have {.val {installed}}."
+            },
             "x" = conditionMessage(e)
           ),
           call = NULL
@@ -300,9 +231,9 @@ nflverse_thanks <- function() {
 }
 
 check_for_dropped_seasons <- function(game_ids) {
-  dropped_support <- grep("1999|2000", game_ids, value = TRUE)
-  if (length(dropped_support)) {
-    seasons <- substr(dropped_support, 1, 4) |> unique() |> sort()
+  dropped <- substr(game_ids, 1, 4) %chin% c("1999", "2000")
+  if (any(dropped)) {
+    seasons <- substr(game_ids[dropped], 1, 4) |> unique() |> sort()
     cli::cli_alert_warning(
       "You have supplied game ID(s) of the {seasons} \\
       {cli::qty(length(seasons))}season{?s}. \\
@@ -311,7 +242,7 @@ check_for_dropped_seasons <- function(game_ids) {
       The data is still available for download, however. \\
       Please run {.run nflfastR::load_pbp(c({paste(seasons, collapse = ', ')}))}"
     )
-    game_ids <- game_ids[!game_ids %in% dropped_support]
+    game_ids <- game_ids[!dropped]
   }
   game_ids
 }

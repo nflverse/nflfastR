@@ -53,26 +53,26 @@ update_db <- function(
 ) {
   lifecycle::deprecate_warn("6.1.0", "update_db()", "update_pbp_db()")
 
-  rule_header("Update nflfastR Play-by-Play Database")
+  print_rule("Update nflfastR Play-by-Play Database", version = TRUE)
 
   if (
-    !is_installed("DBI") |
-      (!is_installed("RSQLite") & is.null(db_connection))
+    !rlang::is_installed("DBI") |
+      (!rlang::is_installed("RSQLite") & is.null(db_connection))
   ) {
     cli::cli_abort(
-      "{my_time()} | Packages {.pkg DBI} and {.pkg RSQLite} required for database communication. Please install them."
+      "Packages {.pkg DBI} and {.pkg RSQLite} required for database communication. Please install them."
     )
   }
 
   if (any(force_rebuild == "NEW")) {
     cli::cli_abort(
-      "{my_time()} | The argument {.arg force_rebuild = NEW} is only for internal usage!"
+      "The argument {.arg force_rebuild = NEW} is only for internal usage!"
     )
   }
 
   if (!(is.logical(force_rebuild) | is.numeric(force_rebuild))) {
     cli::cli_abort(
-      "{my_time()} | The argument {.arg force_rebuild} has to be either logical or numeric!"
+      "The argument {.arg force_rebuild} has to be either logical or numeric!"
     )
   }
 
@@ -151,7 +151,7 @@ update_db <- function(
   if (is.null(db_connection)) {
     DBI::dbDisconnect(connection)
   }
-  rule_footer("DONE")
+  print_rule("DONE")
 }
 
 # this is a helper function to build nflfastR database from Scratch

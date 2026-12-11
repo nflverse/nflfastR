@@ -475,9 +475,16 @@ fast_scraper <- function(
 # raw data anymore are for the maintainers (check_pbp_patches()), not the
 # users, so their warnings are muffled.
 load_game <- function(x, p, dir, ...) {
-  plays <- withCallingHandlers(
-    please_work(get_pbp_nfl)(x, dir = dir, ...),
-    nflfastR_patch_not_applied = \(w) invokeRestart("muffleWarning")
+  plays <- tryCatch(
+    withCallingHandlers(
+      get_pbp_nfl(x, dir = dir, ...),
+      nflfastR_patch_not_applied = \(w) invokeRestart("muffleWarning")
+    ),
+    # a game that fails doesn't stop the others
+    error = function(e) {
+      cli::cli_alert_warning(conditionMessage(e))
+      data.frame()
+    }
   )
   p(sprintf("ID=%s", as.character(x)))
   plays

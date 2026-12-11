@@ -115,10 +115,10 @@ xpass_model_features <- c(
 )
 
 xpass_booster <- function() {
-  load_sysdata_booster(
+  load_booster(
     "xpass",
     xpass_model$trees_raw,
-    xpass_model$xgboost_version,
-    "expected pass model"
+    "expected pass model",
+    xpass_model$xgboost_version
   )
 }

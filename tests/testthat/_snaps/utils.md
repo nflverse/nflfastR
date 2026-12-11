@@ -1,11 +1,20 @@
-# load_sysdata_booster names the model and the xgboost versions
+# load_booster names the model and the xgboost versions
 
     Code
-      load_sysdata_booster("test_error", stop("boom"), "0.0.1", "test model")
+      load_booster("test_error", stop("boom"), "test model", "0.0.1")
     Condition
       Error:
       ! Can't load the test model.
       i It was saved with xgboost "0.0.1" and you have "<installed>".
+      x boom
+
+---
+
+    Code
+      load_booster("test_error", stop("boom"), "test model")
+    Condition
+      Error:
+      ! Can't load the test model.
       x boom
 
 # cli_message interpolates in the caller and respects verbose
