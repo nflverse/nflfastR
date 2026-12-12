@@ -1,9 +1,11 @@
 ## Release summary
 
-This is a major release that 
-* adds new functions, 
-* deprecates old functions, and
-* fixes bugs.
+This is a minor release that
+
+* rebuilds the expected points, win probability and expected dropback models,
+* fixes errors of the raw data and bugs,
+* makes deprecated functions defunct, and
+* drops several dependencies.
 
 ## R CMD check results
 
@@ -11,7 +13,7 @@ This is a major release that
 
 ## revdepcheck results
 
-We checked 3 reverse dependencies, comparing R CMD check results across CRAN 
+We checked N reverse dependencies, comparing R CMD check results across CRAN
 and dev versions of this package.
 
  * We saw 0 new problems

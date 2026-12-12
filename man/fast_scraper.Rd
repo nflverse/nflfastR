@@ -389,9 +389,8 @@ information to the output of this function, it is recommended to use
 \code{\link{build_nflfastR_pbp}} instead.
 }
 \details{
-To load valid game_ids please use the package function
-\code{\link{fast_scraper_schedules}} (the function can directly handle the
-output of that function)
+To load valid game_ids please use \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules()}}
+(the function can directly handle the output of that function).
 }
 \examples{
 \donttest{

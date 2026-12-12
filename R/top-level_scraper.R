@@ -14,9 +14,8 @@
 #'   See [save_raw_pbp()] for additional information.
 #' @param ... Additional arguments passed to the scraping functions (for internal use)
 #' @param in_builder If \code{TRUE}, the final message will be suppressed (for usage inside of \code{\link{build_nflfastR_pbp}}).
-#' @details To load valid game_ids please use the package function
-#' \code{\link{fast_scraper_schedules}} (the function can directly handle the
-#' output of that function)
+#' @details To load valid game_ids please use [nflreadr::load_schedules()]
+#' (the function can directly handle the output of that function).
 #' @seealso For information on parallel processing and progress updates please
 #' see [nflfastR].
 #' @seealso [build_nflfastR_pbp()], [save_raw_pbp()]
@@ -495,7 +494,8 @@ load_game <- function(x, p, dir, ...) {
 #' @description
 #' `r lifecycle::badge("deprecated")`
 #'
-#' This function was deprecated. Please use [`nflreadr::load_rosters`].
+#' `fast_scraper_roster()` was deprecated in nflfastR 5.2.0 and will be removed
+#' in a future release. Please use [nflreadr::load_rosters()] instead.
 #'
 #' @details See [`nflreadr::load_rosters`] for details.
 #' @inheritDotParams nflreadr::load_rosters
@@ -505,9 +505,10 @@ load_game <- function(x, p, dir, ...) {
 #' @keywords internal
 #' @examples
 #' \donttest{
-#' # Roster of the 2019 and 2020 seasons
 #' try({# to avoid CRAN test problems
 #' # fast_scraper_roster(2019:2020)
+#' # ->
+#' nflreadr::load_rosters(2019:2020)
 #' })
 #' }
 #' @export
@@ -527,7 +528,9 @@ fast_scraper_roster <- function(...) {
 #' @description
 #' `r lifecycle::badge("deprecated")`
 #'
-#' This function was deprecated. Please use [`nflreadr::load_schedules`].
+#' `fast_scraper_schedules()` was deprecated in nflfastR 5.2.0 and will be
+#' removed in a future release. Please use [nflreadr::load_schedules()]
+#' instead.
 #'
 #' @details See [`nflreadr::load_schedules`] for details.
 #' @inheritDotParams nflreadr::load_schedules
@@ -537,9 +540,10 @@ fast_scraper_roster <- function(...) {
 #' @keywords internal
 #' @examples
 #'\donttest{
-#' # Get schedules for the whole 2015 - 2018 seasons
 #' try({# to avoid CRAN test problems
 #' # fast_scraper_schedules(2015:2018)
+#' # ->
+#' nflreadr::load_schedules(2015:2018)
 #' })
 #' }
 #' @export

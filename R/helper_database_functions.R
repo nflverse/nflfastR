@@ -42,6 +42,7 @@
 #' of or the complete play by play data table within the database (please see details for further information)
 #' @param db_connection A `DBIConnection` object, as returned by
 #' [DBI::dbConnect()] (please see details for further information)
+#' @return Nothing, called for its side effect of updating the database.
 #' @keywords internal
 #' @export
 update_db <- function(

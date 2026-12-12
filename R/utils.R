@@ -201,13 +201,16 @@ my_rhub_check <- function() {
   cli::cli_rule("Please run the following code")
   cli::cli_code(
     lines = c(
-      "plts <- setdiff(",
-      "  # need to query platforms every time because some may have been",
-      "  # deprecated since the last time",
-      "  rhub::rhub_platforms()$name,",
-      "  # don't run on these platforms",
-      "  c('rchk', 'nosuggests', 'valgrind')",
-      ")",
+      "plts <- rhub::rhub_platforms()",
+      "# rhub_platforms() still lists deprecated containers, which fail for",
+      "# unrelated reasons. Keep only those still in r-hub/containers.",
+      "containers <- jsonlite::fromJSON(",
+      "  'https://api.github.com/repos/r-hub/containers/contents/containers'",
+      ")$name",
+      "plts <- plts$name[plts$type == 'os' | plts$name %in% containers]",
+      "# nosuggests: tests need suggested packages; macos: the Intel runner",
+      "# hangs in setup-r; rchk, valgrind: nflfastR has no compiled code",
+      "plts <- setdiff(plts, c('nosuggests', 'macos', 'rchk', 'valgrind'))",
       "rhub::rhub_check(platforms = plts)"
     )
   )
@@ -528,6 +531,7 @@ utils::globalVariables(
     "td_prob",
     "td_team",
     "team",
+    "teamAbbr",
     "team_abbr",
     "team_air_yards",
     "team_play_air_yards",

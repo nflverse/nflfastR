@@ -1,4 +1,24 @@
-# nflfastR (development version)
+# nflfastR 6.1.0
+
+This release rebuilds the expected points, win probability and expected dropback models, fixes many errors of the raw data, and makes `build_nflfastR_pbp()` and `calculate_stats()` much faster. Most variables in the play-by-play data change, so please don't mix data built with nflfastR 6.1.0 with older data.
+
+## Breaking changes and deprecation
+
+- nflfastR no longer depends on dplyr, janitor, stringr, tibble and tidyr, and now requires nflreadr >= 1.5.0, curl >= 5.0.0 and rlang >= 1.0.0. (#639, #640, #641)
+- `build_nflfastR_pbp()` and `fast_scraper()` no longer add the class `data.table` to their output, which was never a data.table.
+- `calculate_standings()` is now defunct. Please use `nflseedR::nfl_standings()` instead. nflfastR no longer suggests nflseedR. (#510)
+- `report()` is now defunct. Please use `nflreadr::nflverse_sitrep()` instead.
+- `update_db()` is deprecated. Please use `update_pbp_db()` instead. (#639)
+
+## Performance
+
+nflfastR now uses data.table instead of dplyr in the parser and in its main functions.
+
+- `build_nflfastR_pbp()` is now 5 to 8 times faster with unchanged output. (#622)
+- `calculate_series_conversion_rates()` is now about 35 times faster. (#634)
+- `calculate_stats()` is now 9 to 30 times faster with unchanged output. (#631)
+
+## Models
 
 - The EP model now values a score by its points net of the expected points of the possession that follows (the other team's kickoff, or the scoring team's free kick after a safety), instead of a fixed 7, 3 and 2. The kickoff spot follows the kickoff rules of the season, a touchdown includes the expected points of the conversion, and an overtime score that ends the game is worth just its points. This changes `ep`, `epa` and all derived variables for all seasons, and the output of `calculate_expected_points()` and the xYAC variables. The changes to `epa` are small: on 312 random games from 2001 to 2026, the average `epa` is unchanged, a play's `epa` moves by 0.13 on average (correlation 0.98 with the old values), and a team's EPA per play in a game by 0.02. `ep` itself is 0.26 lower on average (0.41 since 2024). (#618, #625)
 - Rebuilt the EP model (`ep`, the next score probabilities like `td_prob`, and so `epa`, `success` and everything derived from them). `ep` is now the value of a game state for an average team. Good teams reach the red zone more often and bad teams face more 3rd and longs, so the previous model's `ep` partly reflected who gets to a state. The new model changes smoothly with the yard line, distance and clock instead of in steps, has an era for the seasons since 2022, and overrates 3rd and long and 3rd and 4th downs deep in a team's own end much less. The changes are small: on 312 random games from 2001 to 2026, the average `epa` is unchanged, a play's `epa` moves by 0.08 on average (correlation 0.995 with the previous values), a team's EPA per play in a game by 0.01, and `success` changes on 3% of plays. The next score probabilities are now `NA` on the few plays without a down that aren't kickoffs or conversions. (#644)
@@ -6,41 +26,45 @@
 - Rebuilt the regulation win probability model with the Vegas line (`vegas_wp` and derived variables). It is better calibrated out of sample, changes smoothly with the clock, no longer drops after a touchdown or jumps on punts, and handles the end of each half (field goal range, timeouts, kneel downs, last-second kicks and ties) much better. The changes are small: on the same 312 games, the average `vegas_wp` in regulation is unchanged and a play's `vegas_wp` moves by 1.7 percentage points on average (by less than 3 on 83% of plays). `wp`, which does not use the line, only changes on kickoff and PAT rows. (#561, #625)
 - Completely rebuilt the overtime win probability model (`wp`, `vegas_wp` and derived variables in overtime). It models how the current drive ends, knows the overtime rules and period length of each season, and values a tie as half a win. Overtime plays change much more than regulation plays: `wp` moves by 9 and `vegas_wp` by 11 percentage points on average. `home_wp_post` and `away_wp_post` are now 0.5 after an overtime that ends in a tie. (#617)
 - `wp` and `vegas_wp` now value kickoffs and the possession after a PAT at the receiving team's typical first snap under the kickoff rules of the season, instead of always its own 20 or 25. (#625)
-- Fixed `air_wpa` and `yac_wpa` in regulation, which were essentially unrelated to air yards. The state at the catch point now moves the ball by the air yards, like `air_epa`. (#624, #625)
-- Fixed the overtime possession number, which counted timeouts as a change of possession and gave some made first possession field goals (those after a timeout) a large negative WPA. (#561, #625)
 - Replaced `fastrmodels::fg_model` with a new field goal model built like nfl4th's (nfl4th#63), which no longer understates today's kickers from 45+ yards. It is used in `ep`, `wp` and `vegas_wp`. nflfastR no longer imports mgcv. (#625)
 - Rebuilt the expected dropback model (`xpass` and `pass_oe`). It only uses the game situation and no longer the pregame line, win probability, roof or home field, so `pass_oe` compares a team with the league in the same situation. League-wide `pass_oe` since 2024 is about -0.6 instead of -1.5, and team-season `pass_oe` correlates 0.98 to 0.99 with the old values. Both variables are now also available for 2001 to 2005. (#636)
-- Fixed the score in all Jacksonville home games of 2001 and 2002, where the raw data credit every play to the visitors, and removed two duplicated touchdowns in `2011_13_DET_NO`. (#625)
-- Fixed the teams of the play stats in all Jacksonville home games of 2001 and 2002, where the raw data credit every stat to the visitors. This corrects the team columns derived from the play stats, e.g. `solo_tackle_1_team`, `assist_tackle_1_team`, `fumbled_1_team` and `fumble_recovery_1_team`, and the teams in `calculate_stats()` once the play stats it loads are rebuilt (nflverse/nflverse-pbp#92).
+- Fixed `air_wpa` and `yac_wpa` in regulation, which were essentially unrelated to air yards. The state at the catch point now moves the ball by the air yards, like `air_epa`. (#624, #625)
+- Fixed the overtime possession number, which counted timeouts as a change of possession and gave some made first possession field goals (those after a timeout) a large negative WPA. (#561, #625)
+- `calculate_win_probability()` now values overtime rows with the overtime model, so nfl4th can value overtime decisions. These rows need `season` and `ot_possession` (derived from `game_id` and `drive` if present) and get `NA` without them. (#625)
+
+## Fixes of the raw data
+
 - nflfastR now offers a mechanism to patch single errors of the raw data. A patch can drop a play, drop a play stat or set a value. Patches are applied while a game is parsed, so they also change everything derived from the patched values (e.g. EPA and win probability). Dropped plays and play stats also change `calculate_stats()` (dropped play stats once the play stats it loads are rebuilt), set values don't. See the contributing guide for how to report or add a patch. (#646)
-- Removed eight plays of `2011_13_DET_NO` that the raw data has twice. They also counted twice in `calculate_stats()`, e.g. Drew Brees' line is now 26 of 36 for 342 yards. (#648)
-- Fixed the quarter of 11 plays in five games where the game clock went back during regulation. (#609)
+- Fixed the score and the teams of the play stats in all Jacksonville home games of 2001 and 2002, where the raw data credit every play and every stat to the visitors. The team fix corrects the team columns derived from the play stats, e.g. `solo_tackle_1_team`, `assist_tackle_1_team`, `fumbled_1_team` and `fumble_recovery_1_team`, and the teams in `calculate_stats()` once the play stats it loads are rebuilt (nflverse/nflverse-pbp#92). (#625, #667)
+- Removed the plays that `2011_13_DET_NO` has twice: two touchdowns, which also counted twice in the score (#625), and eight plays whose copies differ slightly (#648). The eight plays also counted twice in `calculate_stats()`, e.g. Drew Brees' line is now 26 of 36 for 342 yards.
 - Removed four plays of `2011_10_DET_CHI` that the raw data invented as copies of real plays with other results, e.g. a sack of Matthew Stafford that never happened. (#516)
+- Fixed the quarter of 11 plays in five games where the game clock went back during regulation. (#609)
 - Fixed the `posteam` of a timeout in `2002_13_STL_PHI` and a review in `2010_12_CAR_CLE`, which split a drive in two and left part of it without a `fixed_drive_result`. (#496)
 - Fixed `start_time` of 50 games from 2006 to 2014 (46 of them Baltimore home games), which had no kickoff time (`12/31/69, 19:00:00`) or a time on the next day (`00:13`). The kickoff times are those of the NFL game books. (#572)
-- `qb_kneel` and `qb_spike` now also find kneel downs and spikes with other wordings: the free text notes of 2001 and 2002 ("Took a knee.", "dropped to one knee", "QB spikes ball", "Spiked ball") and "kneels," (most San Diego home games until 2016). That's 405 more kneel downs and 111 more spikes since 2001. Like all others, they now have the `play_type` `qb_kneel` or `qb_spike`, aren't `rush`, `pass` or `qb_dropback` plays and have no `xpass`, which also changes `ep` and `epa` around kneel downs. `pass` is now 0 on all spikes, as it already was since 2003. Rushing and passing stats don't change. (#603)
+
+## Other play-by-play variables
+
 - `play_type` is now `"extra_point"` for all kicked extra points of 2003 and 2004. They were `"no_play"` because the raw data of these seasons types them as unspecified plays, or as penalties if there was a penalty on the try. This also corrects `special`, `play`, `ep`, `extra_point_prob` and almost always the next score probabilities of these 2,431 tries, and `ep`, `epa` and the win probability variables of a few plays around them. (#660)
-- `series_result` and `fixed_drive_result` are now the last result of the series or drive before the end of the half. When a series or drive ran into the end of the half, they used to be its first result, so a field goal after a kneel down to center the ball was a "QB kneel" series, and a drive that started with a recovered kickoff fumble and ended in a field goal right before the half was a "Turnover" drive. In the published data since 2001 this changes 79 series and 9 drives.
-- `fixed_drive`, `fixed_drive_result` and the series variables no longer create a drive without a result before a kickoff that had to be replayed and was then recovered by the kicking team (#608). The kicking team has the ball after such a recovery, but the kickoff that was reversed by the penalty was still assigned to the receiving team (except before a recovered onside kick if its `kickoff_attempt` was 0 and its description contained the kick), so it became a drive of the receiving team on its own, and all later drives of the game had a `fixed_drive` that was one too high. The reversed kickoff now starts the kicking team's new drive and series together with the recovered kickoff, also before a recovered onside kick, where it used to belong to the kicking team's prior drive. This changes 12 games since 2001.
-- `fixed_drive` no longer starts at 2 in games whose opening kickoff was recovered by the kicking team (an onside kick or a muffed or fumbled return) (#506). Such a recovery always started a new drive, also when the only row before it was the GAME row, which already started drive 1, so drive 1 consisted of the GAME row alone. The opening drive is now drive 1, and all `fixed_drive` and `series` values of these games are one lower. This changes 54 games since 2001.
-- `xyac_median_yardage` is now always a double.
-- nflfastR no longer depends on dplyr, janitor, stringr, tibble and tidyr, and now requires nflreadr >= 1.5.0, curl >= 5.0.0 and rlang >= 1.0.0.
-- New option `nflfastR.verbose`. Set `options(nflfastR.verbose = FALSE)` to turn off progress messages, including the download progress of `save_raw_pbp()`. Warnings are still shown.
-- `build_nflfastR_pbp()` is now 5 to 8 times faster with unchanged output.
-- `build_nflfastR_pbp()` gained the argument `add_xyac`. Set it to `FALSE` to skip `add_xyac()`.
+- `qb_kneel` and `qb_spike` now also find kneel downs and spikes with other wordings: the free text notes of 2001 and 2002 ("Took a knee.", "dropped to one knee", "QB spikes ball", "Spiked ball") and "kneels," (most San Diego home games until 2016). That's 405 more kneel downs and 111 more spikes since 2001. Like all others, they now have the `play_type` `qb_kneel` or `qb_spike`, aren't `rush`, `pass` or `qb_dropback` plays and have no `xpass`, which also changes `ep` and `epa` around kneel downs. `pass` is now 0 on all spikes, as it already was since 2003. Rushing and passing stats don't change. (#603)
+- `series_result` and `fixed_drive_result` are now the last result of the series or drive before the end of the half. When a series or drive ran into the end of the half, they used to be its first result, so a field goal after a kneel down to center the ball was a "QB kneel" series, and a drive that started with a recovered kickoff fumble and ended in a field goal right before the half was a "Turnover" drive. In the published data since 2001 this changes 79 series and 9 drives. (#644)
+- `fixed_drive`, `fixed_drive_result` and the series variables no longer create a drive without a result before a kickoff that had to be replayed and was then recovered by the kicking team. The kicking team has the ball after such a recovery, but the kickoff that was reversed by the penalty was still assigned to the receiving team (except before a recovered onside kick if its `kickoff_attempt` was 0 and its description contained the kick), so it became a drive of the receiving team on its own, and all later drives of the game had a `fixed_drive` that was one too high. The reversed kickoff now starts the kicking team's new drive and series together with the recovered kickoff, also before a recovered onside kick, where it used to belong to the kicking team's prior drive. This changes 12 games since 2001. (#608, #655)
+- `fixed_drive` no longer starts at 2 in games whose opening kickoff was recovered by the kicking team (an onside kick or a muffed or fumbled return). Such a recovery always started a new drive, also when the only row before it was the GAME row, which already started drive 1, so drive 1 consisted of the GAME row alone. The opening drive is now drive 1, and all `fixed_drive` and `series` values of these games are one lower. This changes 54 games since 2001. (#506, #656)
+- `xyac_median_yardage` is now always a double. (#621)
+
+## Other improvements
+
+- New option `nflfastR.verbose`. Set `options(nflfastR.verbose = FALSE)` to turn off progress messages, including the download progress of `save_raw_pbp()`. Warnings are still shown. (#622)
+- `build_nflfastR_pbp()` gained the argument `add_xyac`. Set it to `FALSE` to skip `add_xyac()`. (#622)
 - `build_nflfastR_pbp()` no longer drops games without play stats, e.g. right before kickoff.
-- `build_nflfastR_pbp()` and `fast_scraper()` no longer add the class `data.table` to their output, which was never a data.table.
-- `build_nflfastR_pbp()` and `fast_scraper()` no longer hide all warnings of the build.
-- `build_nflfastR_pbp()` and `fast_scraper()` now fail with a clear error if the schedules can't be loaded or don't have a game. Before, a failed download led to an unrelated error in a later step, and a game missing from the schedules got missing game data (e.g. `roof` and `spread_line`) without a warning.
+- `build_nflfastR_pbp()` and `fast_scraper()` no longer hide all warnings of the build. (#649)
+- `build_nflfastR_pbp()` and `fast_scraper()` now fail with a clear error if the schedules can't be loaded or don't have a game. Before, a failed download led to an unrelated error in a later step, and a game missing from the schedules got missing game data (e.g. `roof` and `spread_line`) without a warning. (#649)
 - `calculate_expected_points()` no longer drops unrelated columns, replaces existing `ep` columns instead of duplicating them, and returns the type of its input.
-- `calculate_series_conversion_rates()` is now about 35 times faster and fails with a clear error if `pbp` is missing a required column.
-- `calculate_stats()` is now 9 to 30 times faster with unchanged output.
+- `calculate_series_conversion_rates()` now fails with a clear error if `pbp` is missing a required column. (#634)
 - `calculate_stats()` now fails with a clear error if player information can't be loaded, and checks custom `pbp` for all columns it uses.
-- `calculate_standings()` is now defunct. Please use `nflseedR::nfl_standings()` instead. nflfastR no longer suggests nflseedR. (#510)
-- `calculate_win_probability()` now values overtime rows with the overtime model, so nfl4th can value overtime decisions. These rows need `season` and `ot_possession` (derived from `game_id` and `drive` if present) and get `NA` without them. (#625)
 - `decode_player_ids()` no longer fails if the players data can't be loaded. It warns and leaves the IDs that can only be decoded with it as they are. On CI (environment variable `CI` is `true`) it fails with a clear error instead, so automated jobs don't publish undecoded IDs. It also returns data without rows or player IDs unchanged, so `build_nflfastR_pbp()` no longer fails if no game could be loaded. (#664)
-- `update_db()` is deprecated. Please use `update_pbp_db()` instead.
-- `update_pbp_db()` no longer warns about missing raw data when all missing games could be added.
+- `update_pbp_db()` no longer warns about missing raw data when all missing games could be added. (#642)
+
+Thank you to &#x0040;aidanvyas, &#x0040;francojoshua, &#x0040;guga31bb, &#x0040;ian-weaver, &#x0040;IMLOwl, &#x0040;JoeMarino2021, &#x0040;kcTodd, &#x0040;mrcaseb, &#x0040;NikBhagFF, &#x0040;QBLResearchLab1, and &#x0040;TheMathNinja for their questions, feedback, and contributions towards this release.
 
 # nflfastR 6.0.0
 

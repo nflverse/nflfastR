@@ -23,16 +23,18 @@ A tibble of season-level roster data.
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 
-This function was deprecated. Please use \code{\link[nflreadr:load_rosters]{nflreadr::load_rosters}}.
+\code{fast_scraper_roster()} was deprecated in nflfastR 5.2.0 and will be removed
+in a future release. Please use \code{\link[nflreadr:load_rosters]{nflreadr::load_rosters()}} instead.
 }
 \details{
 See \code{\link[nflreadr:load_rosters]{nflreadr::load_rosters}} for details.
 }
 \examples{
 \donttest{
-# Roster of the 2019 and 2020 seasons
 try({# to avoid CRAN test problems
 # fast_scraper_roster(2019:2020)
+# ->
+nflreadr::load_rosters(2019:2020)
 })
 }
 }

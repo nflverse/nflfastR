@@ -50,7 +50,7 @@ Please see either the documentation of each function or
 to learn about the output.
 }
 \details{
-To load valid game_ids please use the package function \code{\link[=fast_scraper_schedules]{fast_scraper_schedules()}}.
+To load valid game_ids please use the function \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules()}}.
 }
 \examples{
 \donttest{
