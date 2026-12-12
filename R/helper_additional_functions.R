@@ -479,6 +479,8 @@ team_name_fn <- function(var) {
 #' @details Add the variable 'qb_epa', which gives QB credit for EPA for up to the point where
 #' a receiver lost a fumble after a completed catch and makes EPA work more
 #' like passing yards on plays with fumbles
+#' @return The input data frame of the parameter `pbp` with the added
+#'   column `qb_epa`.
 #' @export
 add_qb_epa <- function(pbp, ...) {
   if (nrow(pbp) == 0) {

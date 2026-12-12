@@ -11,6 +11,10 @@ add_qb_epa(pbp, ...)
 
 \item{...}{Additional arguments passed to a message function (for internal use).}
 }
+\value{
+The input data frame of the parameter \code{pbp} with the added
+column \code{qb_epa}.
+}
 \description{
 Compute QB epa
 }
