@@ -7,37 +7,14 @@
 fast_scraper_roster(...)
 }
 \arguments{
-\item{...}{
-  Arguments passed on to \code{\link[nflreadr:load_rosters]{nflreadr::load_rosters}}
-  \describe{
-    \item{\code{seasons}}{a numeric vector of seasons to return, defaults to returning
-this year's data if it is March or later. If set to \code{TRUE}, will return all available data.
-Data available back to 1920.}
-    \item{\code{file_type}}{One of \code{c("rds", "csv", "parquet")}. Can also be set globally with
-\code{options(nflreadr.prefer)}}
-  }}
+\item{...}{Defunct.}
 }
 \value{
-A tibble of season-level roster data.
+Nothing. The function is defunct.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}}
 
-This function was deprecated. Please use \code{\link[nflreadr:load_rosters]{nflreadr::load_rosters}}.
-}
-\details{
-See \code{\link[nflreadr:load_rosters]{nflreadr::load_rosters}} for details.
-}
-\examples{
-\donttest{
-# Roster of the 2019 and 2020 seasons
-try({# to avoid CRAN test problems
-# fast_scraper_roster(2019:2020)
-})
-}
-}
-\seealso{
-For information on parallel processing and progress updates please
-see \link{nflfastR}.
+This function is defunct. Please use \code{\link[nflreadr:load_rosters]{nflreadr::load_rosters()}} instead.
 }
 \keyword{internal}

@@ -7,33 +7,14 @@
 fast_scraper_schedules(...)
 }
 \arguments{
-\item{...}{
-  Arguments passed on to \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules}}
-  \describe{
-    \item{\code{seasons}}{a numeric vector of seasons to return, default \code{TRUE} returns all available data.}
-  }}
+\item{...}{Defunct.}
 }
 \value{
-A tibble of game information for past and/or future games.
+Nothing. The function is defunct.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}}
 
-This function was deprecated. Please use \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules}}.
-}
-\details{
-See \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules}} for details.
-}
-\examples{
-\donttest{
-# Get schedules for the whole 2015 - 2018 seasons
-try({# to avoid CRAN test problems
-# fast_scraper_schedules(2015:2018)
-})
-}
-}
-\seealso{
-For information on parallel processing and progress updates please
-see \link{nflfastR}.
+This function is defunct. Please use \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules()}} instead.
 }
 \keyword{internal}

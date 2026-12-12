@@ -493,31 +493,20 @@ load_game <- function(x, p, dir, ...) {
 #' Load Team Rosters for Multiple Seasons
 #'
 #' @description
-#' `r lifecycle::badge("deprecated")`
+#' `r lifecycle::badge("defunct")`
 #'
-#' This function was deprecated. Please use [`nflreadr::load_rosters`].
+#' This function is defunct. Please use [nflreadr::load_rosters()] instead.
 #'
-#' @details See [`nflreadr::load_rosters`] for details.
-#' @inheritDotParams nflreadr::load_rosters
-#' @inherit nflreadr::load_rosters
-#' @seealso For information on parallel processing and progress updates please
-#' see [nflfastR].
+#' @param ... Defunct.
+#' @return Nothing. The function is defunct.
 #' @keywords internal
-#' @examples
-#' \donttest{
-#' # Roster of the 2019 and 2020 seasons
-#' try({# to avoid CRAN test problems
-#' # fast_scraper_roster(2019:2020)
-#' })
-#' }
 #' @export
 fast_scraper_roster <- function(...) {
-  lifecycle::deprecate_warn(
+  lifecycle::deprecate_stop(
     "5.2.0",
     "fast_scraper_roster()",
     "nflreadr::load_rosters()"
   )
-  nflreadr::load_rosters(...)
 }
 
 # schedules ---------------------------------------------------------------
@@ -525,29 +514,18 @@ fast_scraper_roster <- function(...) {
 #' Load NFL Season Schedules
 #'
 #' @description
-#' `r lifecycle::badge("deprecated")`
+#' `r lifecycle::badge("defunct")`
 #'
-#' This function was deprecated. Please use [`nflreadr::load_schedules`].
+#' This function is defunct. Please use [nflreadr::load_schedules()] instead.
 #'
-#' @details See [`nflreadr::load_schedules`] for details.
-#' @inheritDotParams nflreadr::load_schedules
-#' @inherit nflreadr::load_schedules
-#' @seealso For information on parallel processing and progress updates please
-#' see [nflfastR].
+#' @param ... Defunct.
+#' @return Nothing. The function is defunct.
 #' @keywords internal
-#' @examples
-#'\donttest{
-#' # Get schedules for the whole 2015 - 2018 seasons
-#' try({# to avoid CRAN test problems
-#' # fast_scraper_schedules(2015:2018)
-#' })
-#' }
 #' @export
 fast_scraper_schedules <- function(...) {
-  lifecycle::deprecate_warn(
+  lifecycle::deprecate_stop(
     "5.2.0",
     "fast_scraper_schedules()",
     "nflreadr::load_schedules()"
   )
-  nflreadr::load_schedules(...)
 }
