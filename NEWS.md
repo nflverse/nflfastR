@@ -44,6 +44,8 @@
 - `update_db()` is deprecated. Please use `update_pbp_db()` instead.
 - `update_pbp_db()` no longer warns about missing raw data when all missing games could be added.
 
+Thank you to &#x0040;aidanvyas, &#x0040;francojoshua, &#x0040;guga31bb, &#x0040;ian-weaver, &#x0040;IMLOwl, &#x0040;JoeMarino2021, &#x0040;kcTodd, &#x0040;mrcaseb, &#x0040;NikBhagFF, &#x0040;QBLResearchLab1, and &#x0040;TheMathNinja for their questions, feedback, and contributions towards this release.
+
 # nflfastR 6.0.0
 
 ## New
