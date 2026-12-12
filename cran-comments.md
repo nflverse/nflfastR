@@ -1,6 +1,6 @@
 ## Release summary
 
-This is a minor release that
+This is a major release that
 
 * rebuilds the expected points, win probability and expected dropback models,
 * fixes errors of the raw data and bugs,

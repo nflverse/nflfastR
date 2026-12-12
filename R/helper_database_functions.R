@@ -52,7 +52,7 @@ update_db <- function(
   force_rebuild = FALSE,
   db_connection = NULL
 ) {
-  lifecycle::deprecate_warn("6.1.0", "update_db()", "update_pbp_db()")
+  lifecycle::deprecate_warn("7.0.0", "update_db()", "update_pbp_db()")
 
   print_rule("Update nflfastR Play-by-Play Database", version = TRUE)
 

@@ -1,6 +1,6 @@
-# nflfastR 6.1.0
+# nflfastR 7.0.0
 
-This release rebuilds the expected points, win probability and expected dropback models, fixes many errors of the raw data, and makes `build_nflfastR_pbp()` and `calculate_stats()` much faster. Most variables in the play-by-play data change, so please don't mix data built with nflfastR 6.1.0 with older data.
+This release rebuilds the expected points, win probability and expected dropback models, fixes many errors of the raw data, and makes `build_nflfastR_pbp()` and `calculate_stats()` much faster. Most variables in the play-by-play data change, so please don't mix data built with nflfastR 7.0.0 with older data.
 
 ## Breaking changes and deprecation
 
