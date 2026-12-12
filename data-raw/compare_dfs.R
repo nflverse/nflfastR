@@ -79,7 +79,7 @@ id <- "2006_04_JAX_WAS"
 id <- "2019_01_SF_TB"
 id <- "2017_12_JAX_ARI"
 
-ids <- nflfastR::fast_scraper_schedules(2020) |>
+ids <- nflreadr::load_schedules(2020) |>
   dplyr::slice(1:20) |>
   pull(game_id)
 

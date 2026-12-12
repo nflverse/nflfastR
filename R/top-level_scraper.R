@@ -14,9 +14,8 @@
 #'   See [save_raw_pbp()] for additional information.
 #' @param ... Additional arguments passed to the scraping functions (for internal use)
 #' @param in_builder If \code{TRUE}, the final message will be suppressed (for usage inside of \code{\link{build_nflfastR_pbp}}).
-#' @details To load valid game_ids please use the package function
-#' \code{\link{fast_scraper_schedules}} (the function can directly handle the
-#' output of that function)
+#' @details To load valid game_ids please use [nflreadr::load_schedules()]
+#' (the function can directly handle the output of that function).
 #' @seealso For information on parallel processing and progress updates please
 #' see [nflfastR].
 #' @seealso [build_nflfastR_pbp()], [save_raw_pbp()]
@@ -493,20 +492,33 @@ load_game <- function(x, p, dir, ...) {
 #' Load Team Rosters for Multiple Seasons
 #'
 #' @description
-#' `r lifecycle::badge("defunct")`
+#' `r lifecycle::badge("deprecated")`
 #'
-#' This function is defunct. Please use [nflreadr::load_rosters()] instead.
+#' `fast_scraper_roster()` was deprecated in nflfastR 5.2.0 and will be removed
+#' in a future release. Please use [nflreadr::load_rosters()] instead.
 #'
-#' @param ... Defunct.
-#' @return Nothing. The function is defunct.
+#' @details See [`nflreadr::load_rosters`] for details.
+#' @inheritDotParams nflreadr::load_rosters
+#' @inherit nflreadr::load_rosters
+#' @seealso For information on parallel processing and progress updates please
+#' see [nflfastR].
 #' @keywords internal
+#' @examples
+#' \donttest{
+#' try({# to avoid CRAN test problems
+#' # fast_scraper_roster(2019:2020)
+#' # ->
+#' nflreadr::load_rosters(2019:2020)
+#' })
+#' }
 #' @export
 fast_scraper_roster <- function(...) {
-  lifecycle::deprecate_stop(
+  lifecycle::deprecate_warn(
     "5.2.0",
     "fast_scraper_roster()",
     "nflreadr::load_rosters()"
   )
+  nflreadr::load_rosters(...)
 }
 
 # schedules ---------------------------------------------------------------
@@ -514,18 +526,32 @@ fast_scraper_roster <- function(...) {
 #' Load NFL Season Schedules
 #'
 #' @description
-#' `r lifecycle::badge("defunct")`
+#' `r lifecycle::badge("deprecated")`
 #'
-#' This function is defunct. Please use [nflreadr::load_schedules()] instead.
+#' `fast_scraper_schedules()` was deprecated in nflfastR 5.2.0 and will be
+#' removed in a future release. Please use [nflreadr::load_schedules()]
+#' instead.
 #'
-#' @param ... Defunct.
-#' @return Nothing. The function is defunct.
+#' @details See [`nflreadr::load_schedules`] for details.
+#' @inheritDotParams nflreadr::load_schedules
+#' @inherit nflreadr::load_schedules
+#' @seealso For information on parallel processing and progress updates please
+#' see [nflfastR].
 #' @keywords internal
+#' @examples
+#'\donttest{
+#' try({# to avoid CRAN test problems
+#' # fast_scraper_schedules(2015:2018)
+#' # ->
+#' nflreadr::load_schedules(2015:2018)
+#' })
+#' }
 #' @export
 fast_scraper_schedules <- function(...) {
-  lifecycle::deprecate_stop(
+  lifecycle::deprecate_warn(
     "5.2.0",
     "fast_scraper_schedules()",
     "nflreadr::load_schedules()"
   )
+  nflreadr::load_schedules(...)
 }

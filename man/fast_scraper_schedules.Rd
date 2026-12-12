@@ -7,14 +7,36 @@
 fast_scraper_schedules(...)
 }
 \arguments{
-\item{...}{Defunct.}
+\item{...}{
+  Arguments passed on to \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules}}
+  \describe{
+    \item{\code{seasons}}{a numeric vector of seasons to return, default \code{TRUE} returns all available data.}
+  }}
 }
 \value{
-Nothing. The function is defunct.
+A tibble of game information for past and/or future games.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}}
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 
-This function is defunct. Please use \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules()}} instead.
+\code{fast_scraper_schedules()} was deprecated in nflfastR 5.2.0 and will be
+removed in a future release. Please use \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules()}}
+instead.
+}
+\details{
+See \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules}} for details.
+}
+\examples{
+\donttest{
+try({# to avoid CRAN test problems
+# fast_scraper_schedules(2015:2018)
+# ->
+nflreadr::load_schedules(2015:2018)
+})
+}
+}
+\seealso{
+For information on parallel processing and progress updates please
+see \link{nflfastR}.
 }
 \keyword{internal}
