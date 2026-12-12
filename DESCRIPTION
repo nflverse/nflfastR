@@ -32,7 +32,7 @@ Imports:
     progressr (>= 0.6.0),
     rlang (>= 1.0.0),
     stringi,
-    xgboost (>= 1.6)
+    xgboost (>= 3.0.0)
 Suggests: 
     DBI,
     duckdb,

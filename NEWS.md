@@ -4,7 +4,7 @@ This release rebuilds the expected points, win probability and expected dropback
 
 ## Breaking changes and deprecation
 
-- nflfastR no longer depends on dplyr, janitor, stringr, tibble and tidyr, and now requires nflreadr >= 1.5.0, curl >= 5.0.0 and rlang >= 1.0.0. (#639, #640, #641)
+- nflfastR no longer depends on dplyr, janitor, stringr, tibble and tidyr, and now requires nflreadr >= 1.5.0, curl >= 5.0.0, rlang >= 1.0.0 and xgboost >= 3.0.0. (#639, #640, #641)
 - `build_nflfastR_pbp()` and `fast_scraper()` no longer add the class `data.table` to their output, which was never a data.table.
 - `calculate_standings()` is now defunct. Please use `nflseedR::nfl_standings()` instead. nflfastR no longer suggests nflseedR. (#510)
 - `report()` is now defunct. Please use `nflreadr::nflverse_sitrep()` instead.
