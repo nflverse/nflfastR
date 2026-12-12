@@ -10,6 +10,14 @@ This release rebuilds the expected points, win probability and expected dropback
 - `report()` is now defunct. Please use `nflreadr::nflverse_sitrep()` instead.
 - `update_db()` is deprecated. Please use `update_pbp_db()` instead. (#639)
 
+## Performance
+
+nflfastR now uses data.table instead of dplyr in the parser and in its main functions.
+
+- `build_nflfastR_pbp()` is now 5 to 8 times faster with unchanged output. (#622)
+- `calculate_series_conversion_rates()` is now about 35 times faster. (#634)
+- `calculate_stats()` is now 9 to 30 times faster with unchanged output. (#631)
+
 ## Models
 
 - The EP model now values a score by its points net of the expected points of the possession that follows (the other team's kickoff, or the scoring team's free kick after a safety), instead of a fixed 7, 3 and 2. The kickoff spot follows the kickoff rules of the season, a touchdown includes the expected points of the conversion, and an overtime score that ends the game is worth just its points. This changes `ep`, `epa` and all derived variables for all seasons, and the output of `calculate_expected_points()` and the xYAC variables. The changes to `epa` are small: on 312 random games from 2001 to 2026, the average `epa` is unchanged, a play's `epa` moves by 0.13 on average (correlation 0.98 with the old values), and a team's EPA per play in a game by 0.02. `ep` itself is 0.26 lower on average (0.41 since 2024). (#618, #625)
@@ -46,14 +54,12 @@ This release rebuilds the expected points, win probability and expected dropback
 ## Other improvements
 
 - New option `nflfastR.verbose`. Set `options(nflfastR.verbose = FALSE)` to turn off progress messages, including the download progress of `save_raw_pbp()`. Warnings are still shown. (#622)
-- `build_nflfastR_pbp()` is now 5 to 8 times faster with unchanged output. (#622)
 - `build_nflfastR_pbp()` gained the argument `add_xyac`. Set it to `FALSE` to skip `add_xyac()`. (#622)
 - `build_nflfastR_pbp()` no longer drops games without play stats, e.g. right before kickoff.
 - `build_nflfastR_pbp()` and `fast_scraper()` no longer hide all warnings of the build. (#649)
 - `build_nflfastR_pbp()` and `fast_scraper()` now fail with a clear error if the schedules can't be loaded or don't have a game. Before, a failed download led to an unrelated error in a later step, and a game missing from the schedules got missing game data (e.g. `roof` and `spread_line`) without a warning. (#649)
 - `calculate_expected_points()` no longer drops unrelated columns, replaces existing `ep` columns instead of duplicating them, and returns the type of its input.
-- `calculate_series_conversion_rates()` is now about 35 times faster and fails with a clear error if `pbp` is missing a required column. (#634)
-- `calculate_stats()` is now 9 to 30 times faster with unchanged output. (#631)
+- `calculate_series_conversion_rates()` now fails with a clear error if `pbp` is missing a required column. (#634)
 - `calculate_stats()` now fails with a clear error if player information can't be loaded, and checks custom `pbp` for all columns it uses.
 - `decode_player_ids()` no longer fails if the players data can't be loaded. It warns and leaves the IDs that can only be decoded with it as they are. On CI (environment variable `CI` is `true`) it fails with a clear error instead, so automated jobs don't publish undecoded IDs. It also returns data without rows or player IDs unchanged, so `build_nflfastR_pbp()` no longer fails if no game could be loaded. (#664)
 - `update_pbp_db()` no longer warns about missing raw data when all missing games could be added. (#642)
