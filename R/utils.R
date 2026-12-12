@@ -531,6 +531,7 @@ utils::globalVariables(
     "td_prob",
     "td_team",
     "team",
+    "teamAbbr",
     "team_abbr",
     "team_air_yards",
     "team_play_air_yards",
