@@ -235,6 +235,8 @@ my_cpu_time_check <- function() {
       "  args = c('--as-cran', '--run-donttest', '--no-manual'),",
       "  env = c(",
       "    NOT_CRAN = 'false',",
+      "    # run examples guarded by data.table having 2 threads",
+      "    R_DATATABLE_NUM_THREADS = '2',",
       "    OMP_WAIT_POLICY = 'active',",
       "    KMP_BLOCKTIME = 'infinite',",
       "    `_R_CHECK_TEST_TIMING_CPU_TO_ELAPSED_THRESHOLD_` = '2.5',",
