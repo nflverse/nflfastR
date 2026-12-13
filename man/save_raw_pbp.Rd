@@ -45,6 +45,11 @@ This function is intended to help setting this up. It loads raw pbp data
 and saves it in the given directory split by season in subdirectories.
 }
 \examples{
+\dontshow{
+# limit threads in R CMD check (CRAN notes CPU time > 2.5 x elapsed)
+old_dt_threads <- data.table::setDTthreads(2)
+xgboost::xgb.set.config(nthread = 2)
+}
 \donttest{
 # CREATE LOCAL TEMP DIRECTORY
 local_dir <- tempdir()
@@ -54,6 +59,9 @@ save_raw_pbp("2021_20_BUF_KC", dir = local_dir)
 
 # REMOVE THE DIRECTORY
 unlink(file.path(local_dir, 2021))
+}
+\dontshow{
+data.table::setDTthreads(old_dt_threads)
 }
 }
 \seealso{

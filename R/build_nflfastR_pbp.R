@@ -30,6 +30,11 @@
 #' see [nflfastR].
 #' @export
 #' @examples
+#' \dontshow{
+#' # limit threads in R CMD check (CRAN notes CPU time > 2.5 x elapsed)
+#' old_dt_threads <- data.table::setDTthreads(2)
+#' xgboost::xgb.set.config(nthread = 2)
+#' }
 #' \donttest{
 #' # Build nflfastR pbp for the 2018 and 2019 Super Bowls
 #' try({# to avoid CRAN test problems
@@ -48,6 +53,9 @@
 #' # Close open connections for R CMD Check
 #' future::plan("sequential")
 #' }
+#' }
+#' \dontshow{
+#' data.table::setDTthreads(old_dt_threads)
 #' }
 build_nflfastR_pbp <- function(
   game_ids,

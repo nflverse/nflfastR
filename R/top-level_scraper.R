@@ -378,6 +378,11 @@
 #' }
 #' @export
 #' @examples
+#' \dontshow{
+#' # limit threads in R CMD check (CRAN notes CPU time > 2.5 x elapsed)
+#' old_dt_threads <- data.table::setDTthreads(2)
+#' xgboost::xgb.set.config(nthread = 2)
+#' }
 #' \donttest{
 #' # Get pbp data for two games
 #' try({# to avoid CRAN test problems
@@ -397,6 +402,9 @@
 #' # Close open connections for R CMD Check
 #' future::plan("sequential")
 #' }
+#' }
+#' \dontshow{
+#' data.table::setDTthreads(old_dt_threads)
 #' }
 fast_scraper <- function(
   game_ids,
@@ -504,12 +512,20 @@ load_game <- function(x, p, dir, ...) {
 #' see [nflfastR].
 #' @keywords internal
 #' @examples
+#' \dontshow{
+#' # limit threads in R CMD check (CRAN notes CPU time > 2.5 x elapsed)
+#' old_dt_threads <- data.table::setDTthreads(2)
+#' xgboost::xgb.set.config(nthread = 2)
+#' }
 #' \donttest{
 #' try({# to avoid CRAN test problems
 #' # fast_scraper_roster(2019:2020)
 #' # ->
 #' nflreadr::load_rosters(2019:2020)
 #' })
+#' }
+#' \dontshow{
+#' data.table::setDTthreads(old_dt_threads)
 #' }
 #' @export
 fast_scraper_roster <- function(...) {

@@ -46,6 +46,11 @@ A tibble of player/team stats summarized by season/week.
 Compute various NFL stats based off nflverse Play-by-Play data.
 }
 \examples{
+\dontshow{
+# limit threads in R CMD check (CRAN notes CPU time > 2.5 x elapsed)
+old_dt_threads <- data.table::setDTthreads(2)
+xgboost::xgb.set.config(nthread = 2)
+}
 \donttest{
 try({# to avoid CRAN test problems
 stats <- calculate_stats(2023, "season", "player")
@@ -57,6 +62,9 @@ str(
   strict.width = "cut"
 )
 })
+}
+\dontshow{
+data.table::setDTthreads(old_dt_threads)
 }
 }
 \seealso{

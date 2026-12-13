@@ -84,10 +84,18 @@ are always loaded together and written to the database.
 }
 }
 \examples{
+\dontshow{
+# limit threads in R CMD check (CRAN notes CPU time > 2.5 x elapsed)
+old_dt_threads <- data.table::setDTthreads(2)
+xgboost::xgb.set.config(nthread = 2)
+}
 \donttest{
 con <- DBI::dbConnect(duckdb::duckdb())
 try({# to avoid CRAN test problems
 update_pbp_db(con, seasons = 2024)
 })
+}
+\dontshow{
+data.table::setDTthreads(old_dt_threads)
 }
 }
