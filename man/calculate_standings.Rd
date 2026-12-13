@@ -13,6 +13,9 @@ calculate_standings(
 \arguments{
 \item{nflverse_object, tiebreaker_depth, playoff_seeds}{Defunct.}
 }
+\value{
+Nothing. The function is defunct.
+}
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#defunct}{\figure{lifecycle-defunct.svg}{options: alt='[Defunct]'}}}{\strong{[Defunct]}}
 

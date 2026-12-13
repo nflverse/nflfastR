@@ -70,6 +70,11 @@
 #' @export
 #'
 #' @examples
+#' \dontshow{
+#' # limit threads in R CMD check (CRAN notes CPU time > 2.5 x elapsed)
+#' old_dt_threads <- data.table::setDTthreads(2)
+#' xgboost::xgb.set.config(nthread = 2)
+#' }
 #' \donttest{
 #' try({# to avoid CRAN test problems
 #'   pbp <- nflfastR::load_pbp(2021)
@@ -92,6 +97,9 @@
 #'     strict.width = "cut"
 #'   )
 #' })
+#' }
+#' \dontshow{
+#' data.table::setDTthreads(old_dt_threads)
 #' }
 calculate_series_conversion_rates <- function(pbp, weekly = FALSE) {
   if (isTRUE(weekly)) {

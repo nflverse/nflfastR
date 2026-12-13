@@ -19,16 +19,19 @@ A tibble of game information for past and/or future games.
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 
-This function was deprecated. Please use \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules}}.
+\code{fast_scraper_schedules()} was deprecated in nflfastR 5.2.0 and will be
+removed in a future release. Please use \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules()}}
+instead.
 }
 \details{
 See \code{\link[nflreadr:load_schedules]{nflreadr::load_schedules}} for details.
 }
 \examples{
 \donttest{
-# Get schedules for the whole 2015 - 2018 seasons
 try({# to avoid CRAN test problems
 # fast_scraper_schedules(2015:2018)
+# ->
+nflreadr::load_schedules(2015:2018)
 })
 }
 }

@@ -140,13 +140,14 @@ fetch_raw <- function(
 }
 
 # Not called inside the package, but needed: devtools::release() calls it and
-# adds these bullets to the release checklist. my_rhub_check() and
-# nflverse_thanks() are only used from there.
+# adds these bullets to the release checklist. my_rhub_check(),
+# my_cpu_time_check() and nflverse_thanks() are only used from there.
 # jarl-ignore unused_function: called by devtools::release()
 release_bullets <- function() {
   c(
     '`devtools::check_mac_release()`',
     '`nflfastR:::my_rhub_check()`',
+    '`nflfastR:::my_cpu_time_check()`',
     '`pkgdown::check_pkgdown()`',
     '`nflfastR:::nflverse_thanks()`',
     NULL
@@ -201,14 +202,46 @@ my_rhub_check <- function() {
   cli::cli_rule("Please run the following code")
   cli::cli_code(
     lines = c(
-      "plts <- setdiff(",
-      "  # need to query platforms every time because some may have been",
-      "  # deprecated since the last time",
-      "  rhub::rhub_platforms()$name,",
-      "  # don't run on these platforms",
-      "  c('rchk', 'nosuggests', 'valgrind')",
-      ")",
+      "plts <- rhub::rhub_platforms()",
+      "# rhub_platforms() still lists deprecated containers, which fail for",
+      "# unrelated reasons. Keep only those still in r-hub/containers.",
+      "containers <- jsonlite::fromJSON(",
+      "  'https://api.github.com/repos/r-hub/containers/contents/containers'",
+      ")$name",
+      "plts <- plts$name[plts$type == 'os' | plts$name %in% containers]",
+      "# nosuggests: tests need suggested packages; macos: the Intel runner",
+      "# hangs in setup-r; rchk, valgrind: nflfastR has no compiled code",
+      "plts <- setdiff(plts, c('nosuggests', 'macos', 'rchk', 'valgrind'))",
       "rhub::rhub_check(platforms = plts)"
+    )
+  )
+  cli::cli_rule()
+}
+
+# CRAN notes tests and examples whose CPU time is more than 2.5 times their
+# elapsed time. R-hub's runners have too few cores to show it, so this prints
+# a local check that makes idle OpenMP threads spin like on CRAN's many-core
+# machines. data.table and xgboost must be limited to 2 threads in
+# tests/testthat/setup.R and in a \dontshow{} block of long examples.
+my_cpu_time_check <- function() {
+  cli::cli_rule("Please run the following code")
+  cli::cli_code(
+    lines = c(
+      "# xgboost must use OpenMP: the CRAN binary for macOS doesn't. On a Mac:",
+      "# brew install libomp, then install.packages('xgboost', type = 'source')",
+      "pkg <- devtools::build(path = tempdir(), vignettes = FALSE, manual = FALSE)",
+      "rcmdcheck::rcmdcheck(",
+      "  pkg,",
+      "  args = c('--as-cran', '--run-donttest', '--no-manual'),",
+      "  env = c(",
+      "    NOT_CRAN = 'false',",
+      "    OMP_WAIT_POLICY = 'active',",
+      "    KMP_BLOCKTIME = 'infinite',",
+      "    `_R_CHECK_TEST_TIMING_CPU_TO_ELAPSED_THRESHOLD_` = '2.5',",
+      "    `_R_CHECK_EXAMPLE_TIMING_CPU_TO_ELAPSED_THRESHOLD_` = '2.5'",
+      "  )",
+      ")",
+      "# Must show no 'CPU time ... times elapsed time' for tests or examples"
     )
   )
   cli::cli_rule()
@@ -528,6 +561,7 @@ utils::globalVariables(
     "td_prob",
     "td_team",
     "team",
+    "teamAbbr",
     "team_abbr",
     "team_air_yards",
     "team_play_air_yards",

@@ -1,7 +1,7 @@
 Type: Package
 Package: nflfastR
 Title: Functions to Efficiently Access NFL Play by Play Data
-Version: 6.0.0.9004
+Version: 7.0.0
 Authors@R: c(
     person("Sebastian", "Carl", , "mrcaseb@gmail.com", role = "aut"),
     person("Ben", "Baldwin", , "bbaldwin206@gmail.com", role = c("cre", "aut")),
@@ -32,7 +32,7 @@ Imports:
     progressr (>= 0.6.0),
     rlang (>= 1.0.0),
     stringi,
-    xgboost (>= 1.6)
+    xgboost (>= 3.0.0)
 Suggests: 
     DBI,
     duckdb,
@@ -63,4 +63,4 @@ Config/testthat/edition: 3
 Encoding: UTF-8
 LazyData: true
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2

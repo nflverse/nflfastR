@@ -42,6 +42,7 @@
 #' of or the complete play by play data table within the database (please see details for further information)
 #' @param db_connection A `DBIConnection` object, as returned by
 #' [DBI::dbConnect()] (please see details for further information)
+#' @return Nothing, called for its side effect of updating the database.
 #' @keywords internal
 #' @export
 update_db <- function(
@@ -51,7 +52,7 @@ update_db <- function(
   force_rebuild = FALSE,
   db_connection = NULL
 ) {
-  lifecycle::deprecate_warn("6.1.0", "update_db()", "update_pbp_db()")
+  lifecycle::deprecate_warn("7.0.0", "update_db()", "update_pbp_db()")
 
   print_rule("Update nflfastR Play-by-Play Database", version = TRUE)
 

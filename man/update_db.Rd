@@ -26,6 +26,9 @@ of or the complete play by play data table within the database (please see detai
 \item{db_connection}{A \code{DBIConnection} object, as returned by
 \code{\link[DBI:dbConnect]{DBI::dbConnect()}} (please see details for further information)}
 }
+\value{
+Nothing, called for its side effect of updating the database.
+}
 \description{
 \ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 
