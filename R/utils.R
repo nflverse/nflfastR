@@ -442,6 +442,8 @@ utils::globalVariables(
     "i.season_type",
     "i.special",
     "i.team",
+    "i.team_air_yards",
+    "i.team_targets",
     "is_gwfg_attempt",
     "is_timeout",
     "kick_distance",
