@@ -249,11 +249,11 @@
   },
   {
     "variable": "target_share",
-    "description": "The share of targets of the player in all targets of his team. In season summaries, a player with more than one team gets the team he had the most targets for. Available if stat_type = 'player'."
+    "description": "The share of targets of the player in all targets of his team. In season summaries, a player with more than one team gets the team he had the most targets for. NA if the team has none. Available if stat_type = 'player'."
   },
   {
     "variable": "air_yards_share",
-    "description": "The share of receiving_air_yards of the player in all air_yards of his team. In season summaries, a player with more than one team gets the team he had the most targets for. Available if stat_type = 'player'."
+    "description": "The share of receiving_air_yards of the player in all air_yards of his team. In season summaries, a player with more than one team gets the team he had the most targets for. NA if the team has none. Available if stat_type = 'player'."
   },
   {
     "variable": "wopr",

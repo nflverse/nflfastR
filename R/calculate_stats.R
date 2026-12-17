@@ -584,8 +584,15 @@ calculate_stats <- function(
       passing_yards - passing_air_yards_complete,
       passing_yards / passing_air_yards,
       receiving_yards / receiving_air_yards,
-      targets / team_targets,
-      receiving_air_yards / team_air_yards,
+      # NA instead of NaN or Inf if the team has no targets or air yards
+      # (missing in the play stats of early seasons, see #526). fifelse()
+      # keeps them double if no team has any.
+      data.table::fifelse(team_targets != 0, targets / team_targets, NA_real_),
+      data.table::fifelse(
+        team_air_yards != 0,
+        receiving_air_yards / team_air_yards,
+        NA_real_
+      ),
       def_sacks_full + 1 / 2 * def_sacks_half,
       def_sack_yards_full + 1 / 2 * def_sack_yards_half,
       pt_yards - pt_return_yards - pt_touchback * 20L
