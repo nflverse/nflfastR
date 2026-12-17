@@ -210,6 +210,13 @@ calculate_stats <- function(
     by = share_by
   ]
 
+  # Play stats without a player (mostly team stats like first downs, penalties
+  # and timeouts) aren't player stats. Drop them only now, because the team
+  # values above count them. The subset keeps the row order.
+  if (player) {
+    playstats <- playstats[!is.na(player_id)]
+  }
+
   # grp_vctr are the grouping variables
   grp_vctr <- c("season", if (week) "week", if (player) "player_id" else "team")
 

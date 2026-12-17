@@ -1,3 +1,7 @@
+# nflfastR (development version)
+
+- `calculate_stats()` no longer returns player stats without a `player_id`. They summed the play stats without a player (mostly team stats like first downs, penalties and timeouts) of all games of a week or season into a single row, labeled with one game and team. Team stats still count them. (#675)
+
 # nflfastR 7.0.0
 
 This release rebuilds the expected points, win probability and expected dropback models, fixes many errors of the raw data, and makes `build_nflfastR_pbp()` and `calculate_stats()` much faster. Most variables in the play-by-play data change, so please don't mix data built with nflfastR 7.0.0 with older data.
