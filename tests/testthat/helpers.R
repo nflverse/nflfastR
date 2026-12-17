@@ -476,8 +476,11 @@ stats_values_differ <- function(x, y, tolerance) {
   diff <- xor(is.na(x), is.na(y))
   if (is.double(x)) {
     diff <- diff | xor(is.nan(x), is.nan(y))
-    diff[both] <- abs(x[both] - y[both]) >
-      tolerance * pmax(abs(x[both]), abs(y[both]))
+    # infinite values differ unless they are equal
+    diff[both] <- x[both] != y[both]
+    finite <- both & is.finite(x) & is.finite(y)
+    diff[finite] <- abs(x[finite] - y[finite]) >
+      tolerance * pmax(abs(x[finite]), abs(y[finite]))
   } else {
     diff[both] <- x[both] != y[both]
   }
