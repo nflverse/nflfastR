@@ -398,6 +398,10 @@ add_nflscrapr_mutations <- function(pbp) {
       is_penalty_enforced_between_downs = stringi::stri_detect_fixed(
         d$tmp_desc_lower,
         "enforced between downs"
+      ),
+      is_penalty_in_desc = stringi::stri_detect_fixed(
+        d$tmp_desc_lower,
+        "penalty on "
       )
     )
   )
@@ -810,7 +814,8 @@ translate_play_type_nfl <- function(
   field_goal_attempt,
   extra_point_attempt,
   penalty,
-  is_penalty_enforced_between_downs
+  is_penalty_enforced_between_downs,
+  is_penalty_in_desc
 ) {
   # I want the arg name to be descriptive, but I want a short variable name
   # for the code below
@@ -898,6 +903,13 @@ translate_play_type_nfl <- function(
     "punt",
     out == "" & field_goal_attempt == 1,
     "field_goal",
+    # in 2001 and 2002, some plays without play stats miss the play type of
+    # the raw data. Most are declined pre-snap penalties, which are
+    # UNSPECIFIED and thus no_play in later seasons, the rest are notes (#674)
+    out == "" & is_penalty_in_desc,
+    "no_play",
+    out == "",
+    NA_character_,
     qb_spike == 1 & out %chin% c("pass", "run"),
     "qb_spike",
     qb_kneel == 1 & out %chin% c("pass", "run"),
