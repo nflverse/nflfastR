@@ -8,5 +8,5 @@ expected: regression_expected_b71deb38fb.rds
 expected_md5: b71deb38fb11aa1b40618116d5755206
 stats_inputs: regression_stats_inputs_4dbcca1781.rds
 stats_inputs_md5: 4dbcca1781b44f2e19a03a3bdb291f20
-stats_expected: regression_stats_expected_7ea59a1186.rds
-stats_expected_md5: 7ea59a11866ab2bd0a2f5b9f5acf9ca6
+stats_expected: regression_stats_expected_efe7b2b7c3.rds
+stats_expected_md5: efe7b2b7c3e2eba065e81349b9f80ce4

@@ -2,6 +2,7 @@
 
 - `build_nflfastR_pbp()` no longer returns an empty `play_type` on the 27 plays of 2001 and 2002 that miss the play type of the raw data. Declined pre-snap penalties are now `"no_play"` like in later seasons, and notes (injuries, substitutions, empty descriptions) are `NA`. (#674)
 - `calculate_stats()` no longer returns player stats without a `player_id`. They summed the play stats without a player (mostly team stats like first downs, penalties and timeouts) of all games of a week or season into a single row, labeled with one game and team. Team stats still count them. (#675)
+- `calculate_stats()` now computes `target_share`, `air_yards_share` and `wopr` of season summaries of players with more than one team with the totals of the team the player had the most targets for. They previously divided all of the player's targets and air yards by the totals of the team in his first play stats row, which could be a team he barely played for. (#677)
 
 # nflfastR 7.0.0
 

@@ -438,13 +438,14 @@ calculate_stats <- function(
   # - team of player stats: the first team, output as team by week / player.
   #   For team stats, team is a grouping variable.
   # - team_targets and team_air_yards for target_share and air_yards_share
-  #   (computed for team stats as well, where they aren't output).
+  #   of week summaries, where a player has one team, and of team stats,
+  #   where they aren't output. Player season summaries take them below.
+  share_season <- player && !week
   first_cols <- setdiff(
     c(
       if (week) c("season_type", "game_id", "off", "def"),
       "team",
-      "team_targets",
-      "team_air_yards"
+      if (!share_season) c("team_targets", "team_air_yards")
     ),
     grp_vctr
   )
@@ -456,6 +457,37 @@ calculate_stats <- function(
   # both are keyed by the same groups, so the rows match
   stats <- cbind(stats, firsts[, !..grp_vctr])
   rm(firsts)
+
+  # The shares of a player season with more than one team divide by the
+  # totals of the team he had the most targets for. Ties go to the team of
+  # his latest week, then to the first team in alphabetical order, so this
+  # doesn't depend on the row order of the play stats (#677).
+  if (share_season) {
+    share_teams <- playstats[,
+      list(
+        targets = sum(targets),
+        week = max(week),
+        team_targets = data.table::first(team_targets),
+        team_air_yards = data.table::first(team_air_yards)
+      ),
+      by = c(grp_vctr, "team")
+    ]
+    data.table::setorderv(
+      share_teams,
+      c(grp_vctr, "targets", "week", "team"),
+      order = c(rep(1L, length(grp_vctr)), -1L, -1L, 1L)
+    )
+    share_teams <- unique(share_teams, by = grp_vctr)
+    stats[
+      share_teams,
+      on = grp_vctr,
+      c("team_targets", "team_air_yards") := list(
+        i.team_targets,
+        i.team_air_yards
+      )
+    ]
+    rm(share_teams)
+  }
 
   if (week) {
     stats[, opponent_team := data.table::fifelse(team == off, def, off)]
