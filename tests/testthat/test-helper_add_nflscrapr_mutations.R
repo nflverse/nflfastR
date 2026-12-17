@@ -45,3 +45,25 @@ test_that("spikes are found in all their wordings (#603)", {
     c(FALSE, FALSE, FALSE, FALSE, FALSE, NA)
   )
 })
+
+test_that("plays without a raw play type are no_play or NA (#674)", {
+  desc <- c(
+    "(2:00) Penalty on IND-17-H.Smith, Defensive Delay of Game, declined.",
+    "(13:22) Injury to CHI-A.Merritt",
+    "(1:52)"
+  )
+  play_type <- translate_play_type_nfl(
+    rep(NA_character_, 3),
+    qb_spike = 0,
+    qb_kneel = 0,
+    pass_attempt = NA,
+    rush_attempt = NA,
+    punt_attempt = NA,
+    field_goal_attempt = NA,
+    extra_point_attempt = NA,
+    penalty = NA,
+    is_penalty_enforced_between_downs = FALSE,
+    is_penalty_in_desc = grepl("penalty on ", tolower(desc), fixed = TRUE)
+  )
+  expect_identical(play_type, c("no_play", NA, NA))
+})
