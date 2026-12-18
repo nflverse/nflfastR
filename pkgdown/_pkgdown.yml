@@ -53,16 +53,8 @@ navbar:
   type: light
   structure:
     left:  [home, intro, reference, news, articles]
-    right: [search, lightswitch, stats, games, discord, github, more]
+    right: [search, lightswitch, discord, github, nflverse]
   components:
-    games:
-      icon: "fas fa-football-ball fa-lg"
-      href: http://nflgamedata.com/
-      aria-label: Games
-    stats:
-      icon: "fas fa-chart-line fa-lg"
-      href: https://rbsdm.com/stats/
-      aria-label: Stats
     reference:
       text: "Functions"
       href: reference/index.html
@@ -85,30 +77,9 @@ navbar:
         href: https://www.opensourcefootball.com/posts/2020-09-28-nflfastr-ep-wp-and-cp-models/
       - text: Open Source Football
         href: https://www.opensourcefootball.com/
-    more:
-      text: "Packages & More"
-      menu:
-        - text: "nflverse Packages"
-        - text: nflfastR
-          href: https://nflfastr.com
-        - text: nflseedR
-          href: https://nflseedr.com
-        - text: nfl4th
-          href: https://www.nfl4th.com
-        - text: nflreadr
-          href: https://nflreadr.nflverse.com/
-        - text: nflplotR
-          href: https://nflplotr.nflverse.com/
-        - text: nflverse
-          href: https://nflverse.nflverse.com/
-        - text: "Open Source Football"
-          href: https://www.opensourcefootball.com
-        - text: "nflverse Data"
-        - text: nflverse GitHub
-          href: https://github.com/nflverse
-        - text: ffverse
-        - text: "ffverse.com"
-          href: https://www.ffverse.com
+    nflverse:
+      text: "nflverse"
+      href: https://nflverse.com
 reference:
   - title: Main Functions
     contents:
