@@ -113,6 +113,20 @@ s3 <- readxl::read_xlsx(
   ) |>
   mutate(no_scramble_id = paste0(game_id, "_", play_id))
 
+# The charting data has no play_id, so plays are matched by clock, down and
+# distance. If the clock didn't change between two plays, a scramble also
+# matches the other play. These are the plays that aren't the scramble (#683)
+not_scrambles <- c(
+  "2001_03_KC_WAS_1312",
+  "2001_03_TB_MIN_1831",
+  "2001_09_MIN_PHI_780",
+  "2001_12_PHI_KC_103",
+  "2002_20_TEN_OAK_615",
+  "2003_05_DEN_KC_2774",
+  "2004_10_MIN_GB_3597",
+  "2005_09_CIN_BAL_1725"
+)
+
 dat <- bind_rows(
   s2,
   s
@@ -143,7 +157,7 @@ d <- dat |>
     )
   ) |>
   mutate(scramble_id = paste0(game_id, "_", play_id)) |>
-  filter(scramble_id != "2005_09_CIN_BAL_1725") |>
+  filter(!scramble_id %in% not_scrambles) |>
   filter(!scramble_id %in% s3$no_scramble_id)
 
 # number non-matched by season
@@ -154,6 +168,27 @@ d |> filter(is.na(desc)) |> group_by(season) |> summarise(n = n())
 d <- d |>
   filter(!is.na(desc))
 d |> group_by(season) |> summarise(n = n())
+
+# every scramble must match one play only. Not checked before 2001, because the
+# clock of these unsupported seasons is wrong on many plays
+ambiguous <- d |>
+  filter(season >= 2001) |>
+  distinct(
+    game_id,
+    posteam,
+    qtr,
+    down,
+    ydstogo,
+    time,
+    scramble_id
+  ) |>
+  filter(n() > 1, .by = c(game_id, posteam, qtr, down, ydstogo, time))
+if (nrow(ambiguous) > 0) {
+  stop(
+    "Add the plays that aren't scrambles to `not_scrambles`: ",
+    toString(ambiguous$scramble_id)
+  )
+}
 
 scramble_fix <- d$scramble_id
 scramble_fix <- scramble_fix |>

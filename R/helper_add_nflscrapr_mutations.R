@@ -409,6 +409,8 @@ add_nflscrapr_mutations <- function(pbp) {
       )
     )
   )
+  # Scrambles from charting data, needed for qb_dropback
+  d <- fix_scrambles(d)
   # Indicator for QB dropbacks (exclude spikes and kneels):
   data.table::set(
     d,
@@ -668,7 +670,6 @@ add_nflscrapr_mutations <- function(pbp) {
   # drop helper variables
   data.table::set(d, j = "tmp_desc_lower", value = NULL)
 
-  d <- fix_scrambles(d)
   d <- make_model_mutations(d)
 
   cli_message("added nflscrapR variables", .cli_fct = cli::cli_alert_success)
