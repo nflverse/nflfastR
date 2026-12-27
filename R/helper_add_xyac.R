@@ -40,12 +40,10 @@ add_xyac <- function(pbp, ...) {
 
     # Every pass is expanded to one row per possible yac value, so the passes
     # are processed in chunks to limit the memory use of big builds. The
-    # results of a pass don't depend on other passes. Passes at the same time
-    # of the half often lead to the same game states, which predict_ep_probs()
-    # predicts only once per chunk, so the chunks are built in that order.
-    by_time <- order(passes$half_seconds_remaining, passes$index)
-    chunk <- ceiling(seq_along(by_time) / xyac_chunk_size)
-    xyac_vars <- lapply(split(by_time, chunk), function(i) {
+    # results of a pass don't depend on other passes.
+    rows <- seq_along(passes$index)
+    chunk <- ceiling(rows / xyac_chunk_size)
+    xyac_vars <- lapply(split(rows, chunk), function(i) {
       chunk_passes <- lapply(passes, `[`, i)
       summarize_xyac(chunk_passes, predict_yac(chunk_passes))
     })
@@ -364,25 +362,17 @@ prepare_xyac_data <- function(pbp) {
   passes <- make_model_mutations(as.list(pbp))
   passes$index <- seq_len(nrow(pbp))
   valid <- is_valid_pass(passes)
-  # the receiver only matters if the other conditions aren't FALSE
-  receiver_player_name <- apply_where(
-    !(valid %in% FALSE),
-    passes$desc,
-    function(x) {
-      stringi::stri_extract_first_regex(
-        x,
-        paste0(receiver_finder, big_parser)
-      )
-    }
-  )
   passes$pass_middle <- as.numeric(passes$pass_location == "middle")
   passes$air_is_zero <- as.numeric(passes$air_yards == 0)
   passes$distance_to_sticks <- passes$air_yards - passes$ydstogo
   passes$distance_to_goal <- passes$yardline_100 - passes$air_yards
+  rows <- which(valid & passes$distance_to_goal != 0)
   # a valid pass also has an intended receiver
-  rows <- which(
-    valid & !is.na(receiver_player_name) & passes$distance_to_goal != 0
+  has_receiver <- stringi::stri_detect_regex(
+    passes$desc[rows],
+    paste0(receiver_finder, big_parser)
   )
+  rows <- rows[has_receiver %in% TRUE]
   cols <- c(xyac_pass_columns, ep_model_features)
   lapply(passes[intersect(cols, names(passes))], `[`, rows)
 }

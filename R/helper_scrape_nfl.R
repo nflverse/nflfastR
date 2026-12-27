@@ -550,7 +550,8 @@ clean_names <- function(x) {
 # Changes the data.table dt by reference
 empty_strings_to_na <- function(dt) {
   for (col in names(dt)) {
-    x <- dt[[col]]
+    # faster than dt[[col]], which adds up over all columns of all games
+    x <- .subset2(dt, col)
     if (is.character(x)) {
       i <- which(x == "")
       if (length(i) > 0) {
