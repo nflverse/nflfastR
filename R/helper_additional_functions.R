@@ -512,7 +512,13 @@ add_qb_epa <- function(pbp, ...) {
       play_id = f$play_id,
       season = f$season,
       home_team = f$home_team,
-      posteam = f$posteam,
+      # the EP model needs the team with the ball and the location for home field
+      posteam = data.table::fifelse(
+        change == 1,
+        as.character(f[["defteam"]] %||% NA_character_),
+        as.character(f$posteam)
+      ),
+      location = f[["location"]],
       roof = f$roof,
       half_seconds_remaining = data.table::fifelse(
         f$half_seconds_remaining <= 6,

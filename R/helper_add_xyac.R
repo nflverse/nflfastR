@@ -185,13 +185,18 @@ summarize_xyac <- function(passes, preds) {
     per_pass(passes$defteam),
     per_pass(passes$posteam)
   )
+  # neutral site games are treated as away games, like in get_preds_stacked()
+  home <- as.numeric(posteam == per_pass(passes$home_team))
+  if ("location" %chin% names(passes)) {
+    home <- data.table::fifelse(per_pass(passes$location) == "Neutral", 0, home)
+  }
   # The probabilities are also needed for touchdowns, because they decide
   # which passes need the exact free kick value
   ep_probs <- predict_ep_probs(
     season = per_pass(passes$season),
     half_seconds_remaining = half_seconds_remaining,
     yardline_100 = yardline_100,
-    home = data.table::fifelse(posteam == per_pass(passes$home_team), 1, 0),
+    home = home,
     roof = per_pass(passes$roof),
     ydstogo = ydstogo,
     down = down,
