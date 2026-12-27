@@ -116,10 +116,10 @@ There are three possible ways to run code, listed in rough order of desirability
     - Small documentation changes.
     - Internal refactorings.
     - Fixes to bugs introduced in the current dev version.
-- Each bullet should briefly describe the change to the end user and mention the related issue in parentheses.
+- Each bullet should briefly describe the change to the end user and reference the PR that makes the change in parentheses, e.g. `(#688)`.
 - A bullet can consist of multiple sentences but should not contain any newlines (i.e. DO NOT line wrap).
 - If the change is related to a function, put the name of the function early in the bullet.
-- If the change is related to an issue, include the issue number in parentheses.
+- Use the number of the PR, not of the issue it fixes. It is only known once the PR is open, so add it right after opening the PR.
 - Only include a GitHub username if the PR was created by someone who isn't an author.
 - Order bullets alphabetically by function name. Put all bullets that don't mention function names at the beginning.
 
