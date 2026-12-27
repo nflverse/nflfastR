@@ -60,9 +60,12 @@ is_valid_game_id <- function(game_ids) {
 is_sequential <- function() inherits(future::plan(), "sequential")
 
 # take a time string of the format "MM:SS" and convert it to seconds
+# strptime() is slow, so it only parses the distinct times (about 900 a season)
 time_to_seconds <- function(time) {
-  as.numeric(strptime(time, format = "%M:%S")) -
+  distinct <- unique(time)
+  seconds <- as.numeric(strptime(distinct, format = "%M:%S")) -
     as.numeric(strptime("0", format = "%S"))
+  seconds[match(time, distinct)]
 }
 
 # write season pbp to a connected db

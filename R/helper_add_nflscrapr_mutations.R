@@ -164,13 +164,20 @@ add_nflscrapr_mutations <- function(pbp) {
   )
   # find kickoffs with penalty: a play where the next play is a kickoff
   # and the prior play wasn't a safety or PAT
+  # (the regexes only run on the few plays before a kickoff)
   d[,
-    lead_ko := data.table::fifelse(
-      data.table::shift(kickoff_attempt, type = "lead") == 1 &
-        !stringi::stri_detect_regex(
-          tmp_desc_lower,
-          "(injured sf )|(tonight's attendance )|(injury update )|(end quarter)|(timeout)|( captains:)|( captains )|( captians:)|( humidity:)|(note - )|( deferred)|(game start )|( game has been suspended)"
-        ) &
+    lead_ko := as.numeric(
+      data.table::shift(kickoff_attempt, type = "lead") %in% 1
+    ),
+    by = "game_id"
+  ]
+  d[
+    lead_ko == 1,
+    lead_ko := as.numeric(
+      (!stringi::stri_detect_regex(
+        tmp_desc_lower,
+        "(injured sf )|(tonight's attendance )|(injury update )|(end quarter)|(timeout)|( captains:)|( captains )|( captians:)|( humidity:)|(note - )|( deferred)|(game start )|( game has been suspended)"
+      ) &
         !stringi::stri_detect_regex(play_description, "GAME ") &
         !play_description %chin%
           c("GAME", "Two-Minute Warning", "The game has resumed.") &
@@ -179,12 +186,9 @@ add_nflscrapr_mutations <- function(pbp) {
         is.na(field_goal_result) &
         (safety == 0 | is.na(safety)) &
         # because things too messed up before
-        season > 2000,
-      1,
-      0,
-      na = 0
-    ),
-    by = "game_id"
+        season > 2000) %in%
+        TRUE
+    )
   ]
   # we overwrite kickoff_attempt for kickoffs with penalties because
   # those mess with ep/epa/wp/wpa. Since this is inconsistent compared to

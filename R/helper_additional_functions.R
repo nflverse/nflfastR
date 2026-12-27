@@ -84,25 +84,15 @@ clean_pbp <- function(pbp, ...) {
       is.na(rusher) & is.na(passer) & !is.na(rusher_player_name),
       rusher := rusher_player_name
     ]
-    data.table::set(
-      d,
-      j = "receiver",
-      value = stringi::stri_extract_first_regex(
-        d$desc,
-        paste0(receiver_finder, big_parser)
-      )
+    # receiver_finder has 1 group (the jersey number), so the name is the 2nd
+    receiver <- stringi::stri_match_first_regex(
+      d$desc,
+      paste0(receiver_finder, "(", big_parser, ")")
     )
     data.table::set(
       d,
-      j = "receiver_jersey_number",
-      value = stringi::stri_extract_first_regex(
-        stringi::stri_extract_first_regex(
-          d$desc,
-          paste0(receiver_number, big_parser)
-        ),
-        "[:digit:]*"
-      ) |>
-        as.integer()
+      j = c("receiver", "receiver_jersey_number"),
+      value = list(receiver[, 3], as.integer(receiver[, 2]))
     )
     #overwrite all these weird plays messing with the parser
     is_abnormal <- stringi::stri_detect_regex(d$desc, abnormal_play)
@@ -379,14 +369,13 @@ big_parser <- "(?<=)[A-Z][A-z]*+(\\.|\\s)+[A-Z][A-z]*+\\'*\\-*[A-Z]*+[a-z]*+(\\s
 rush_finder <- "(?=\\s*[a-z]*+\\s*((FUMBLES) | (left end)|(left tackle)|(left guard)|(up the middle)|(right guard)|(right tackle)|(right end)))"
 # maybe some spaces and letters, and then pass / sack / scramble
 pass_finder <- "(?=\\s*[a-z]*+\\s*(( pass)|(sack)|(scramble)))"
-# to or for, maybe a jersey number and a dash
-receiver_finder <- "(?<=((to)|(for))\\s[:digit:]{0,2}\\-{0,1})"
+# to or for, maybe a jersey number (a group) and a dash. Not a lookbehind,
+# because that is tried at every position of the description, which is slow
+receiver_finder <- "(?:to|for)\\s([:digit:]{0,2})-?"
 # weird play finder
 abnormal_play <- "(Lateral)|(lateral)|(pitches to)|(Direct snap to)|(New quarterback for)|(Aborted)|(backwards pass)|(Pass back to)|(Flea-flicker)"
 # look for 1-2 numbers before a dash
 number_parser <- "((?<=)[:digit:]{1,2}(-))?"
-# special case for receivers
-receiver_number <- "(?<=((to)|(for))\\s)[:digit:]{0,2}\\-{0,1}"
 
 # Extract a player name and the jersey number in front of it (e.g. "12-T.Brady")
 # with one regex pass. Returns a list with the elements <prefix> and
