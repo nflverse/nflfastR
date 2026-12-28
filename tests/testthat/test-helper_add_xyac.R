@@ -10,3 +10,11 @@ test_that("add_xyac results don't depend on the chunk size", {
   # model can round the last digit differently for different chunks
   expect_equal(add_xyac(pbp), expected)
 })
+
+test_that("missing and omitted locations give the same xYAC", {
+  p <- subset(load_expected_pbp(), !is.na(xyac_epa))
+  p$location <- NA_character_
+  result <- add_xyac(p)
+  p$location <- NULL
+  expect_equal(result$xyac_epa, add_xyac(p)$xyac_epa)
+})

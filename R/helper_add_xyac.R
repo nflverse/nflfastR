@@ -25,6 +25,7 @@ add_xyac <- function(pbp, ...) {
   }
 
   passes <- prepare_xyac_data(d)
+  passes$location <- ep_location(passes[["location"]])
   data.table::set(d, j = drop.cols.xyac, value = NA_real_)
 
   if (length(passes$index) > 0) {
@@ -64,6 +65,12 @@ add_xyac <- function(pbp, ...) {
   }
 
   if (by_ref) d else as_input_type(d, pbp)
+}
+
+# A missing location has the same default as an omitted location column.
+ep_location <- function(location) {
+  if (is.null(location)) return(NULL)
+  data.table::fcoalesce(as.character(location), "Home")
 }
 
 # Number of passes that add_xyac() processes at once
