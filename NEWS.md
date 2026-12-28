@@ -4,7 +4,7 @@
 - `build_nflfastR_pbp()` now sets `qb_dropback` to 1 on all scrambles of the seasons 2001 to 2005. It was 0 on 2,612 scrambles that are only known from charting data. Seven plays of these seasons (four runs of running backs and three pre-snap penalties) are no longer marked as scrambles. (#688)
 - `calculate_stats()` no longer returns player stats without a `player_id`. They summed the play stats without a player (mostly team stats like first downs, penalties and timeouts) of all games of a week or season into a single row, labeled with one game and team. Team stats still count them. (#676)
 - `calculate_stats()` now computes `target_share`, `air_yards_share` and `wopr` of season summaries of players with more than one team with the totals of the team the player had the most targets for. They previously divided all of the player's targets and air yards by the totals of the team in his first play stats row, which could be a team he barely played for. All three are now `NA` instead of `NaN` or `Inf` if the team has no targets or air yards, which are missing in the play stats of early seasons (targets in 2003-2008, air yards mostly before 2006). (#679)
-- `clean_pbp()` now distinguishes Houston receivers David and Duke Johnson by jersey number in 2020. When the full season was processed together, 19 targets for David had Duke's `receiver_id` and `fantasy_id`. (#710)
+- `clean_pbp()` now distinguishes Houston receivers David and Duke Johnson by jersey number in 2020. No. 31 is labeled `Da.Johnson` in `receiver` and `fantasy`. When the full season was processed together, 19 targets for David had Duke's `receiver_id` and `fantasy_id`. (#710)
 
 # nflfastR 7.0.0
 
