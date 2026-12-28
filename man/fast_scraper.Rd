@@ -29,8 +29,8 @@ all passed game_ids containing the following
 detailed information (description partly extracted from nflscrapR):
 \describe{
 \item{play_id}{Numeric play id that when used with game_id and drive provides the unique identifier for a single play.}
-\item{game_id}{Ten digit identifier for NFL game.}
-\item{old_game_id}{Legacy NFL game ID.}
+\item{game_id}{Game identifier in season_week_away_home format.}
+\item{old_game_id}{Legacy ten-digit NFL game ID.}
 \item{home_team}{String abbreviation for the home team.}
 \item{away_team}{String abbreviation for the away team.}
 \item{season_type}{'REG' or 'POST' indicating if the game belongs to regular or post season.}
@@ -328,8 +328,12 @@ Please see the description of \code{lateral_rusher_player_name} for further info
 \item{safety_player_id}{Unique identifier for the player who scored a safety.}
 \item{season}{4 digit number indicating to which season the game belongs to.}
 \item{cp}{Numeric value indicating the probability for a complete pass based on comparable game situations.}
-\item{cpoe}{For a single pass play this is 1 - cp when the pass was completed or 0 - cp when the pass was incomplete. Analyzed for a whole game or season an indicator for the passer how much over or under expectation his completion percentage was.}
-\item{series}{Starts at 1, each new first down increments, numbers shared across both teams NA: kickoffs, extra point/two point conversion attempts, non-plays, no posteam}
+\item{cpoe}{Completion percentage over expected in percentage points,
+computed as \code{100 * (complete_pass - cp)}.}
+\item{series}{Every row has a series number. Both teams share the same
+count, starting at 1 in each game. A new series starts at the beginning
+of each half and overtime, when \code{fixed_drive} changes, or after a first
+down without a touchdown.}
 \item{series_success}{1: scored touchdown, gained enough yards for first down.}
 \item{series_result}{Possible values: First down, Touchdown, Opp touchdown, Field goal, Missed field goal, Safety, Turnover, Punt, Turnover on downs, QB kneel, End of half}
 \item{start_time}{Kickoff time in eastern time zone.}

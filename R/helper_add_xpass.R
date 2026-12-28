@@ -12,7 +12,9 @@
 #' added:
 #' \describe{
 #' \item{xpass}{Probability of dropback scaled from 0 to 1.}
-#' \item{pass_oe}{Dropback percent over expected on a given play scaled from 0 to 100.}
+#' \item{pass_oe}{Dropback rate over expected in percentage points,
+#' computed as `100 * (pass - xpass)`. It is missing when both `pass` and
+#' `rush` are zero.}
 #' }
 #' @export
 add_xpass <- function(pbp, ...) {
