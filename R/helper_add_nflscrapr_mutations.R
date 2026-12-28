@@ -406,7 +406,8 @@ add_nflscrapr_mutations <- function(pbp) {
       is_penalty_in_desc = stringi::stri_detect_fixed(
         d$tmp_desc_lower,
         "penalty on "
-      )
+      ),
+      is_no_play = is_no_play_ruling(d$tmp_desc_lower)
     )
   )
   # Scrambles from charting data, needed for qb_dropback
@@ -809,6 +810,11 @@ is_qb_spike <- function(play_description) {
     )
 }
 
+# A review can reverse an earlier "No Play" in the same description.
+is_no_play_ruling <- function(desc_lower) {
+  stringi::stri_detect_regex(desc_lower, "\\bno play\\b(?!.*\\breversed\\b)")
+}
+
 translate_play_type_nfl <- function(
   play_type_nfl,
   qb_spike,
@@ -820,7 +826,8 @@ translate_play_type_nfl <- function(
   extra_point_attempt,
   penalty,
   is_penalty_enforced_between_downs,
-  is_penalty_in_desc
+  is_penalty_in_desc,
+  is_no_play = rep(FALSE, length(play_type_nfl))
 ) {
   # I want the arg name to be descriptive, but I want a short variable name
   # for the code below
@@ -859,8 +866,6 @@ translate_play_type_nfl <- function(
       extra_point_attempt == 1 &
       is_penalty_enforced_between_downs,
     "extra_point",
-    x == "PENALTY",
-    "no_play",
     x == "PUNT",
     "punt",
     x == "RUSH",
@@ -871,14 +876,23 @@ translate_play_type_nfl <- function(
     "no_play",
     x == "XP_KICK",
     "extra_point",
-    # UNSPECIFIED is a mix of all sorts of weird plays
-    x == "UNSPECIFIED" & penalty == 1,
+    # For ambiguous raw types a nullification can arrive before the
+    # attempt is removed from the play stats.
+    is_no_play,
     "no_play",
-    # the following lines imply penalty == 0 because penalty == 1 triggers above
+    # In 2003 and 2004 the NFL also used PENALTY for punts and field goals.
+    x == "PENALTY" & punt_attempt == 1,
+    "punt",
+    x == "PENALTY" & field_goal_attempt == 1,
+    "field_goal",
+    x == "PENALTY",
+    "no_play",
     x == "UNSPECIFIED" & pass_attempt == 1,
     "pass",
     x == "UNSPECIFIED" & rush_attempt == 1,
     "run",
+    x == "UNSPECIFIED" & penalty == 1,
+    "no_play",
     x == "UNSPECIFIED" & punt_attempt == 1,
     "punt",
     x == "UNSPECIFIED" & field_goal_attempt == 1,
@@ -898,12 +912,12 @@ translate_play_type_nfl <- function(
   # will be an empty string. We try to resolve these as good as we can
   # also need to replace passes and runs that were spikes and kneel downs
   data.table::fcase(
-    out == "" & penalty == 1,
-    "no_play",
     out == "" & pass_attempt == 1,
     "pass",
     out == "" & rush_attempt == 1,
     "run",
+    out == "" & penalty == 1,
+    "no_play",
     out == "" & punt_attempt == 1,
     "punt",
     out == "" & field_goal_attempt == 1,
