@@ -67,3 +67,18 @@ test_that("plays without a raw play type are no_play or NA (#674)", {
   )
   expect_identical(play_type, c("no_play", NA, NA))
 })
+
+test_that("postseason overtime gives each team three timeouts per half", {
+  # Replay four quarters as overtime. Chicago uses one timeout in the
+  # first period and Green Bay uses all three in the second.
+  pbp <- get_pbp_nfl("2019_01_GB_CHI", dir = test_dir)
+  pbp <- add_game_data(pbp, games = readRDS(file.path(test_dir, "games.rds")))
+  pbp$season_type <- "POST"
+  pbp$quarter <- pbp$quarter + 4
+
+  out <- add_nflscrapr_mutations(pbp)
+  first <- !duplicated(out$qtr)
+  expect_equal(out$home_timeouts_remaining[first], c(3, 2, 3, 3))
+  expect_equal(out$away_timeouts_remaining[first], c(3, 3, 3, 2))
+  expect_equal(min(out$away_timeouts_remaining), 0)
+})
