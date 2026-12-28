@@ -79,25 +79,6 @@ add_nflscrapr_mutations <- function(pbp) {
   )
   # If the result was a success, make the yards_gained to be 2:
   d[two_point_conv_result %chin% "success", yards_gained := 2]
-  # Fix yards_gained for plays with laterals
-  passing_differs <- !is.na(d$passing_yards) &
-    d$yards_gained != d$passing_yards &
-    d$penalty == 0
-  rushing_differs <- !is.na(d$rushing_yards) &
-    !is.na(d$lateral_rushing_yards) &
-    d$yards_gained != d$rushing_yards &
-    d$penalty == 0
-  data.table::set(
-    d,
-    j = "yards_gained",
-    value = data.table::fcase(
-      passing_differs,
-      d$passing_yards,
-      rushing_differs,
-      d$rushing_yards + d$lateral_rushing_yards,
-      default = d$yards_gained
-    )
-  )
   # Extract the penalty type (NA for plays without penalty):
   d[
     penalty == 1,
