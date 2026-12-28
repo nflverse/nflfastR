@@ -1,3 +1,19 @@
+game_id: 2001_05_PIT_KC
+play_id: 1851
+action: set
+column: time
+from: 00:32
+to: 00:40
+reason: wrong game clock, a timeout stopped the clock at 0:40
+
+game_id: 2001_05_PIT_KC
+play_id: 1929
+action: set
+column: time
+from: 00:40
+to: 00:32
+reason: wrong game clock, CBS shows 0:32 before the free kick after the safety
+
 game_id: 2002_13_STL_PHI
 play_id: 1981
 action: set
@@ -13,6 +29,14 @@ column: start_time
 from: 12/31/69, 19:00:00
 to: 12/17/06, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2007_02_HOU_CAR
+play_id: 1962
+action: set
+column: time
+from: 01:11
+to: 00:39
+reason: wrong game clock, the clock was stopped until the punt at 0:39
 
 game_id: 2007_06_OAK_SD
 play_id: 1171
