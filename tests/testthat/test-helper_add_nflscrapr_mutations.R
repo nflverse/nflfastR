@@ -46,6 +46,28 @@ test_that("spikes are found in all their wordings (#603)", {
   )
 })
 
+test_that("pass length and location follow the ruling after review", {
+  d <- get_pbp_nfl("2019_01_GB_CHI", dir = test_dir)
+  d <- add_game_data(d, games = readRDS(test_path("games.rds")))
+  i <- which(d$complete_pass == 1)[1:2]
+  ids <- d$play_id[i]
+  descriptions <- c(
+    paste(
+      "A.Rodgers pass incomplete deep right. The play was REVERSED.",
+      "A.Rodgers pass short middle to D.Adams. Initially thrown deep right."
+    ),
+    paste(
+      "M.Trubisky pass short left to T.Cohen. The play was REVERSED.",
+      "M.Trubisky pass to T.Cohen for 5 yards."
+    )
+  )
+  d$play_description[i] <- descriptions
+  plays <- add_nflscrapr_mutations(d)[match(ids, play_id)]
+  expect_identical(plays$pass_length, c("short", "short"))
+  expect_identical(plays$pass_location, c("middle", "left"))
+  expect_identical(plays$desc, descriptions)
+})
+
 test_that("plays without a raw play type are no_play or NA (#674)", {
   desc <- c(
     "(2:00) Penalty on IND-17-H.Smith, Defensive Delay of Game, declined.",

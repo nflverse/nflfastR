@@ -343,14 +343,28 @@ add_nflscrapr_mutations <- function(pbp) {
   # and location (NA for other plays):
   d[
     two_point_attempt == 0 & sack == 0 & pass_attempt == 1,
-    c("pass_length", "pass_location") := list(
-      play_description |>
-        stringi::stri_extract_first_regex("pass (incomplete )?(short|deep)") |>
-        stringi::stri_extract_first_regex("short|deep"),
-      play_description |>
-        stringi::stri_extract_first_regex("(short|deep) (left|middle|right)") |>
-        stringi::stri_extract_first_regex("left|middle|right")
-    )
+    c("pass_length", "pass_location") := {
+      # Use the revised pass description when a review changes the ruling.
+      text <- play_description
+      i <- which(stringi::stri_detect_fixed(text, "REVERSED."))
+      text[i] <- stringi::stri_replace_first_regex(
+        text[i],
+        "^.*REVERSED[.] (?=.*pass (incomplete )?(short|deep) (left|middle|right))",
+        ""
+      )
+      list(
+        text |>
+          stringi::stri_extract_first_regex(
+            "pass (incomplete )?(short|deep)"
+          ) |>
+          stringi::stri_extract_first_regex("short|deep"),
+        text |>
+          stringi::stri_extract_first_regex(
+            "(short|deep) (left|middle|right)"
+          ) |>
+          stringi::stri_extract_first_regex("left|middle|right")
+      )
+    }
   ]
   # Indicator columns for both QB kneels, spikes, scrambles,
   # no huddle, shotgun plays:
