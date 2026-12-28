@@ -69,7 +69,9 @@ add_xyac <- function(pbp, ...) {
 
 # A missing location has the same default as an omitted location column.
 ep_location <- function(location) {
-  if (is.null(location)) return(NULL)
+  if (is.null(location)) {
+    return(NULL)
+  }
   data.table::fcoalesce(as.character(location), "Home")
 }
 
