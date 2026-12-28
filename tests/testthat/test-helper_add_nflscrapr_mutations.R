@@ -75,27 +75,27 @@ test_that("plays that count despite a penalty aren't no_play", {
   raw <- c(
     rep("PENALTY", 2),
     rep("UNSPECIFIED", 2),
-    "FUMBLE_RECOVERED_BY_OPPONENT",
+    rep("FUMBLE_RECOVERED_BY_OPPONENT", 2),
     "PENALTY",
     "UNSPECIFIED",
     "FUMBLE_RECOVERED_BY_OPPONENT"
   )
   play_type <- translate_play_type_nfl(
     raw,
-    qb_spike = rep(0, 8),
-    qb_kneel = rep(0, 8),
-    pass_attempt = c(0, 0, 0, 1, 1, 0, 0, 0),
-    rush_attempt = c(0, 0, 1, 0, 0, 0, 0, 0),
-    punt_attempt = c(1, 0, 0, 0, 0, 0, 0, 0),
-    field_goal_attempt = c(0, 1, 0, 0, 0, 0, 0, 0),
-    extra_point_attempt = rep(0, 8),
-    penalty = rep(1, 8),
-    is_penalty_enforced_between_downs = seq_len(8) == 2,
-    is_penalty_in_desc = c(rep(TRUE, 7), FALSE)
+    qb_spike = rep(0, 9),
+    qb_kneel = rep(0, 9),
+    pass_attempt = c(0, 0, 0, 1, 1, 0, 0, 0, 0),
+    rush_attempt = c(0, 0, 1, 0, 0, 1, 0, 0, 0),
+    punt_attempt = c(1, 0, 0, 0, 0, 0, 0, 0, 0),
+    field_goal_attempt = c(0, 1, 0, 0, 0, 0, 0, 0, 0),
+    extra_point_attempt = rep(0, 9),
+    penalty = rep(1, 9),
+    is_penalty_enforced_between_downs = seq_len(9) == 2,
+    is_penalty_in_desc = c(rep(TRUE, 8), FALSE)
   )
   expect_identical(
     play_type,
-    c("punt", "field_goal", "run", "pass", "pass", rep("no_play", 3))
+    c("punt", "field_goal", "run", "pass", "pass", "run", rep("no_play", 3))
   )
 })
 
@@ -128,7 +128,7 @@ test_that("a no-play ruling takes precedence over stale attempt stats", {
   expect_identical(play_type, c(rep("no_play", 4), "pass"))
 })
 
-test_that("only PENALTY tries enforced between downs get the extra point exception", {
+test_that("only between-downs PENALTY tries get the extra point exception", {
   play_type <- translate_play_type_nfl(
     c("UNSPECIFIED", "PENALTY", "PENALTY"),
     qb_spike = 0,
