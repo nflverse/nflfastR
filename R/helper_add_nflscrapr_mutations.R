@@ -241,12 +241,6 @@ add_nflscrapr_mutations <- function(pbp) {
     ),
     posteam := NA_character_
   ]
-  # Denote whether the home or away team has possession:
-  data.table::set(
-    d,
-    j = "posteam_type",
-    value = data.table::fifelse(d$posteam == d$home_team, "home", "away")
-  )
   # manual posteam adjustments for rare plays with issues related to game
   # delays.
   # 2025_01_CAR_JAX, 1317: Game resumed after weather delay
@@ -258,6 +252,12 @@ add_nflscrapr_mutations <- function(pbp) {
     game_id == "2025_01_CAR_JAX" & play_id %in% c(1282, 1303),
     posteam := NA_character_
   ]
+  # Denote whether the home or away team has possession:
+  data.table::set(
+    d,
+    j = "posteam_type",
+    value = data.table::fifelse(d$posteam == d$home_team, "home", "away")
+  )
   # Column denoting which team is on defense:
   data.table::set(
     d,
