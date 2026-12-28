@@ -23,11 +23,8 @@ The original pbp_data with the following columns appended to it:
 }
 }
 \description{
-for provided plays. Returns the data with
-probabilities of each scoring event and EP added. The following columns
-must be present: season, home_team, posteam, roof (coded as 'open',
-'closed', or 'retractable'), half_seconds_remaining, yardline_100,
-ydstogo, posteam_timeouts_remaining, defteam_timeouts_remaining
+Estimate expected points and the probabilities of each scoring event.
+See Details for the required columns.
 }
 \details{
 Computes expected points for provided plays. Returns the data with
