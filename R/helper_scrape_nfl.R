@@ -262,23 +262,6 @@ get_pbp_nfl <- function(
 
   patch_set_values(combined, id, late = TRUE)
 
-  # nfl didn't fill in first downs on this game
-  if (id == "2018_01_ATL_PHI") {
-    combined[pass_attempt == 1 & first_down == 1, first_down_pass := 1]
-    combined[rush_attempt == 1 & first_down == 1, first_down_rush := 1]
-    combined[first_down == 1 & down == 3, third_down_converted := 1]
-    combined[first_down == 1 & down == 4, fourth_down_converted := 1]
-    combined[first_down == 0 & down == 3, third_down_failed := 1]
-    combined[
-      first_down == 0 &
-        down == 4 &
-        play_type_nfl != "FIELD_GOAL" &
-        play_type_nfl != "PUNT" &
-        play_type_nfl != "PENALTY",
-      fourth_down_failed := 1
-    ]
-  }
-
   # remove duplicate plays. can't do this with play_id because duplicate plays
   # sometimes have different play_ids. Doing it here for every game is much
   # cheaper than for the bound data of all games.
