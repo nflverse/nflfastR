@@ -1384,11 +1384,15 @@ tidy_play_stats <- function(stats) {
           )
       },
       "93" = {
-        penalty[i] <- 1
-        penalty_player_id[i] <- s_id[index]
-        penalty_player_name[i] <- s_name[index]
-        penalty_team[i] <- s_team[index]
-        penalty_yards[i] <- s_yards[index]
+        # Keep the first penalty of a play because penalty_type is the type of the
+        # first penalty
+        if (penalty[i] == 0) {
+          penalty[i] <- 1
+          penalty_player_id[i] <- s_id[index]
+          penalty_player_name[i] <- s_name[index]
+          penalty_team[i] <- s_team[index]
+          penalty_yards[i] <- s_yards[index]
+        }
       },
       "95" = {
         tackled_for_loss[i] <- 1

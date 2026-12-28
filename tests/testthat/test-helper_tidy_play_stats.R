@@ -20,3 +20,21 @@ test_that("games without play stats give an empty play stats table", {
   expect_identical(nrow(play_stats), 0L)
   expect_type(play_stats$play_id, "integer")
 })
+
+test_that("the penalty variables are of the first penalty of a play", {
+  # Two teams penalized on one play and one team penalized on the next
+  stats <- data.frame(
+    playId = c(1726, 1726, 1),
+    statId = 93,
+    yards = c(6, 10, 5),
+    teamAbbr = c("IND", "DEN", "DEN"),
+    player.displayName = c("X.Howard", NA, "A.Player"),
+    player.esbId = c("id1", NA, "id2")
+  )
+  out <- tidy_play_stats(stats)
+  expect_equal(out$penalty, c(1, 1))
+  expect_equal(out$penalty_yards, c(6, 5))
+  expect_identical(out$penalty_team, c("IND", "DEN"))
+  expect_identical(out$penalty_player_name, c("X.Howard", "A.Player"))
+  expect_identical(out$penalty_player_id, c("id1", "id2"))
+})
