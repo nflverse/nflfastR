@@ -21,7 +21,7 @@ test_that("games without play stats give an empty play stats table", {
   expect_type(play_stats$play_id, "integer")
 })
 
-test_that("yards_gained includes credited lateral yards, even on penalty plays", {
+test_that("yards_gained includes lateral yards even on penalty plays", {
   stats <- data.frame(
     playId = rep(1:4, c(5, 3, 2, 4)),
     statId = c(15, 21, 23, 23, 93, 10, 12, 93, 10, 12, 10, 12, 12, 93),
