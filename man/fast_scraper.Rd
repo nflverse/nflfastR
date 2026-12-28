@@ -329,7 +329,9 @@ Please see the description of \code{lateral_rusher_player_name} for further info
 \item{season}{4 digit number indicating to which season the game belongs to.}
 \item{cp}{Numeric value indicating the probability for a complete pass based on comparable game situations.}
 \item{cpoe}{Completion percentage over expected in percentage points,
-computed as \code{100 * (complete_pass - cp)}.}
+computed as \code{100 * (complete_pass - cp)}. The mean over a game or season
+measures how far the passer's completion percentage was above or below
+expectation.}
 \item{series}{Every row has a series number. Both teams share the same
 count, starting at 1 in each game. A new series starts at the beginning
 of each half and overtime, when \code{fixed_drive} changes, or after a first
