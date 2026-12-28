@@ -320,3 +320,22 @@ test_that("non-plays with a stale posteam don't flip home_wp (#606)", {
   expect_lt(abs(row(989)$wpa), 0.05)
   expect_lt(abs(note$wpa), 1e-8)
 })
+
+test_that("a failed fourth down can leave the defense first and goal", {
+  d <- get_pbp_nfl("2019_01_GB_CHI", dir = test_dir)
+  d <- add_game_data(d, games = readRDS(test_path("games.rds")))
+  d <- add_ep(add_nflscrapr_mutations(d))
+  p <- d[play_type == "pass" & complete_pass == 0][1:3]
+  p$down <- 4
+  p$ydstogo <- 10
+  p$yardline_100 <- 95
+  p$air_yards <- c(0, 5, 6)
+
+  predict <- get_preds
+  local_mocked_bindings(get_preds = function(pbp) {
+    expect_equal(pbp$yardline_100, c(5, 10, 11))
+    expect_equal(pbp$ydstogo, c(5, 10, 10))
+    predict(pbp)
+  })
+  add_air_yac_ep(p)
+})
