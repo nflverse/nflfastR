@@ -51,6 +51,18 @@ test_that("the builder skips the models when filtering removes every row", {
   pbp <- build_nflfastR_pbp("2019_01_GB_CHI", games = games, decode = FALSE)
   expect_s3_class(pbp, "nflverse_data")
   expect_equal(nrow(pbp), 0L)
+  expect_identical(names(pbp), names(load_expected_pbp()))
+
+  no_yac <- build_nflfastR_pbp(
+    "2019_01_GB_CHI",
+    games = games,
+    add_xyac = FALSE
+  )
+  expect_named(no_yac, names(pbp)[!startsWith(names(pbp), "xyac_")])
+
+  scraped <- fast_scraper("2019_01_GB_CHI", games = games)
+  expect_contains(names(scraped), c("desc", "ep", "wp"))
+  expect_disjoint(names(scraped), c("play_description", "qb_epa"))
 })
 
 test_that("build_nflfastR_pbp skips xyac with add_xyac = FALSE", {

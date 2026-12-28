@@ -461,6 +461,10 @@ fast_scraper <- function(
       add_series_data() |>
       restore_kickoff_attempt() |>
       select_variables()
+  } else if (ncol(pbp) > 0) {
+    # Filtering left raw columns. Return the same schema as a parsed game.
+    pbp <- data.table::as.data.table(default_play)[0]
+    if (!in_builder) pbp <- select_variables(pbp)
   }
 
   # build_nflfastR_pbp() continues with the data.table
