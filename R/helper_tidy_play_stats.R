@@ -1384,8 +1384,7 @@ tidy_play_stats <- function(stats) {
           )
       },
       "93" = {
-        # Keep the first penalty of a play because penalty_type is the type of the
-        # first penalty
+        # Match penalty_type, which reports the first penalty.
         if (penalty[i] == 0) {
           penalty[i] <- 1
           penalty_player_id[i] <- s_id[index]
