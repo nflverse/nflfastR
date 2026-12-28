@@ -443,7 +443,7 @@ fast_scraper <- function(
   pbp <- map_games(game_ids, load_game, p, dir = dir, ...) |>
     data.table::rbindlist(use.names = TRUE, fill = TRUE)
 
-  if (length(pbp) != 0) {
+  if (nrow(pbp) != 0) {
     cli_message(
       "Download finished. Adding variables...",
       .cli_fct = cli::cli_alert_success
