@@ -265,6 +265,11 @@ reason: second record of play 954, with the drive totals of an earlier
   state of the drive (#648)
 
 game_id: 2011_13_DET_NO
+play_id: 996
+action: drop_play
+reason: second record of play 978, with a wrong game clock
+
+game_id: 2011_13_DET_NO
 play_id: 1017
 action: drop_play
 reason: second record of play 999, with the drive totals of an earlier
@@ -299,6 +304,72 @@ play_id: 1152
 action: drop_play
 reason: duplicated touchdown record (one for each team) that counts the
   points twice
+
+game_id: 2011_13_DET_NO
+play_id: 1199
+action: drop_play
+reason: second record of play 1225, with an earlier version of the text
+  between the plays of Q3
+
+game_id: 2011_13_DET_NO
+play_id: 1221
+action: drop_play
+reason: second record of play 1271, with an earlier version of the text
+  between the plays of Q3
+
+game_id: 2011_13_DET_NO
+play_id: 1240
+action: drop_play
+reason: second record of play 1311, with an earlier version of the text
+  between the plays of Q3
+
+game_id: 2011_13_DET_NO
+play_id: 1264
+action: drop_play
+reason: second record of play 1348, with an earlier version of the text
+  between the plays of Q3
+
+game_id: 2011_13_DET_NO
+play_id: 1292
+action: drop_play
+reason: second record of play 1390, with an earlier version of the text
+  between the plays of Q3
+
+game_id: 2011_13_DET_NO
+play_id: 1313
+action: drop_play
+reason: second record of play 1428, with an earlier version of the text
+  between the plays of Q3
+
+game_id: 2011_13_DET_NO
+play_id: 1335
+action: drop_play
+reason: second record of play 1462, with an earlier version of the text
+  between the plays of Q3
+
+game_id: 2011_13_DET_NO
+play_id: 1496
+action: drop_play
+reason: second record of play 1668, with an earlier version of the text
+  between the plays of Q3
+
+game_id: 2011_13_DET_NO
+play_id: 1520
+action: drop_play
+reason: second record of play 1725, with an earlier version of the text
+  between the plays of Q3
+
+game_id: 2011_13_DET_NO
+play_id: 1541
+action: drop_play
+reason: second record of play 1758, with an earlier version of the text
+  between the plays of Q3
+
+game_id: 2011_13_DET_NO
+play_id: 1586
+action: drop_play
+reason: second record of play 1835, with an earlier version of the text
+  between the plays of Q3
 
 game_id: 2011_13_DET_NO
 play_id: 1655
