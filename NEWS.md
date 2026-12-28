@@ -1,7 +1,7 @@
 # nflfastR (development version)
 
 - `build_nflfastR_pbp()` no longer returns an empty `play_type` on the 27 plays of 2001 and 2002 that miss the play type of the raw data. Declined pre-snap penalties are now `"no_play"` like in later seasons, and notes (injuries, substitutions, empty descriptions) are `NA`. (#678)
-- `build_nflfastR_pbp()` now reports `ep` and `wp` on seven kneels and one pass whose descriptions mention the end of the game. (#715)
+- `build_nflfastR_pbp()` now reports `ep` and `wp` on seven kneels and one pass whose descriptions mention the end of the game. This also restores play and success flags and can change EPA, WPA, team totals and nearby plays' win probabilities. (#715)
 - `build_nflfastR_pbp()` now leaves `posteam_type` missing on the two weather delay rows in `2025_01_CAR_JAX` where `posteam` is missing. (#715)
 - `build_nflfastR_pbp()` now sets `qb_dropback` to 1 on all scrambles of the seasons 2001 to 2005. It was 0 on 2,612 scrambles that are only known from charting data. Seven plays of these seasons (four runs of running backs and three pre-snap penalties) are no longer marked as scrambles. (#688)
 - `calculate_stats()` no longer returns player stats without a `player_id`. They summed the play stats without a player (mostly team stats like first downs, penalties and timeouts) of all games of a week or season into a single row, labeled with one game and team. Team stats still count them. (#676)

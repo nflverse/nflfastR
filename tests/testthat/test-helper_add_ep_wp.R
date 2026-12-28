@@ -320,3 +320,18 @@ test_that("non-plays with a stale posteam don't flip home_wp (#606)", {
   expect_lt(abs(row(989)$wpa), 0.05)
   expect_lt(abs(note$wpa), 1e-8)
 })
+
+test_that("an end-of-game note on a pass leaves its EP and WP intact", {
+  d <- get_pbp_nfl("2019_01_GB_CHI", dir = test_dir)
+  d <- add_game_data(d, games = readRDS(test_path("games.rds")))
+  i <- which(d$complete_pass == 1)[1]
+  id <- d$play_id[i]
+  d$play_description[i] <- paste(d$play_description[i], "end of game")
+  p <- d |>
+    add_nflscrapr_mutations() |>
+    add_ep() |>
+    add_air_yac_ep() |>
+    add_wp()
+  expect_all_true(is.finite(p$ep[p$play_id == id]))
+  expect_all_true(is.finite(p$wp[p$play_id == id]))
+})
