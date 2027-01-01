@@ -1554,8 +1554,8 @@ add_wp_variables <- function(pbp_data) {
   end_of_game <- pbp_data$end_game == 1
   two_no_plays <- data.table::shift(pbp_data$play_type) == "no_play" &
     pbp_data$play_type == "no_play"
-  # (fifelse() because a missing two_no_plays makes the values missing)
-  use_prior <- end_of_game | two_no_plays
+  # A penalty can change WP even after a timeout or another penalty.
+  use_prior <- end_of_game | (two_no_plays & is.na(pbp_data$home_wp_post))
   pbp_data[,
     c("home_wp_post", "away_wp_post") := list(
       data.table::fifelse(
