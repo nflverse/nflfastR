@@ -1470,6 +1470,7 @@ tidy_play_stats <- function(stats) {
         own_kickoff_recovery_player_name[i] <- s_name[index]
       },
       "108" = {
+        own_kickoff_recovery[i] <- 1
         own_kickoff_recovery_td[i] <- 1
         touchdown[i] <- 1
         td_team[i] <- s_team[index]

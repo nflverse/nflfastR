@@ -244,8 +244,7 @@ get_pbp_nfl <- function(
   useless <- combined[, {
     desc <- tolower(play_description)
     is.na(timeout_team) &
-      (is.na(desc) |
-        stringi::stri_detect_regex(desc, "timeout at|^(the )?two-minute") |
+      (stringi::stri_detect_regex(desc, "timeout at|^(the )?two-minute") |
         stringi::stri_startswith_fixed(desc, "** injury update:"))
   }]
   if (!all(useless %in% FALSE)) {
