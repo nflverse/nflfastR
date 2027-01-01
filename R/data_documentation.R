@@ -35,11 +35,17 @@
 
 #' nflfastR Field Descriptions
 #'
+#' @description
+#' `r lifecycle::badge("deprecated")`
+#'
+#' This data frame is deprecated and no longer updated. Please use the
+#' [nflverse data dictionary](https://nflverse.com/dictionary/#pbp) instead.
+#'
 #' @docType data
+#' @keywords internal
 #' @format A data frame including names and descriptions of all variables in
 #' an nflfastR dataset.
-#' @seealso The searchable table on the
-#' [nflfastR website](https://nflfastr.com/articles/field_descriptions.html)
+#' @seealso The [nflverse data dictionary](https://nflverse.com/dictionary/#pbp)
 #' @examples
 #' \donttest{
 #' field_descriptions
