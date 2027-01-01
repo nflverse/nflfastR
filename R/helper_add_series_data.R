@@ -1,6 +1,6 @@
 ## series =
-##  starts at 1, each new first down increments, numbers shared across both teams
-##  NA: kickoffs, extra point/two point conversion attempts, non-plays, no posteam
+##  starts at 1 and numbers every row, shared across both teams. Kickoffs usually
+##  count to the series that follows, conversion attempts to the series before
 ## series_success =
 ##  1: scored touchdown, gained enough yards for first down
 ##  0: everything else

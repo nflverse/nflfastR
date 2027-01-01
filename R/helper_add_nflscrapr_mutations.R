@@ -789,21 +789,14 @@ fix_scrambles <- function(pbp) {
 # "spiking the ball after the play" and injury notes. "Fake kneel by QB" is a
 # run. Checked on every play since 2001.
 is_qb_kneel <- function(play_description) {
-  kneel <- stringi::stri_detect_fixed(
+  stringi::stri_detect_regex(
     play_description,
-    "knee",
-    case_insensitive = TRUE
-  )
-  i <- which(kneel)
-  kneel[i] <- stringi::stri_detect_regex(
-    play_description[i],
     paste0(
       "(?i)(?<!fake )\\bkneel(s|ed|ing)?\\b",
       "|\\b(take|takes|took|taking|drop|drops|dropped|dropping) ",
       "(a |one |to one |to a )?knee\\b"
     )
   )
-  kneel
 }
 
 # Two checks, because one regex with " spiked " as another alternative is twice

@@ -46,8 +46,8 @@
 ---
 
     Code
-      verify_game_ids(c("Hello World", "2028_01_LAC_JAX"))
+      verify_game_ids(c("Hello World", "2099_01_LAC_JAX"))
     Condition
       Error in `verify_game_ids()`:
-      ! The game IDs "Hello World" and "2028_01_LAC_JAX" seem to be invalid!
+      ! The game IDs "Hello World" and "2099_01_LAC_JAX" seem to be invalid!
 

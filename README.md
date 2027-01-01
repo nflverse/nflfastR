@@ -80,10 +80,8 @@ guide](https://nflfastr.com/articles/beginners_guide.html)**, which we
 recommend to all those who are looking for an introduction to nflfastR
 with R.
 
-You can find column names and descriptions in the **[Field
-Descriptions](https://nflfastr.com/articles/field_descriptions.html)**
-article, or by accessing the `field_descriptions` dataframe from the
-package.
+You can find column names and descriptions in the **[nflverse
+data dictionary](https://nflverse.com/dictionary/#pbp)**.
 
 ## Data access
 
