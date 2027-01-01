@@ -1645,7 +1645,7 @@ add_air_yac_ep_variables <- function(pbp_data) {
   )
   pass_pbp_data$ydstogo <- data.table::fifelse(
     first_down,
-    10,
+    pmin(10, pass_pbp_data$yardline_100),
     old_ydstogo - air_yards
   )
   down <- data.table::fifelse(first_down, 1, as.numeric(old_down) + 1)
