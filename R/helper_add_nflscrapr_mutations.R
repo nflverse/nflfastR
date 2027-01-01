@@ -443,12 +443,7 @@ add_nflscrapr_mutations <- function(pbp) {
       "Overtime"
     )
   )
-  # Create columns to denote the timeouts remaining for each team, making
-  # columns for both home/away and pos/def (this will involve creating
-  # temporary columns that will not be included):
-  # Initialize both home and away to have 3 timeouts for each
-  # half except overtime where they have 2:
-  # extract timeouts from failed challenges when it's not otherwise there
+  # Extract timeouts from failed challenges when the team is missing.
   d[
     replay_or_challenge == 1 & timeout == 1 & is.na(timeout_team),
     timeout_team := stringi::stri_extract_first_regex(
@@ -456,7 +451,12 @@ add_nflscrapr_mutations <- function(pbp) {
       "(?<=by\\s)[:upper:]{2,3}(?=\\s)"
     )
   ]
-  timeouts_per_half <- data.table::fifelse(d$quarter %in% c(1, 2, 3, 4), 3, 2)
+  # Each team gets three timeouts per half and two in regular-season overtime.
+  timeouts_per_half <- data.table::fifelse(
+    d$quarter %in% c(1, 2, 3, 4) | d$season_type == "POST",
+    3,
+    2
+  )
   data.table::set(
     d,
     j = c(
@@ -500,14 +500,15 @@ add_nflscrapr_mutations <- function(pbp) {
     ]
   }
 
-  # Create cumulative timeouts used for both the home and away teams per game
-  # half:
+  # game_half is "Overtime" for all extra periods. In the postseason,
+  # timeouts reset every two overtime periods (Rule 16).
+  timeout_half <- ceiling(d$quarter / 2)
   d[,
     c("total_home_timeouts_used", "total_away_timeouts_used") := list(
       pmin(cumsum(home_timeout_used), 3),
       pmin(cumsum(away_timeout_used), 3)
     ),
-    by = c("game_id", "game_half")
+    by = list(game_id, timeout_half)
   ]
 
   # Now just take the difference between the timeouts remaining
