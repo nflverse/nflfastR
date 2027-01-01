@@ -16,7 +16,7 @@
 #' }
 #'
 #' Please see either the documentation of each function or
-#' [the nflfastR Field Descriptions website](https://nflfastr.com/articles/field_descriptions.html)
+#' [the nflverse data dictionary](https://nflverse.com/dictionary/#pbp)
 #' to learn about the output.
 #'
 #' @inheritParams fast_scraper
