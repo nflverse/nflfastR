@@ -16,7 +16,7 @@
 #' }
 #'
 #' Please see either the documentation of each function or
-#' [the nflfastR Field Descriptions website](https://nflfastr.com/articles/field_descriptions.html)
+#' [the nflverse data dictionary](https://nflverse.com/dictionary/#pbp)
 #' to learn about the output.
 #'
 #' @inheritParams fast_scraper
@@ -109,8 +109,6 @@ build_nflfastR_pbp <- function(
 
   if (isTRUE(add_xyac)) {
     ret <- add_xyac(ret, in_builder = builder)
-  } else if (nrow(ret) == 0 && ncol(ret) > 0) {
-    data.table::set(ret, j = drop.cols.xyac, value = NULL)
   }
 
   ret <- add_xpass(ret, in_builder = builder)

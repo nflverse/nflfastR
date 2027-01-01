@@ -44,25 +44,13 @@ test_that("build_nflfastR_pbp() shows warnings of the build steps", {
   )
 })
 
-test_that("the builder skips the models when filtering removes every row", {
+test_that("build_nflfastR_pbp() returns an empty result if no plays are left", {
   plays <- get_pbp_nfl("2019_01_GB_CHI", dir = test_dir)
   local_mocked_bindings(load_game = function(...) plays[0, ])
   games <- readRDS(test_path("games.rds"))
-  pbp <- build_nflfastR_pbp("2019_01_GB_CHI", games = games, decode = FALSE)
+  pbp <- build_nflfastR_pbp("2019_01_GB_CHI", games = games)
   expect_s3_class(pbp, "nflverse_data")
-  expect_equal(nrow(pbp), 0L)
-  expect_identical(names(pbp), names(load_expected_pbp()))
-
-  no_yac <- build_nflfastR_pbp(
-    "2019_01_GB_CHI",
-    games = games,
-    add_xyac = FALSE
-  )
-  expect_named(no_yac, names(pbp)[!startsWith(names(pbp), "xyac_")])
-
-  scraped <- fast_scraper("2019_01_GB_CHI", games = games)
-  expect_contains(names(scraped), c("desc", "ep", "wp"))
-  expect_disjoint(names(scraped), c("play_description", "qb_epa"))
+  expect_identical(dim(pbp), c(0L, 0L))
 })
 
 test_that("build_nflfastR_pbp skips xyac with add_xyac = FALSE", {

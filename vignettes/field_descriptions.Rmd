@@ -2,26 +2,6 @@
 title: "Field Descriptions"
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  echo = FALSE,
-  comment = "#>"
-)
+The descriptions of all play-by-play variables have moved to the **[nflverse data dictionary](https://nflverse.com/dictionary/#pbp)**. It is searchable and also covers the other nflverse datasets.
 
-with_dt <- requireNamespace("DT")
-
-```
-
-```{r eval = with_dt}
-DT::datatable(
-  nflfastR::field_descriptions,
-  options = list(scrollX = TRUE, pageLength = 25),
-  filter = "top",
-  rownames = FALSE,
-  style = "bootstrap4"
-)
-```
-
-```{r eval = !with_dt}
-knitr::kable(nflfastR::field_descriptions)
-```
+The data frame `nflfastR::field_descriptions` is deprecated and no longer updated.

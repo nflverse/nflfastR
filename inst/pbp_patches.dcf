@@ -502,6 +502,11 @@ from: 2
 to: 1
 reason: wrong quarter, the game clock goes back (#609)
 
+game_id: 2017_11_TEN_PIT
+play_id: 1857
+action: drop_play
+reason: deleted version of play 1914 that kept its play stats (#682)
+
 game_id: 2018_08_IND_OAK
 play_id: 874
 action: set
