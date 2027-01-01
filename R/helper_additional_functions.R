@@ -171,6 +171,16 @@ clean_pbp <- function(pbp, ...) {
       d,
       j = "receiver",
       value = data.table::fcase(
+        d$receiver == "D.Johnson" &
+          d$posteam == "HOU" &
+          d$season == 2020 &
+          d$receiver_jersey_number == 31,
+        "Da.Johnson",
+        d$receiver == "D.Johnson" &
+          d$posteam == "HOU" &
+          d$season == 2020 &
+          d$receiver_jersey_number == 25,
+        "Du.Johnson",
         d$receiver == "F.R",
         "F.Jones",
         d$receiver_player_name == "D.Wells" &

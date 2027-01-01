@@ -12,6 +12,7 @@
 - `calculate_stats()` no longer returns player stats without a `player_id`. They summed the play stats without a player (mostly team stats like first downs, penalties and timeouts) of all games of a week or season into a single row, labeled with one game and team. Team stats still count them. (#676)
 - `calculate_stats()` now computes `target_share`, `air_yards_share` and `wopr` of season summaries of players with more than one team with the totals of the team the player had the most targets for. They previously divided all of the player's targets and air yards by the totals of the team in his first play stats row, which could be a team he barely played for. All three are now `NA` instead of `NaN` or `Inf` if the team has no targets or air yards, which are missing in the play stats of early seasons (targets in 2003-2008, air yards mostly before 2006). (#679)
 - `calculate_stats()` now counts the yards of punts returned from the end zone in `pt_yards` and `pt_net_yards`. This can also increase `pt_long`. (@aidanvyas, #707)
+- `clean_pbp()` now distinguishes the Houston receivers David Johnson (`Da.Johnson`) and Duke Johnson (`Du.Johnson`) in 2020, like it already did for rushers. 19 targets of David had Duke's `receiver_id` and `fantasy_id`. (@aidanvyas, #710)
 
 # nflfastR 7.0.0
 
