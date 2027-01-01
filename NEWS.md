@@ -27,6 +27,7 @@ nflfastR now uses data.table instead of dplyr in the parser and in its main func
 
 - `build_nflfastR_pbp()` is now 5 to 8 times faster with unchanged output. (#622)
 - `build_nflfastR_pbp()` corrects the game clock on ten plays in `2007_06_OAK_SD`, two in `2001_05_PIT_KC` and one each in `2007_02_HOU_CAR` and `2009_13_PHI_ATL`. This changes `time`, the seconds remaining and `ep` in all four games, and `wp` in `2007_06_OAK_SD` and `2009_13_PHI_ATL`. (@aidanvyas, #692)
+- `build_nflfastR_pbp()` now reports the correct quarter for 64 plays in 13 games from 2003 to 2014. These plays were assigned to the preceding quarter, so `game_seconds_remaining` and `half_seconds_remaining` were each 900 seconds too high. (@aidanvyas, #694)
 - `calculate_series_conversion_rates()` is now about 35 times faster. (#634)
 - `calculate_stats()` is now 9 to 30 times faster with unchanged output. (#631)
 
