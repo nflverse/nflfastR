@@ -17,13 +17,8 @@ The original pbp_data with the following columns appended to it:
 }
 }
 \description{
-for provided plays. Returns the data with
-probabilities of winning the game. The following columns
-must be present: receive_h2_ko (1 if game is in 1st half and possession
-team will receive 2nd half kickoff, 0 otherwise),
-home_team, posteam, half_seconds_remaining, game_seconds_remaining,
-spread_line (how many points home team was favored by), down, ydstogo,
-yardline_100, posteam_timeouts_remaining, defteam_timeouts_remaining
+Estimate win probabilities with and without the pregame spread.
+See Details for the required columns.
 }
 \details{
 Computes win probability for provided plays. Returns the data with
