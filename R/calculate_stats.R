@@ -388,9 +388,9 @@ calculate_stats <- function(
 
         # Punts #####################
         # stat ID 2 counts blocked punts that do not count as punt
-        pt_att = stat_id %in% c(29, 31, 32), # 31 probably unnecessary
+        pt_att = stat_id %in% c(29, 31, 32),
         pt_blocked = stat_id == 2,
-        pt_yards = (stat_id %in% c(29, 32)) * yards,
+        pt_yards = (stat_id %in% c(29, 31, 32)) * yards,
         pt_inside_20 = stat_id == 30,
         # the following stats are a bit special as we need opponent team
         # stats to get the counts right. That's what the a_punt_* flags are
