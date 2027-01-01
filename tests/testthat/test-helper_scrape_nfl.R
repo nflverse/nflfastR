@@ -1,3 +1,38 @@
+test_that("get_pbp_nfl keeps plays that mention the two-minute warning", {
+  id <- "2019_01_GB_CHI"
+  raw <- fetch_raw(id, dir = test_dir)
+  plays <- raw$data$viewer$gameDetail$plays
+  plays <- plays[match(c(50, 71, 216, 364, 468, 846), plays$playId), ]
+  plays$playDescriptionWithJerseyNumbers[1:5] <- c(
+    "A.Jones runs for no gain. Injury inside two-minute warning.",
+    "A.Rodgers passes short left. Injury inside two-minute warning.",
+    "",
+    "Two-Minute Warning",
+    "The two-minute warning occurred prior to the snap. There was no play."
+  )
+  plays$playStats[2] <- list(NULL)
+  raw$data$viewer$gameDetail$plays <- plays
+  local_mocked_bindings(fetch_raw = function(...) raw)
+
+  expect_equal(get_pbp_nfl(id)$play_id, c(50, 71, 846))
+})
+
+test_that("get_pbp_nfl distinguishes repeated plays from copies", {
+  id <- "2019_01_GB_CHI"
+  raw <- fetch_raw(id, dir = test_dir)
+  plays <- raw$data$viewer$gameDetail$plays
+  plays <- plays[match(c(216, 216, 216, 155, 155, 155), plays$playId), ]
+  plays$playId <- 1:6
+  plays$yardLine[2:3] <- "GB 24"
+  plays$playDescriptionWithJerseyNumbers[4:6] <- "False Start, 0 yards"
+  plays$playStats[4:6] <- list(data.frame(statId = 93, yards = 0))
+  plays$timeOfDay[4:6] <- c("02:46:14", "02:47:01", "02:47:01")
+  raw$data$viewer$gameDetail$plays <- plays
+  local_mocked_bindings(fetch_raw = function(...) raw)
+
+  expect_equal(get_pbp_nfl(id)$play_id, c(1, 2, 4, 5))
+})
+
 test_that("unnest_play_stats returns one row per stat", {
   plays <- data.frame(playId = c(1, 2))
   plays$playStats <- list(

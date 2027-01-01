@@ -237,14 +237,14 @@ get_pbp_nfl <- function(
 
   empty_strings_to_na(combined)
 
-  # Data in 2023 pbp introduced separate "plays" for TV timeouts and two minute
-  # warnings, and data in 2024 pbp separate "plays" for injury updates. These
-  # mess up some of our logic. Since they are useless, we remove them here.
-  # Plays with a missing description and no timeout team are removed as well.
+  # Keep team timeouts. Drop TV timeouts, warnings, injury updates and
+  # rows without a description. A play can mention the two-minute warning
+  # in a later note, even before its stats arrive. "The two-minute warning
+  # occurred prior to the snap" is a separate comment in 2024_03_DET_ARI.
   useless <- combined[, {
     desc <- tolower(play_description)
     is.na(timeout_team) &
-      (stringi::stri_detect_regex(desc, "timeout at|two-minute") |
+      (stringi::stri_detect_regex(desc, "timeout at|^(the )?two-minute") |
         stringi::stri_startswith_fixed(desc, "** injury update:"))
   }]
   if (!all(useless %in% FALSE)) {
@@ -262,14 +262,21 @@ get_pbp_nfl <- function(
 
   patch_set_values(combined, id, late = TRUE)
 
-  # remove duplicate plays. can't do this with play_id because duplicate plays
-  # sometimes have different play_ids. Doing it here for every game is much
-  # cheaper than for the bound data of all games.
-  duplicate <- duplicated(
-    combined,
-    by = c("quarter", "time", "play_description", "down")
-  )
+  # Copies can have different play IDs. Include the yard line because the
+  # two incompletions at 0:17 in 2002_01_IND_JAX were 23 yards apart.
+  key <- c("quarter", "time", "play_description", "down", "yardline")
+  duplicate <- duplicated(combined, by = key)
   if (any(duplicate)) {
+    # Two zero-yard false starts at the GB 1 in 2010_03_GB_CHI have the
+    # same game clock but were recorded 47 seconds apart.
+    zero <- combined$penalty %in% 1 & combined$penalty_yards %in% 0
+    if (any(duplicate & zero) && "time_of_day" %chin% names(combined)) {
+      separate <- zero &
+        !is.na(combined$time_of_day) &
+        !duplicated(combined, by = c(key, "time_of_day")) &
+        !duplicated(combined$play_id)
+      duplicate[separate] <- FALSE
+    }
     combined <- combined[!duplicate]
   }
 
