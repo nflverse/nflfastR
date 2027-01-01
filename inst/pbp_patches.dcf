@@ -126,12 +126,84 @@ from: 12/31/69, 19:00:00
 to: 12/20/09, 16:15:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2010_01_ARI_STL
+play_id: 2049
+action: set
+column: play_description
+from: *** play under review ***
+to: (1:00) (Shotgun) 8-S.Bradford pass short left to 16-D.Amendola to ARI 48 for 7 yards (27-M.Adams). The Replay Assistant challenged the pass completion ruling, and the play was Upheld.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_01_DEN_JAX
+play_id: 1
+action: set
+column: play_description
+from: *** play under review ***
+to: GAME
+reason: missing game start label in the raw data
+
 game_id: 2010_03_CLE_BAL
 action: set
 column: start_time
 from: 12/31/69, 19:00:00
 to: 9/26/10, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2010_03_GB_CHI
+play_id: 2573
+action: set
+column: play_description
+from: *** play under review ***
+to: (5:58) 6-J.Cutler pass deep left to 13-J.Knox to GB 33 for 35 yards (36-N.Collins).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_03_IND_DEN
+play_id: 1
+action: set
+column: play_description
+from: *** play under review ***
+to: GAME
+reason: missing game start label in the raw data
+
+game_id: 2010_03_WAS_STL
+play_id: 3593
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:17) 8-S.Bradford pass short right to 89-M.Clayton to WAS 11 for 30 yards (30-L.Landry).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_04_SEA_STL
+play_id: 814
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:21) 26-M.Robinson up the middle to STL 40 for 3 yards (98-F.Robbins).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_04_SF_ATL
+play_id: 414
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:40) (Shotgun) 11-A.Smith pass short right to 21-F.Gore to ATL 13 for 3 yards (53-M.Peterson, 50-C.Lofton). ATL-91-C.Peters was injured during the play. His return is Probable.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_05_CHI_CAR
+play_id: 792
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:51) 7-J.Baker punts 46 yards to CHI 41, Center-44-J.Jansen. 23-D.Hester to CAR 9 for 50 yards.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_05_CHI_CAR
+play_id: 817
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:38) 29-C.Taylor up the middle to CAR 1 for 8 yards (29-J.Pugh). Chicago challenged the runner broke the plane ruling, and the play was Upheld. (Timeout #1.)
+reason: description missing in the raw data, text of the game book
 
 game_id: 2010_05_DEN_BAL
 action: set
@@ -140,6 +212,150 @@ from: 12/31/69, 19:00:00
 to: 10/10/10, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2010_05_GB_WAS
+play_id: 4354
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:39) 5-D.McNabb pass incomplete short middle to 46-R.Torain (50-A.Hawk).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_05_TB_CIN
+play_id: 1826
+action: set
+column: play_description
+from: *** play under review ***
+to: Timeout #1 by CIN at 01:23.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_06_BAL_NE
+play_id: 955
+action: set
+column: play_description
+from: *** play under review ***
+to: (14:16) 5-J.Flacco pass short right to 85-D.Mason to NE 42 for 14 yards (32-D.McCourty).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_07_NE_SD
+play_id: 1
+action: set
+column: play_description
+from: *** play under review ***
+to: GAME
+reason: missing game start label in the raw data
+
+game_id: 2010_07_NE_SD
+play_id: 3408
+action: set
+column: play_description
+from: *** play under review ***
+to: (9:15) (Shotgun) 17-P.Rivers pass incomplete short middle to 12-P.Crayton.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_07_PIT_MIA
+play_id: 1
+action: set
+column: play_description
+from: *** play under review ***
+to: GAME
+reason: missing game start label in the raw data
+
+game_id: 2010_08_HOU_IND
+play_id: 1
+action: set
+column: play_description
+from: *** play under review ***
+to: GAME
+reason: missing game start label in the raw data
+
+game_id: 2010_08_HOU_IND
+play_id: 791
+action: set
+column: play_description
+from: *** play under review ***
+to: (3:27) 31-D.Brown up the middle to HOU 49 for 3 yards (29-G.Quin; 95-S.Cody).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_08_HOU_IND
+play_id: 3248
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:42) 8-M.Schaub pass short right to 12-J.Jones to IND 17 for 1 yard (51-P.Angerer). FUMBLES (51-P.Angerer), recovered by HOU-23-A.Foster at IND 16. 23-A.Foster to IND 15 for 1 yard (58-G.Brackett, 41-A.Bethea).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_08_JAX_DAL
+play_id: 2036
+action: set
+column: play_description
+from: *** play under review ***
+to: (:15) 24-M.Barber right guard to JAC 1 for no gain (52-Da.Smith; 55-K.Morrison).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_08_PIT_NO
+play_id: 429
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:44) (Shotgun) 7-B.Roethlisberger sacked at PIT 19 for -6 yards (sack split by 31-P.Prioleau and 91-W.Smith).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_08_PIT_NO
+play_id: 448
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:27) 9-D.Sepulveda punts 40 yards to NO 41, Center-60-G.Warren. 16-L.Moore to NO 41 for no gain (55-S.Sylvester). Penalty on NO-56-J.Dunbar, Offensive Holding, offsetting, enforced at PIT 19 - No Play. Penalty on PIT-37-A.Madison, Player Out of Bounds on Punt, offsetting.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_08_PIT_NO
+play_id: 1040
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:10) 7-B.Roethlisberger pass short right to 34-R.Mendenhall to NO 13 for 5 yards (58-S.Shanle). Pass -1, YAC 6
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_08_TB_ARI
+play_id: 1664
+action: set
+column: play_description
+from: *** play under review ***
+to: 10-C.Barth kicks 60 yards from TB 30 to ARI 10. 36-L.Stephens-Howling to ARI 45 for 35 yards (81-M.Spurlock). Penalty on ARI-54-G.Hayes, Personal Foul, offsetting. Penalty on TB-23-M.Lewis, Personal Foul, offsetting.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_08_TB_ARI
+play_id: 1697
+action: set
+column: play_description
+from: *** play under review ***
+to: (6:25) 26-C.Wells left tackle to TB 44 for 11 yards (51-B.Ruud, 26-S.Jones).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_09_CHI_BUF
+play_id: 4254
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:20) 22-M.Forte up the middle to CHI 46 for 2 yards (95-K.Williams, 53-R.Torbor).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_09_IND_PHI
+play_id: 2993
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:35) 7-M.Vick pass short left to 87-B.Celek for 56 yards, TOUCHDOWN NULLIFIED by Penalty. PENALTY on PHI-74-W.Justice, Offensive Holding, 10 yards, enforced at PHI 44 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_09_KC_OAK
+play_id: 1000
+action: set
+column: play_description
+from: *** play under review ***
+to: (14:48) 7-M.Cassel right end for 1 yard, TOUCHDOWN NULLIFIED by Penalty. PENALTY on KC-45-L.Pope, Offensive Holding, 10 yards, enforced at OAK 1 - No Play.
+reason: description missing in the raw data, text of the game book
+
 game_id: 2010_09_MIA_BAL
 action: set
 column: start_time
@@ -147,14 +363,85 @@ from: 12/31/69, 19:00:00
 to: 11/7/10, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2010_09_TB_ATL
+play_id: 2093
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:40) (Shotgun) 5-J.Freeman pass short middle intended for 19-M.Williams INTERCEPTED by 95-J.Babineaux [71-K.Biermann] at TB 30. 95-J.Babineaux to TB 30 for no gain (19-M.Williams).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_09_TB_ATL
+play_id: 2192
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:04) (Shotgun) 2-M.Ryan pass incomplete short left to 83-H.Douglas [54-G.Hayes].
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_10_CIN_IND
+play_id: 3485
+action: set
+column: play_description
+from: *** play under review ***
+to: (4:45) 9-C.Palmer pass short left to 84-J.Gresham to CIN 43 for 16 yards (38-M.Newton).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_10_CIN_IND
+play_id: 3555
+action: set
+column: play_description
+from: *** play under review ***
+to: (3:48) (Shotgun) 9-C.Palmer pass short left to 84-J.Gresham to IND 30 for 11 yards (25-J.Powers, 27-J.Lacey).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_10_CIN_IND
+play_id: 3579
+action: set
+column: play_description
+from: *** play under review ***
+to: (3:21) (No Huddle, Shotgun) 9-C.Palmer pass incomplete deep middle to 85-C.Ochocinco.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_11_DET_DAL
+play_id: 3306
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:03) (Shotgun) 24-M.Barber left tackle to DET 11 for 2 yards (90-N.Suh). PENALTY on DET-90-N.Suh, Horse Collar Tackle, 6 yards, enforced at DET 11.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_11_SEA_NO
+play_id: 3581
+action: set
+column: play_description
+from: *** play under review ***
+to: (10:06) (Shotgun) 8-M.Hasselbeck pass short right to 11-D.Butler to NO 39 for 11 yards (33-J.Greer). pass 10, YAC 1
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_11_SEA_NO
+play_id: 3918
+action: set
+column: play_description
+from: *** play under review ***
+to: 10-O.Mare kicks onside 12 yards from SEA 30 to SEA 42, downed by SEA. The ball appeared to be touched by Milloy illegally, and a penalty was initially thrown and then picked up; no penalty distance was marked off.
+reason: description missing in the raw data, text of the game book
+
 game_id: 2010_12_CAR_CLE
 play_id: 4226
 action: set
-column: posteam
-from: CAR
-to: CLE
-reason: review in a drive of the Browns, the wrong posteam splits the
-  drive (#496)
+column: play_description
+from: *** play under review ***
+to: Timeout #3 by CAR at 01:08.
+reason: missing timeout description led to the wrong posteam (#496)
+
+game_id: 2010_12_KC_SEA
+play_id: 2237
+action: set
+column: play_description
+from: *** play under review ***
+to: (14:54) 8-M.Hasselbeck pass deep right to 87-B.Obomanu to KC 19 for 52 yards (23-K.Lewis). KC-41-J.Bates was injured during the play. His return is Questionable.
+reason: description missing in the raw data, text of the game book
 
 game_id: 2010_12_TB_BAL
 action: set
@@ -170,12 +457,36 @@ from: 12/31/69, 19:00:00
 to: 12/5/10, 20:30:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2010_14_DEN_ARI
+play_id: 1916
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:20) (Shotgun) 8-K.Orton pass short middle to 10-J.Gaffney to DEN 33 for 11 yards (25-K.Rhodes).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_14_SEA_SF
+play_id: 3701
+action: set
+column: play_description
+from: *** play under review ***
+to: (3:30) (Shotgun) 8-M.Hasselbeck pass incomplete short right to 33-L.Washington.
+reason: description missing in the raw data, text of the game book
+
 game_id: 2010_15_NO_BAL
 action: set
 column: start_time
 from: 12/31/69, 19:00:00
 to: 12/19/10, 13:03:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2010_17_ARI_SF
+play_id: 151
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:40) 5-B.Graham punts 43 yards to SF 46, Center-82-M.Leach. 19-T.Ginn MUFFS catch, and recovers at SF 40. 19-T.Ginn to SF 40 for no gain (49-R.Johnson). 5-B.Graham credited with 49 yard punt.
+reason: description missing in the raw data, text of the game book
 
 game_id: 2010_17_CIN_BAL
 action: set
@@ -184,12 +495,124 @@ from: 12/31/69, 19:00:00
 to: 1/2/11, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2010_17_CIN_BAL
+play_id: 1880
+action: set
+column: play_description
+from: *** play under review ***
+to: (:34) (Shotgun) 9-C.Palmer pass short left to 89-J.Simpson pushed ob at BAL 26 for 7 yards (21-L.Webb).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2010_18_BAL_KC
+play_id: 295
+action: set
+column: play_description
+from: *** play under review ***
+to: (10:32) 5-J.Flacco FUMBLES (Aborted) at KC 1, and recovers at KC 1. 5-J.Flacco to KC 1 for no gain (72-G.Dorsey).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_01_PHI_STL
+play_id: 1
+action: set
+column: play_description
+from: *** play under review ***
+to: GAME
+reason: missing game start label in the raw data
+
 game_id: 2011_01_PIT_BAL
 action: set
 column: start_time
 from: 12/31/69, 19:00:00
 to: 9/11/11, 13:05:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2011_01_SEA_SF
+play_id: 267
+action: set
+column: play_description
+from: *** play under review ***
+to: (11:00) 33-L.Washington left tackle to SF 33 for 7 yards (52-P.Willis). Penalty on SEA-76-R.Okung, Offensive Holding, offsetting, enforced at SF 40 - No Play. Penalty on SF-55-A.Brooks, Defensive Offside, offsetting.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_01_SEA_SF
+play_id: 299
+action: set
+column: play_description
+from: *** play under review ***
+to: (11:00) 24-M.Lynch left tackle to SF 40 for no gain (91-R.McDonald).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_01_SEA_SF
+play_id: 320
+action: set
+column: play_description
+from: *** play under review ***
+to: (9:55) (Shotgun) 7-T.Jackson sacked at SF 42 for -2 yards (91-R.McDonald).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_02_CLE_IND
+play_id: 1
+action: set
+column: play_description
+from: *** play under review ***
+to: GAME
+reason: missing game start label in the raw data
+
+game_id: 2011_02_STL_NYG
+play_id: 2986
+action: set
+column: play_description
+from: *** play under review ***
+to: (5:32) (Shotgun) 8-S.Bradford pass short right to 87-G.Salas to STL 48 for 17 yards (26-A.Rolle). FUMBLES (26-A.Rolle), ball out of bounds at STL 48.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_03_ATL_TB
+play_id: 175
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:42) 5-J.Freeman pass short middle intended for 82-K.Winslow INTERCEPTED by 28-T.DeCoud at ATL 0. Touchback.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_03_JAX_CAR
+play_id: 1443
+action: set
+column: play_description
+from: *** play under review ***
+to: (4:04) (Punt formation) 7-J.Baker punts 41 yards to end zone, Center-44-J.Jansen, Touchback. PENALTY on CAR-54-J.Williams, Offensive Holding, 10 yards, enforced at JAC 20.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_03_JAX_CAR
+play_id: 1649
+action: set
+column: play_description
+from: *** play under review ***
+to: (3:00) (Shotgun) 28-J.Stewart up the middle to CAR 38 for 2 yards (94-J.Mincey; 92-A.Lane).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_03_JAX_CAR
+play_id: 1852
+action: set
+column: play_description
+from: *** play under review ***
+to: (1:31) 1-C.Newton pass incomplete short middle to 28-J.Stewart.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_04_BUF_CIN
+play_id: 1
+action: set
+column: play_description
+from: *** play under review ***
+to: GAME
+reason: missing game start label in the raw data
+
+game_id: 2011_04_BUF_CIN
+play_id: 1124
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:33) 18-A.Green left end to CIN 15 for -5 yards. FUMBLES, and recovers at CIN 15. 18-A.Green pushed ob at CIN 26 for 11 yards (98-D.Edwards). {Green credited with 6 rushing yards on end around}
+reason: description missing in the raw data, text of the game book
 
 game_id: 2011_04_NYJ_BAL
 action: set
@@ -198,6 +621,78 @@ from: 12/31/69, 19:00:00
 to: 10/2/11, 20:30:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2011_04_NYJ_BAL
+play_id: 3633
+action: set
+column: play_description
+from: *** play under review ***
+to: (9:44) (Shotgun) 6-M.Sanchez pass short left to 10-S.Holmes to BAL 43 for 1 yard (29-Ca.Williams). FUMBLES (29-Ca.Williams), ball out of bounds at BAL 44.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_05_NYJ_NE
+play_id: 2077
+action: set
+column: play_description
+from: *** play under review ***
+to: (15:00) 77-N.Solder reported in as eligible. 12-T.Brady pass deep middle to 83-W.Welker to NYJ 7 for 73 yards (24-D.Revis). NE 83-Welker 19th career 100-yard game.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_05_TB_SF
+play_id: 2739
+action: set
+column: play_description
+from: *** play under review ***
+to: (3:27) 11-Alex Smith pass incomplete short right to 49-B.Miller.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_05_TB_SF
+play_id: 2761
+action: set
+column: play_description
+from: *** play under review ***
+to: (3:22) (Shotgun) 85-V.Davis left end to TB 10 for -3 yards (54-G.Hayes, 96-T.Crowder).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_05_TEN_PIT
+play_id: 171
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:24) 8-M.Hasselbeck pass short middle to 17-D.Williams to PIT 33 for 8 yards (51-J.Farrior).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_05_TEN_PIT
+play_id: 195
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:56) 28-C.Johnson right tackle to PIT 27 for 6 yards (96-E.Hood, 99-B.Keisel).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_05_TEN_PIT
+play_id: 216
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:21) 28-C.Johnson left tackle to PIT 23 for 4 yards (94-L.Timmons).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_05_TEN_PIT
+play_id: 237
+action: set
+column: play_description
+from: *** play under review ***
+to: (11:47) 8-M.Hasselbeck pass deep right to 89-J.Cook to PIT 4 for 19 yards (24-I.Taylor, 43-T.Polamalu).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_06_BUF_NYG
+play_id: 1670
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:32) (Shotgun) 14-R.Fitzpatrick pass short middle to 22-F.Jackson to BUF 44 for 9 yards (57-J.Williams) [90-J.Pierre-Paul]. PENALTY on NYG-90-J.Pierre-Paul, Roughing the Passer, 16 yards, enforced at BUF 44.
+reason: description missing in the raw data, text of the game book
+
 game_id: 2011_06_HOU_BAL
 action: set
 column: start_time
@@ -205,12 +700,108 @@ from: 12/31/69, 19:00:00
 to: 10/16/11, 16:06:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2011_06_IND_CIN
+play_id: 2203
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:20) PENALTY on CIN-86-D.Lee, False Start, 5 yards, enforced at CIN 19 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_06_MIA_NYJ
+play_id: 1
+action: set
+column: play_description
+from: *** play under review ***
+to: GAME
+reason: missing game start label in the raw data
+
+game_id: 2011_06_MIA_NYJ
+play_id: 36
+action: set
+column: play_description
+from: *** play under review ***
+to: 5-D.Carpenter kicks 59 yards from MIA 35 to NYJ 6. 25-J.McKnight to NYJ 37 for 31 yards (5-D.Carpenter).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_06_PHI_WAS
+play_id: 4084
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:44) 25-L.McCoy left guard to PHI 31 for 11 yards (20-O.Atogwe, 23-D.Hall).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_06_PHI_WAS
+play_id: 4122
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:34) 25-L.McCoy left guard to PHI 38 for 7 yards (30-L.Landry).
+reason: description missing in the raw data, text of the game book
+
 game_id: 2011_08_ARI_BAL
 action: set
 column: start_time
 from: 12/31/69, 19:00:00
 to: 10/30/11, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2011_08_MIN_CAR
+play_id: 1395
+action: set
+column: play_description
+from: *** play under review ***
+to: (9:03) (Shotgun) 7-C.Ponder pass short left to 81-V.Shiancoe to MIN 33 for 12 yards (56-T.Williams). CAR-56-T.Williams was injured during the play. His return is Questionable.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_09_BAL_PIT
+play_id: 1889
+action: set
+column: play_description
+from: *** play under review ***
+to: (:32) (Shotgun) 5-J.Flacco pass incomplete deep right to 84-E.Dickson (25-R.Clark). PENALTY on PIT-25-R.Clark, Unnecessary Roughness, 15 yards, enforced at BAL 30 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_09_NYJ_BUF
+play_id: 3242
+action: set
+column: play_description
+from: *** play under review ***
+to: (15:00) 14-R.Fitzpatrick pass incomplete short right to 22-F.Jackson (24-D.Revis). Receiver and breakup near sideline at NYJ 10.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_09_SEA_DAL
+play_id: 1458
+action: set
+column: play_description
+from: *** play under review ***
+to: (9:15) (Punt formation) 9-J.Ryan punts 70 yards to DAL 18, Center-49-C.Gresham. 88-D.Bryant to DAL 30 for 12 yards (26-M.Robinson).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_09_TB_NO
+play_id: 3976
+action: set
+column: play_description
+from: *** play under review ***
+to: (1:42) 23-P.Thomas left tackle to TB 17 for 8 yards (20-R.Barber).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_10_BUF_DAL
+play_id: 1
+action: set
+column: play_description
+from: *** play under review ***
+to: GAME
+reason: missing game start label in the raw data
+
+game_id: 2011_10_BUF_DAL
+play_id: 2948
+action: set
+column: play_description
+from: *** play under review ***
+to: (14:17) 14-R.Fitzpatrick pass short right to 84-S.Chandler to DAL 37 for 15 yards (43-G.Sensabaugh; 41-T.Newman). Pass complete off play action and naked bootleg. Injury update: Eric Wood of Buffalo has a knee injury and will not return to the game.
+reason: description missing in the raw data, text of the game book
 
 game_id: 2011_10_DET_CHI
 play_id: 2044
@@ -232,6 +823,22 @@ play_id: 2111
 action: drop_play
 reason: phantom copy of the incomplete pass of play 2077 (#516)
 
+game_id: 2011_10_NE_NYJ
+play_id: 2720
+action: set
+column: play_description
+from: *** play under review ***
+to: (11:25) 22-S.Ridley left end pushed ob at NYJ 14 for -1 yards (52-D.Harris).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_10_NYG_SF
+play_id: 3609
+action: set
+column: play_description
+from: *** play under review ***
+to: (5:26) (Shotgun) 10-E.Manning pass short right to 28-D.Ware to NYG 38 for 7 yards (29-C.Culliver, 53-N.Bowman). Caught at NY 28. 10-yds YAC
+reason: description missing in the raw data, text of the game book
+
 game_id: 2011_11_CIN_BAL
 action: set
 column: start_time
@@ -239,12 +846,60 @@ from: 12/31/69, 19:00:00
 to: 11/20/11, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2011_11_JAX_CLE
+play_id: 1401
+action: set
+column: play_description
+from: *** play under review ***
+to: (5:05) (Shotgun) 12-C.McCoy pass short middle to 10-J.Norwood to JAC 7 for 51 yards (25-D.Lowery).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_11_NYJ_DEN
+play_id: 1
+action: set
+column: play_description
+from: *** play under review ***
+to: GAME
+reason: missing game start label in the raw data
+
+game_id: 2011_11_NYJ_DEN
+play_id: 700
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:44) 6-M.Sanchez pass incomplete deep left to 17-P.Burress (21-A.Goodman). PENALTY on DEN-20-B.Dawkins, Unnecessary Roughness, 16 yards, enforced at NYJ 43 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_11_TEN_ATL
+play_id: 418
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:50) 8-M.Hasselbeck pass short middle to 85-N.Washington to TEN 36 for 17 yards (36-J.Sanders).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_11_TEN_ATL
+play_id: 443
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:14) 8-M.Hasselbeck pass short right to 85-N.Washington to TEN 45 for 9 yards (56-S.Weatherspoon).
+reason: description missing in the raw data, text of the game book
+
 game_id: 2011_12_SF_BAL
 action: set
 column: start_time
 from: 12/31/69, 19:00:00
 to: 11/24/11, 20:29:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2011_12_SF_BAL
+play_id: 3133
+action: set
+column: play_description
+from: *** play under review ***
+to: (3:05) (Shotgun) 11-Alex Smith sacked at SF 24 for -7 yards (55-T.Suggs). Ravens tie franchise record with 9th sack of game.
+reason: description missing in the raw data, text of the game book
 
 game_id: 2011_13_DET_NO
 play_id: 786
@@ -313,12 +968,700 @@ from: 12/31/69, 19:00:00
 to: 12/11/11, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2011_14_KC_NYJ
+play_id: 2111
+action: set
+column: play_description
+from: *** play under review ***
+to: Timeout #1 by KC at 13:35.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_MIN_DET
+play_id: 1927
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:44) 2-B.Graham punts 57 yards to MIN 14, Center-48-D.Muhlbach. 35-M.Sherels pushed ob at MIN 38 for 24 yards (57-D.Hogue). PENALTY on MIN-27-L.Booker, Illegal Block Above the Waist, 10 yards, enforced at MIN 26.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 36
+action: set
+column: play_description
+from: *** play under review ***
+to: 2-M.Crosby kicks 65 yards from GB 35 to end zone, Touchback.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 50
+action: set
+column: play_description
+from: *** play under review ***
+to: (15:00) 29-M.Bush left guard to OAK 23 for 3 yards (51-D.Smith).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 71
+action: set
+column: play_description
+from: *** play under review ***
+to: (14:27) (Shotgun) 29-M.Bush left guard to OAK 23 for no gain (93-E.Walden).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 92
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:46) (Shotgun) 3-C.Palmer pass short left to 81-C.Schilens to OAK 37 for 14 yards (26-C.Peprah).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 116
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:09) 69-K.Barnes reported in as eligible. 3-C.Palmer pass deep middle to 85-D.Heyward-Bey to GB 47 for 16 yards (38-T.Williams).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 153
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:53) 69-K.Barnes reported in as eligible. 29-M.Bush left tackle to GB 43 for 4 yards (79-R.Pickett).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 176
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:21) 3-C.Palmer pass short right intended for 85-D.Heyward-Bey INTERCEPTED by 51-D.Smith at GB 37. 51-D.Smith to GB 48 for 11 yards (3-C.Palmer).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 203
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:11) (Shotgun) 12-A.Rodgers pass incomplete deep middle to 85-G.Jennings. PENALTY on OAK-99-L.Houston, Defensive Offside, 5 yards, enforced at GB 48 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 236
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:07) 25-R.Grant left end for 47 yards, TOUCHDOWN.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 254
+action: set
+column: play_description
+from: *** play under review ***
+to: 2-M.Crosby extra point is GOOD, Center-61-B.Goode, Holder-8-T.Masthay.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 270
+action: set
+column: play_description
+from: *** play under review ***
+to: 2-M.Crosby kicks 73 yards from GB 35 to OAK -8. 32-B.McCann, Touchback.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 288
+action: set
+column: play_description
+from: *** play under review ***
+to: (11:57) 29-M.Bush right end to OAK 25 for 5 yards (51-D.Smith).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 309
+action: set
+column: play_description
+from: *** play under review ***
+to: (11:20) 3-C.Palmer pass incomplete short left to 85-D.Heyward-Bey.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 331
+action: set
+column: play_description
+from: *** play under review ***
+to: (11:16) (Shotgun) 3-C.Palmer pass short middle to 18-L.Murphy to OAK 41 for 16 yards (42-M.Burnett, 26-C.Peprah).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 355
+action: set
+column: play_description
+from: *** play under review ***
+to: (10:44) 45-M.Reece left end to 50 for 9 yards (42-M.Burnett).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 376
+action: set
+column: play_description
+from: *** play under review ***
+to: (10:08) 29-M.Bush left end to GB 48 for 2 yards (79-R.Pickett).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 397
+action: set
+column: play_description
+from: *** play under review ***
+to: (9:30) 3-C.Palmer pass short left to 45-M.Reece pushed ob at GB 37 for 11 yards (93-E.Walden). PENALTY on OAK-68-J.Veldheer, Offensive Holding, 10 yards, enforced at GB 48 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 432
+action: set
+column: play_description
+from: *** play under review ***
+to: (9:07) PENALTY on OAK-69-K.Barnes, False Start, 5 yards, enforced at OAK 42 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 455
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:52) 29-M.Bush left tackle to OAK 37 for no gain (51-D.Smith, 52-C.Matthews).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 476
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:16) (Shotgun) 3-C.Palmer pass incomplete short left to 29-M.Bush.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 498
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:12) (Shotgun) 3-C.Palmer pass incomplete short left to 85-D.Heyward-Bey.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 520
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:07) 9-S.Lechler punts 43 yards to GB 20, Center-59-J.Condo, downed by OAK-30-J.Boyd.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 540
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:55) (Shotgun) 12-A.Rodgers pass incomplete deep middle to 85-G.Jennings [96-K.Wimbley].
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 562
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:51) (No Huddle) 12-A.Rodgers pass incomplete deep middle to 85-G.Jennings. PENALTY on OAK-93-T.Kelly, Defensive Offside, 5 yards, enforced at GB 20 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 595
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:46) (No Huddle) 25-R.Grant left tackle to GB 27 for 2 yards (99-L.Houston).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 616
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:13) (Shotgun) 12-A.Rodgers pass short middle to 87-J.Nelson pushed ob at OAK 42 for 31 yards (24-M.Huff).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 640
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:13) (No Huddle, Shotgun) PENALTY on OAK-24-M.Huff, Neutral Zone Infraction, 5 yards, enforced at OAK 42 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 663
+action: set
+column: play_description
+from: *** play under review ***
+to: (6:33) (No Huddle, Shotgun) 12-A.Rodgers pass incomplete deep middle to 85-G.Jennings (33-T.Branch).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 685
+action: set
+column: play_description
+from: *** play under review ***
+to: (6:27) 12-A.Rodgers pass incomplete deep right to 80-D.Driver.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 707
+action: set
+column: play_description
+from: *** play under review ***
+to: (6:20) (Shotgun) 12-A.Rodgers pass short left to 89-J.Jones to OAK 29 for 8 yards (34-M.Mitchell, 33-T.Branch).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 731
+action: set
+column: play_description
+from: *** play under review ***
+to: (5:42) (Shotgun) 12-A.Rodgers pass incomplete short right to 80-D.Driver.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 753
+action: set
+column: play_description
+from: *** play under review ***
+to: (5:36) (Shotgun) 12-A.Rodgers pass short right to 85-G.Jennings to OAK 17 for 12 yards (34-M.Mitchell).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 777
+action: set
+column: play_description
+from: *** play under review ***
+to: (4:56) (Shotgun) 12-A.Rodgers pass short left to 25-R.Grant to OAK 4 for 13 yards (21-L.Sheppard).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 801
+action: set
+column: play_description
+from: *** play under review ***
+to: (4:14) (No Huddle, Shotgun) 12-A.Rodgers pass short middle to 82-R.Taylor for 4 yards, TOUCHDOWN.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 822
+action: set
+column: play_description
+from: *** play under review ***
+to: 2-M.Crosby extra point is GOOD, Center-61-B.Goode, Holder-8-T.Masthay.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 838
+action: set
+column: play_description
+from: *** play under review ***
+to: 2-M.Crosby kicks 62 yards from GB 35 to OAK 3. 32-B.McCann pushed ob at OAK 18 for 15 yards (37-S.Shields).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 860
+action: set
+column: play_description
+from: *** play under review ***
+to: (4:05) 3-C.Palmer pass short right to 87-K.Boss to OAK 31 for 13 yards (21-C.Woodson).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 884
+action: set
+column: play_description
+from: *** play under review ***
+to: (3:27) 29-M.Bush left end to OAK 34 for 3 yards (49-R.Francois).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 905
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:53) 3-C.Palmer pass incomplete deep right to 84-T.Houshmandzadeh.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 927
+action: set
+column: play_description
+from: *** play under review ***
+to: Timeout #1 by OAK at 02:47.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 944
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:47) (Shotgun) 3-C.Palmer pass incomplete deep middle to 85-D.Heyward-Bey (37-S.Shields).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 966
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:42) 9-S.Lechler punts 50 yards to GB 16, Center-59-J.Condo. 18-R.Cobb to GB 26 for 10 yards (52-Q.Groves).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 992
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:27) 12-A.Rodgers pass short right to 89-J.Jones pushed ob at GB 47 for 21 yards (96-K.Wimbley).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1016
+action: set
+column: play_description
+from: *** play under review ***
+to: (2:04) 25-R.Grant right end pushed ob at OAK 41 for 12 yards (51-A.Curry).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1037
+action: set
+column: play_description
+from: *** play under review ***
+to: (1:28) 33-B.Saine left tackle to OAK 34 for 7 yards (55-R.McClain).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1058
+action: set
+column: play_description
+from: *** play under review ***
+to: (:50) (Shotgun) 12-A.Rodgers pass short left to 18-R.Cobb to OAK 15 for 19 yards (21-L.Sheppard).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1082
+action: set
+column: play_description
+from: *** play under review ***
+to: (:07) (Shotgun) 12-A.Rodgers pass short left to 88-J.Finley to OAK 12 for 3 yards (51-A.Curry). PENALTY on GB-62-E.Dietrich-Smith, Clipping, 15 yards, enforced at OAK 15 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1117
+action: set
+column: play_description
+from: *** play under review ***
+to: END QUARTER 1
+reason: missing label for the end of the first quarter in the raw data
+
+game_id: 2011_14_OAK_GB
+play_id: 1133
+action: set
+column: play_description
+from: *** play under review ***
+to: (15:00) (Shotgun) PENALTY on OAK-99-L.Houston, Neutral Zone Infraction, 5 yards, enforced at OAK 30 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1156
+action: set
+column: play_description
+from: *** play under review ***
+to: (15:00) (Shotgun) 12-A.Rodgers pass short middle to 33-B.Saine to OAK 18 for 7 yards (55-R.McClain).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1180
+action: set
+column: play_description
+from: *** play under review ***
+to: (14:16) (Shotgun) 12-A.Rodgers pass short left to 33-B.Saine pushed ob at OAK 11 for 7 yards (21-L.Sheppard).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1204
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:42) (Shotgun) PENALTY on GB-78-D.Sherrod, False Start, 5 yards, enforced at OAK 11 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1227
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:16) (Shotgun) 12-A.Rodgers pass incomplete short left.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1249
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:10) 2-M.Crosby 34 yard field goal is GOOD, Center-61-B.Goode, Holder-8-T.Masthay.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1269
+action: set
+column: play_description
+from: *** play under review ***
+to: 2-M.Crosby kicks 57 yards from GB 35 to OAK 8. 32-B.McCann pushed ob at OAK 29 for 21 yards (24-J.Bush).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1291
+action: set
+column: play_description
+from: *** play under review ***
+to: (13:01) 69-K.Barnes reported in as eligible. 3-C.Palmer pass incomplete deep left to 85-D.Heyward-Bey (38-T.Williams).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1315
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:53) 29-M.Bush left guard to OAK 33 for 4 yards (79-R.Pickett).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1336
+action: set
+column: play_description
+from: *** play under review ***
+to: (12:17) 3-C.Palmer pass short middle to 85-D.Heyward-Bey to OAK 35 for 2 yards (42-M.Burnett).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1360
+action: set
+column: play_description
+from: *** play under review ***
+to: (11:39) 9-S.Lechler punts 65 yards to GB 0, Center-59-J.Condo. 18-R.Cobb to GB 16 for 16 yards (83-B.Myers).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1386
+action: set
+column: play_description
+from: *** play under review ***
+to: (11:27) 12-A.Rodgers pass short right to 87-J.Nelson ran ob at GB 29 for 13 yards (26-S.Routt).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1410
+action: set
+column: play_description
+from: *** play under review ***
+to: (10:56) 12-A.Rodgers pass short left to 80-D.Driver to GB 35 for 6 yards (33-T.Branch).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1434
+action: set
+column: play_description
+from: *** play under review ***
+to: (10:26) (No Huddle) 25-R.Grant left tackle to GB 41 for 6 yards (27-M.Giordano).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1455
+action: set
+column: play_description
+from: *** play under review ***
+to: (9:43) (Shotgun) 12-A.Rodgers pass short middle to 80-D.Driver to OAK 37 for 22 yards (33-T.Branch).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1479
+action: set
+column: play_description
+from: *** play under review ***
+to: (9:20) (No Huddle) 12-A.Rodgers pass deep right to 87-J.Nelson for 37 yards, TOUCHDOWN. Penalty on OAK, Defensive 12 On-field, declined.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1511
+action: set
+column: play_description
+from: *** play under review ***
+to: 2-M.Crosby extra point is GOOD, Center-61-B.Goode, Holder-8-T.Masthay.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1527
+action: set
+column: play_description
+from: *** play under review ***
+to: 2-M.Crosby kicks 68 yards from GB 35 to OAK -3. 32-B.McCann, Touchback.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1545
+action: set
+column: play_description
+from: *** play under review ***
+to: (9:14) 29-M.Bush up the middle to OAK 22 for 2 yards (49-R.Francois).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1566
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:37) 3-C.Palmer pass short right intended for 85-D.Heyward-Bey INTERCEPTED by 21-C.Woodson at OAK 26. 21-C.Woodson to OAK 25 for 1 yard (85-D.Heyward-Bey).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1593
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:31) (Shotgun) 12-A.Rodgers sacked at OAK 31 for -6 yards (93-T.Kelly).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1612
+action: set
+column: play_description
+from: *** play under review ***
+to: (8:00) 25-R.Grant right end to OAK 31 for no gain (55-R.McClain).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1633
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:18) (Shotgun) 12-A.Rodgers pass incomplete deep middle to 85-G.Jennings [94-J.Moss]. PENALTY on OAK-34-M.Mitchell, Defensive Pass Interference, 25 yards, enforced at OAK 31 - No Play.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1666
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:14) (Shotgun) 12-A.Rodgers pass incomplete short middle to 87-J.Nelson (79-J.Henderson).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1688
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:10) (Shotgun) 25-R.Grant up the middle for 6 yards, TOUCHDOWN.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1705
+action: set
+column: play_description
+from: *** play under review ***
+to: 2-M.Crosby extra point is GOOD, Center-61-B.Goode, Holder-8-T.Masthay.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1721
+action: set
+column: play_description
+from: *** play under review ***
+to: 2-M.Crosby kicks 71 yards from GB 35 to OAK -6. 32-B.McCann, Touchback.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1739
+action: set
+column: play_description
+from: *** play under review ***
+to: (7:06) 69-K.Barnes reported in as eligible. 29-M.Bush right tackle to OAK 25 for 5 yards (49-R.Francois).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1762
+action: set
+column: play_description
+from: *** play under review ***
+to: (6:35) 3-C.Palmer pass incomplete short right to 81-C.Schilens (21-C.Woodson).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1784
+action: set
+column: play_description
+from: *** play under review ***
+to: (6:29) (Shotgun) 3-C.Palmer pass short middle to 45-M.Reece to OAK 28 for 3 yards (51-D.Smith, 49-R.Francois).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1808
+action: set
+column: play_description
+from: *** play under review ***
+to: (5:52) (Punt formation) 9-S.Lechler pass incomplete short right to 25-R.Cartwright.
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1835
+action: set
+column: play_description
+from: *** play under review ***
+to: (5:49) 30-J.Kuhn right end to OAK 27 for 1 yard (96-K.Wimbley).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_14_OAK_GB
+play_id: 1856
+action: set
+column: play_description
+from: *** play under review ***
+to: (5:10) 12-A.Rodgers pass deep middle to 80-D.Driver to OAK 8 for 19 yards (24-M.Huff).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_15_NYJ_PHI
+play_id: 36
+action: set
+column: play_description
+from: *** play under review ***
+to: 2-N.Folk kicks 67 yards from NYJ 35 to PHI -2. 28-D.Lewis to PHI 17 for 19 yards (53-J.Mauga).
+reason: description missing in the raw data, text of the game book
+
+game_id: 2011_15_WAS_NYG
+play_id: 1058
+action: set
+column: play_description
+from: *** play under review ***
+to: 4-G.Gano kicks 68 yards from WAS 35 to NYG -3. 33-D.Scott to NYG 24 for 27 yards (97-L.Alexander).
+reason: description missing in the raw data, text of the game book
+
 game_id: 2011_16_CLE_BAL
 action: set
 column: start_time
 from: 12/31/69, 19:00:00
 to: 12/24/11, 13:03:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2011_17_TB_ATL
+play_id: 1207
+action: set
+column: play_description
+from: *** play under review ***
+to: (10:13) 5-J.Freeman pass short middle to 82-K.Winslow to TB 37 for 5 yards (50-C.Lofton).
+reason: description missing in the raw data, text of the game book
 
 game_id: 2012_01_CIN_BAL
 action: set
