@@ -507,12 +507,26 @@ add_qb_epa <- function(pbp, ...) {
       100 - yardline_100,
       yardline_100
     )
+    # A reduced input can still identify the defense from the two teams.
+    defense <- data.table::fifelse(
+      f$posteam == f$home_team,
+      as.character(f[["away_team"]] %||% NA_character_),
+      as.character(f$home_team)
+    )
+    if ("defteam" %chin% names(f)) {
+      defense <- data.table::fcoalesce(as.character(f$defteam), defense)
+    }
     fumbles_df <- data.table::data.table(
       game_id = f$game_id,
       play_id = f$play_id,
       season = f$season,
       home_team = f$home_team,
-      posteam = f$posteam,
+      posteam = data.table::fifelse(
+        change == 1,
+        defense,
+        as.character(f$posteam)
+      ),
+      location = ep_location(f[["location"]]),
       roof = f$roof,
       half_seconds_remaining = data.table::fifelse(
         f$half_seconds_remaining <= 6,

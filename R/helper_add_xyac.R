@@ -25,6 +25,7 @@ add_xyac <- function(pbp, ...) {
   }
 
   passes <- prepare_xyac_data(d)
+  passes$location <- ep_location(passes[["location"]])
   data.table::set(d, j = drop.cols.xyac, value = NA_real_)
 
   if (length(passes$index) > 0) {
@@ -64,6 +65,14 @@ add_xyac <- function(pbp, ...) {
   }
 
   if (by_ref) d else as_input_type(d, pbp)
+}
+
+# A missing location has the same default as an omitted location column.
+ep_location <- function(location) {
+  if (is.null(location)) {
+    return(NULL)
+  }
+  data.table::fcoalesce(as.character(location), "Home")
 }
 
 # Number of passes that add_xyac() processes at once
@@ -185,13 +194,18 @@ summarize_xyac <- function(passes, preds) {
     per_pass(passes$defteam),
     per_pass(passes$posteam)
   )
+  # neutral site games are treated as away games, like in get_preds_stacked()
+  home <- as.numeric(posteam == per_pass(passes$home_team))
+  if ("location" %chin% names(passes)) {
+    home <- data.table::fifelse(per_pass(passes$location) == "Neutral", 0, home)
+  }
   # The probabilities are also needed for touchdowns, because they decide
   # which passes need the exact free kick value
   ep_probs <- predict_ep_probs(
     season = per_pass(passes$season),
     half_seconds_remaining = half_seconds_remaining,
     yardline_100 = yardline_100,
-    home = data.table::fifelse(posteam == per_pass(passes$home_team), 1, 0),
+    home = home,
     roof = per_pass(passes$roof),
     ydstogo = ydstogo,
     down = down,
