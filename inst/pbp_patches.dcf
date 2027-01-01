@@ -7,6 +7,42 @@ to: LA
 reason: injury timeout of the defense in a drive of the Rams, the wrong
   posteam splits the drive (#496)
 
+game_id: 2003_14_WAS_NYG
+play_id: 1571
+action: set
+column: penalty_player_id
+from: 32004841-5245-0249-82d5-ddae407d2448
+to: 32004741-5221-0088-cc8f-617c58b612eb
+reason: the raw stats have the two penalties of the play in reverse order,
+  penalty_type is of the first one in the description
+
+game_id: 2003_14_WAS_NYG
+play_id: 1571
+action: set
+column: penalty_player_name
+from: J.Harris
+to: R.Gardner
+reason: the raw stats have the two penalties of the play in reverse order,
+  penalty_type is of the first one in the description
+
+game_id: 2003_14_WAS_NYG
+play_id: 1571
+action: set
+column: penalty_team
+from: NYG
+to: WAS
+reason: the raw stats have the two penalties of the play in reverse order,
+  penalty_type is of the first one in the description
+
+game_id: 2003_14_WAS_NYG
+play_id: 1571
+action: set
+column: penalty_yards
+from: 15
+to: 10
+reason: the raw stats have the two penalties of the play in reverse order,
+  penalty_type is of the first one in the description
+
 game_id: 2006_15_CLE_BAL
 action: set
 column: start_time
@@ -549,3 +585,39 @@ column: quarter
 from: 1
 to: 2
 reason: wrong quarter, the game clock goes back (#609)
+
+game_id: 2022_04_ARI_CAR
+play_id: 2997
+action: set
+column: penalty_player_id
+from: 32004845-5236-5408-7dc7-59455fdc2c9d
+to: 32004c55-5665-2601-f81e-ce1ca7ecd501
+reason: the raw stats have the two penalties of the play in reverse order,
+  penalty_type is of the first one in the description
+
+game_id: 2022_04_ARI_CAR
+play_id: 2997
+action: set
+column: penalty_player_name
+from: W.Hernandez
+to: F.Luvu
+reason: the raw stats have the two penalties of the play in reverse order,
+  penalty_type is of the first one in the description
+
+game_id: 2022_04_ARI_CAR
+play_id: 2997
+action: set
+column: penalty_team
+from: ARI
+to: CAR
+reason: the raw stats have the two penalties of the play in reverse order,
+  penalty_type is of the first one in the description
+
+game_id: 2022_04_ARI_CAR
+play_id: 2997
+action: set
+column: penalty_yards
+from: 15
+to: 4
+reason: the raw stats have the two penalties of the play in reverse order,
+  penalty_type is of the first one in the description
