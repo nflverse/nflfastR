@@ -67,3 +67,80 @@ test_that("plays without a raw play type are no_play or NA (#674)", {
   )
   expect_identical(play_type, c("no_play", NA, NA))
 })
+
+test_that("plays that count despite a penalty aren't no_play", {
+  # raw types and attempts of 2003_01_BAL_PIT 3826, 2003_02_CIN_OAK 213,
+  # 2022_14_MIN_DET 2418, 2017_09_BAL_TEN 382 and 2014_17_CAR_ATL 1525.
+  # The last three rows simulate the same raw types without attempts.
+  raw <- c(
+    rep("PENALTY", 2),
+    rep("UNSPECIFIED", 2),
+    rep("FUMBLE_RECOVERED_BY_OPPONENT", 2),
+    "PENALTY",
+    "UNSPECIFIED",
+    "FUMBLE_RECOVERED_BY_OPPONENT"
+  )
+  play_type <- translate_play_type_nfl(
+    raw,
+    qb_spike = rep(0, 9),
+    qb_kneel = rep(0, 9),
+    pass_attempt = c(0, 0, 0, 1, 1, 0, 0, 0, 0),
+    rush_attempt = c(0, 0, 1, 0, 0, 1, 0, 0, 0),
+    punt_attempt = c(1, 0, 0, 0, 0, 0, 0, 0, 0),
+    field_goal_attempt = c(0, 1, 0, 0, 0, 0, 0, 0, 0),
+    extra_point_attempt = rep(0, 9),
+    penalty = rep(1, 9),
+    is_penalty_enforced_between_downs = seq_len(9) == 2,
+    is_penalty_in_desc = c(rep(TRUE, 8), FALSE)
+  )
+  expect_identical(
+    play_type,
+    c("punt", "field_goal", "run", "pass", "pass", "run", rep("no_play", 3))
+  )
+})
+
+test_that("a no-play ruling takes precedence over stale attempt stats", {
+  desc <- c(
+    "punts. penalty on car - no play.",
+    "field goal is good. penalty on cin - no play.",
+    "right end. penalty on det - no play.",
+    "pass incomplete. penalty on atl - no play.",
+    "penalty on atl - no play. the play was reversed. pass incomplete."
+  )
+  play_type <- translate_play_type_nfl(
+    c(
+      rep("PENALTY", 2),
+      "UNSPECIFIED",
+      rep("FUMBLE_RECOVERED_BY_OPPONENT", 2)
+    ),
+    qb_spike = 0,
+    qb_kneel = 0,
+    pass_attempt = c(0, 0, 0, 1, 1),
+    rush_attempt = c(0, 0, 1, 0, 0),
+    punt_attempt = c(1, 0, 0, 0, 0),
+    field_goal_attempt = c(0, 1, 0, 0, 0),
+    extra_point_attempt = 0,
+    penalty = 1,
+    is_penalty_enforced_between_downs = FALSE,
+    is_penalty_in_desc = TRUE,
+    is_no_play = is_no_play_ruling(desc)
+  )
+  expect_identical(play_type, c(rep("no_play", 4), "pass"))
+})
+
+test_that("only between-downs PENALTY tries get the extra point exception", {
+  play_type <- translate_play_type_nfl(
+    c("UNSPECIFIED", "PENALTY", "PENALTY"),
+    qb_spike = 0,
+    qb_kneel = 0,
+    pass_attempt = 0,
+    rush_attempt = 0,
+    punt_attempt = 0,
+    field_goal_attempt = 0,
+    extra_point_attempt = 1,
+    penalty = 1,
+    is_penalty_enforced_between_downs = c(FALSE, FALSE, TRUE),
+    is_penalty_in_desc = TRUE
+  )
+  expect_identical(play_type, c("no_play", "no_play", "extra_point"))
+})
