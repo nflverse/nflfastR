@@ -100,7 +100,6 @@ reference:
     contents:
       - nflfastR-package
       - teams_colors_logos
-      - field_descriptions
       - stat_ids
       - nfl_stats_variables
   - title: Lower Level Functions
@@ -115,8 +114,9 @@ reference:
       - clean_pbp
       - decode_player_ids
   - title: Deprecated
-    desc: 'These functions are no longer recommended for use, see nflreadr for latest versions.'
+    desc: 'These functions and data are no longer recommended for use. Their help pages name the replacements.'
     contents:
+      - field_descriptions
       - fast_scraper_roster
       - fast_scraper_schedules
       - report

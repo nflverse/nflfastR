@@ -12,7 +12,10 @@ an nflfastR dataset.
 field_descriptions
 }
 \description{
-nflfastR Field Descriptions
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
+
+This data frame is deprecated and no longer updated. Please use the
+\href{https://nflverse.com/dictionary/#pbp}{nflverse data dictionary} instead.
 }
 \examples{
 \donttest{
@@ -20,7 +23,6 @@ field_descriptions
 }
 }
 \seealso{
-The searchable table on the
-\href{https://nflfastr.com/articles/field_descriptions.html}{nflfastR website}
+The \href{https://nflverse.com/dictionary/#pbp}{nflverse data dictionary}
 }
-\keyword{datasets}
+\keyword{internal}

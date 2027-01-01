@@ -16,7 +16,9 @@ The input Data Frame of the parameter \code{pbp} with the following columns
 added:
 \describe{
 \item{xpass}{Probability of dropback scaled from 0 to 1.}
-\item{pass_oe}{Dropback percent over expected on a given play scaled from 0 to 100.}
+\item{pass_oe}{Dropback rate over expected in percentage points,
+computed as \code{100 * (pass - xpass)}. It is missing when both \code{pass} and
+\code{rush} are zero.}
 }
 }
 \description{
