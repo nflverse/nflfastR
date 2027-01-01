@@ -44,7 +44,6 @@ Config/Needs/website:
     arrow,
     DBI,
     dplyr,
-    DT,
     duckdb,
     nflverse/fastrmodels,
     ggplot2,

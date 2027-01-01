@@ -2,17 +2,16 @@
 title: "NFL Stats Variables"
 ---
 
-```{r, include = FALSE}
-knitr::opts_chunk$set(
-  echo = FALSE,
-  comment = "#>"
-)
+The variables returned by `calculate_stats()` are described in the **[nflverse data dictionary](https://nflverse.com/dictionary/)**. There is one table for each combination of `stat_type` and `summary_level`:
 
-with_dt <- requireNamespace("DT")
+- [player stats by week](https://nflverse.com/dictionary/#player_stats_week)
+- [player stats by season](https://nflverse.com/dictionary/#player_stats_reg)
+- [team stats by week](https://nflverse.com/dictionary/#team_stats_week)
+- [team stats by season](https://nflverse.com/dictionary/#team_stats_reg)
 
-```
+## Differences from the deprecated functions
 
-Below you will find a table that lists and explains all the variables available in `calculate_stats()`. Compared to the old `calculate_player_stats*()` functions that have been deprecated, practically all variables (and their names) have been preserved. However, there are a few differences. These are
+Compared to the old `calculate_player_stats*()` functions that have been deprecated, practically all variables (and their names) have been preserved. However, there are a few differences. These are
 
 - `recent_team`: renamed to `team` (recent team in weekly data never made sense)
 - `interceptions`: renamed to `passing_interceptions` (all passing stats have the passing prefix)
@@ -27,17 +26,3 @@ Below you will find a table that lists and explains all the variables available 
 - `def_safety`: renamed to `def_safeties` (we use plural everywhere)
 - `def_penalty`: renamed to `penalties` (it is not exclusive to defense)
 - `def_penalty_yards`: renamed to `penalty_yards` (it is not exclusive to defense)
-
-```{r eval = with_dt}
-DT::datatable(
-  nflfastR::nfl_stats_variables,
-  options = list(scrollX = TRUE, pageLength = 25),
-  filter = "top",
-  rownames = FALSE,
-  style = "bootstrap4"
-)
-```
-
-```{r eval = !with_dt}
-knitr::kable(nflfastR::nfl_stats_variables)
-```
