@@ -52,7 +52,7 @@ test_that("is_valid_game_id checks season, week and teams", {
       "2021_02_LAC_KC",
       "2002_17_OAK_SD",
       "Hello World",
-      "2028_01_LAC_JAX",
+      "2099_01_LAC_JAX",
       "2022_27_LAC_BUF",
       "2021_02_LAC_KAC"
     )),

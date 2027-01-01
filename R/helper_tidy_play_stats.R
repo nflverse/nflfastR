@@ -193,8 +193,6 @@ tidy_play_stats <- function(stats) {
   defensive_two_point_conv <- rep(0, n)
   defensive_extra_point_attempt <- rep(0, n)
   defensive_extra_point_conv <- rep(0, n)
-  penalty_fix <- rep(0, n)
-  return_penalty_fix <- rep(0, n)
   rushing_yards <- rep(NA_integer_, n)
   lateral_rushing_yards <- rep(NA_integer_, n)
   passing_yards <- rep(NA_integer_, n)
@@ -383,7 +381,6 @@ tidy_play_stats <- function(stats) {
         interception_player_name[i] <- s_name[index]
         return_team[i] <- s_team[index]
         return_yards[i] <- s_yards[index]
-        return_penalty_fix[i] <- 1
       },
       "26" = {
         pass_attempt[i] <- 1
@@ -396,7 +393,6 @@ tidy_play_stats <- function(stats) {
         td_player_name[i] <- s_name[index]
         return_team[i] <- s_team[index]
         return_yards[i] <- s_yards[index]
-        return_penalty_fix[i] <- 1
       },
       "27" = {
         pass_attempt[i] <- 1
@@ -404,7 +400,6 @@ tidy_play_stats <- function(stats) {
         lateral_interception_player_id[i] <- s_id[index]
         lateral_interception_player_name[i] <- s_name[index]
         return_yards[i] <- s_yards[index]
-        return_penalty_fix[i] <- 1
       },
       "28" = {
         pass_attempt[i] <- 1
@@ -417,7 +412,6 @@ tidy_play_stats <- function(stats) {
         td_player_id[i] <- s_id[index]
         td_player_name[i] <- s_name[index]
         return_yards[i] <- s_yards[index]
-        return_penalty_fix[i] <- 1
       },
       "29" = {
         punt_attempt[i] <- 1
@@ -451,7 +445,6 @@ tidy_play_stats <- function(stats) {
         punt_returner_player_name[i] <- s_name[index]
         return_yards[i] <- s_yards[index]
         return_team[i] <- s_team[index]
-        return_penalty_fix[i] <- 1
       },
       "34" = {
         touchdown[i] <- 1
@@ -464,7 +457,6 @@ tidy_play_stats <- function(stats) {
         td_player_name[i] <- s_name[index]
         return_team[i] <- s_team[index]
         return_yards[i] <- s_yards[index]
-        return_penalty_fix[i] <- 1
       },
       "35" = {
         punt_attempt[i] <- 1
@@ -472,7 +464,6 @@ tidy_play_stats <- function(stats) {
         lateral_punt_returner_player_id[i] <- s_id[index]
         lateral_punt_returner_player_name[i] <- s_name[index]
         return_yards[i] <- s_yards[index]
-        return_penalty_fix[i] <- 1
       },
       "36" = {
         touchdown[i] <- 1
@@ -486,7 +477,6 @@ tidy_play_stats <- function(stats) {
         td_player_name[i] <- s_name[index]
         return_yards[i] <- s_yards[index]
         return_team[i] <- s_team[index]
-        return_penalty_fix[i] <- 1
       },
       "37" = {
         punt_out_of_bounds[i] <- 1
@@ -542,7 +532,6 @@ tidy_play_stats <- function(stats) {
         kickoff_returner_player_name[i] <- s_name[index]
         return_yards[i] <- s_yards[index]
         return_team[i] <- s_team[index]
-        return_penalty_fix[i] <- 1
       },
       "46" = {
         touchdown[i] <- 1
@@ -555,7 +544,6 @@ tidy_play_stats <- function(stats) {
         td_player_name[i] <- s_name[index]
         return_yards[i] <- s_yards[index]
         return_team[i] <- s_team[index]
-        return_penalty_fix[i] <- 1
       },
       "47" = {
         kickoff_attempt[i] <- 1
@@ -564,7 +552,6 @@ tidy_play_stats <- function(stats) {
         lateral_kickoff_returner_player_name[i] <- s_name[index]
         return_yards[i] <- s_yards[index]
         return_team[i] <- s_team[index]
-        return_penalty_fix[i] <- 1
       },
       "48" = {
         touchdown[i] <- 1
@@ -578,7 +565,6 @@ tidy_play_stats <- function(stats) {
         td_player_name[i] <- s_name[index]
         return_yards[i] <- s_yards[index]
         return_team[i] <- s_team[index]
-        return_penalty_fix[i] <- 1
       },
       "49" = {
         kickoff_out_of_bounds[i] <- 1
@@ -1792,8 +1778,6 @@ tidy_play_stats <- function(stats) {
     defensive_two_point_conv = defensive_two_point_conv,
     defensive_extra_point_attempt = defensive_extra_point_attempt,
     defensive_extra_point_conv = defensive_extra_point_conv,
-    penalty_fix = penalty_fix,
-    return_penalty_fix = return_penalty_fix,
     rushing_yards = rushing_yards,
     lateral_rushing_yards = lateral_rushing_yards,
     passing_yards = passing_yards,
