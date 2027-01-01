@@ -91,6 +91,12 @@ fast_scraper <- function(
   pbp <- map_games(game_ids, load_game, p, dir = dir, ...) |>
     data.table::rbindlist(use.names = TRUE, fill = TRUE)
 
+  # The parser can filter out all plays (e.g. of a game that just started).
+  # Drop the columns as well, so this returns the same as a failed game.
+  if (nrow(pbp) == 0) {
+    pbp <- data.table::data.table()
+  }
+
   if (length(pbp) != 0) {
     cli_message(
       "Download finished. Adding variables...",
