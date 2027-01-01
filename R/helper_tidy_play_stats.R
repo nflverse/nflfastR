@@ -197,6 +197,7 @@ tidy_play_stats <- function(stats) {
   return_penalty_fix <- rep(0, n)
   rushing_yards <- rep(NA_integer_, n)
   lateral_rushing_yards <- rep(NA_integer_, n)
+  lateral_rush_total <- numeric(n)
   passing_yards <- rep(NA_integer_, n)
   receiving_yards <- rep(NA_integer_, n)
   lateral_receiving_yards <- rep(NA_integer_, n)
@@ -277,6 +278,7 @@ tidy_play_stats <- function(stats) {
         lateral_rusher_player_name[i] <- s_name[index]
         yards_gained[i] <- s_yards[index]
         lateral_rushing_yards[i] <- s_yards[index]
+        lateral_rush_total[i] <- lateral_rush_total[i] + s_yards[index]
       },
       "13" = {
         rush_attempt[i] <- 1
@@ -290,6 +292,7 @@ tidy_play_stats <- function(stats) {
         td_player_name[i] <- s_name[index]
         yards_gained[i] <- s_yards[index]
         lateral_rushing_yards[i] <- s_yards[index]
+        lateral_rush_total[i] <- lateral_rush_total[i] + s_yards[index]
       },
       "14" = {
         incomplete_pass[i] <- 1
@@ -1615,6 +1618,18 @@ tidy_play_stats <- function(stats) {
       }
     )
   }
+
+  # The passer gets credit for every receiving lateral. Passing and receiving
+  # yards can also differ without a lateral (2022_16_LAC_IND, play 3371).
+  passes <- which(
+    !is.na(passing_yards) &
+      (lateral_reception == 1 | (penalty == 0 & yards_gained != passing_yards))
+  )
+  yards_gained[passes] <- passing_yards[passes]
+
+  # Only the last lateral rusher's yards belong in lateral_rushing_yards.
+  runs <- lateral_rush == 1 & !is.na(rushing_yards)
+  yards_gained[runs] <- rushing_yards[runs] + lateral_rush_total[runs]
 
   out <- list(
     play_id = as.integer(play_ids),
