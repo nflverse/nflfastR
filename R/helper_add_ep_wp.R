@@ -926,10 +926,13 @@ add_ep_variables <- function(pbp_data) {
   data.table::set(
     pbp_data,
     j = "end_game",
-    value = as.numeric(stringi::stri_detect_regex(
-      tolower(pbp_data$desc),
-      "(end of game)|(end game)"
-    ))
+    value = as.numeric(
+      is.na(pbp_data$play_type) &
+        stringi::stri_detect_regex(
+          tolower(pbp_data$desc),
+          "(end of game)|(end game)"
+        )
+    )
   )
   # the conversion value in the touchdown's value, which is what the
   # conversion that follows is measured against
@@ -1414,14 +1417,6 @@ add_wp_variables <- function(pbp_data) {
       1 - pbp_data$vegas_wp
     )
   )
-  # convenience to mark end of game
-  data.table::set(
-    pbp_data,
-    j = "end_game",
-    value = as.numeric(
-      stringi::stri_detect_regex(desc_lower, "(end of game)|(end game)")
-    )
-  )
   # convenience for marking home win prob on last line
   data.table::set(
     pbp_data,
@@ -1446,10 +1441,8 @@ add_wp_variables <- function(pbp_data) {
   data.table::set(pbp_data, j = "def_wp", value = 1 - pbp_data$wp)
 
   # make wpa
-  kneel_or_end <- stringi::stri_detect_regex(
-    desc_lower,
-    "( kneels )|(end of game)|(end game)"
-  )
+  kneel_or_end <- pbp_data$end_game == 1 |
+    stringi::stri_detect_fixed(desc_lower, " kneels ")
   pbp_data[,
     vegas_home_wpa := data.table::shift(vegas_home_wp, type = "lead") -
       vegas_home_wp,
@@ -1512,10 +1505,7 @@ add_wp_variables <- function(pbp_data) {
   # it's overtime then the game ended in a tie, which counts as 0.5 for both
   # teams:
   ot_tie <- pbp_data$qtr >= 5 &
-    stringi::stri_detect_regex(
-      data.table::shift(desc_lower, type = "lead"),
-      "(end of game)|(end game)"
-    ) &
+    data.table::shift(pbp_data$end_game, type = "lead") == 1 &
     pbp_data$score_differential_post == 0
   data.table::set(
     pbp_data,
