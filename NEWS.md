@@ -26,6 +26,7 @@ This release rebuilds the expected points, win probability and expected dropback
 nflfastR now uses data.table instead of dplyr in the parser and in its main functions.
 
 - `build_nflfastR_pbp()` is now 5 to 8 times faster with unchanged output. (#622)
+- `build_nflfastR_pbp()` corrects the game clock on ten plays in `2007_06_OAK_SD`, two in `2001_05_PIT_KC` and one each in `2007_02_HOU_CAR` and `2009_13_PHI_ATL`. This changes `time`, the seconds remaining and `ep` in all four games, and `wp` in `2007_06_OAK_SD` and `2009_13_PHI_ATL`. (@aidanvyas, #692)
 - `calculate_series_conversion_rates()` is now about 35 times faster. (#634)
 - `calculate_stats()` is now 9 to 30 times faster with unchanged output. (#631)
 
