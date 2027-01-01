@@ -70,6 +70,6 @@ data.table::setDTthreads(old_dt_threads)
 \seealso{
 \link{nfl_stats_variables} for a description of all variables.
 
-\url{https://nflfastr.com/articles/stats_variables.html} for a searchable
-table of the stats variable descriptions.
+The \href{https://nflverse.com/dictionary/}{nflverse data dictionary} for
+searchable tables of the stats variable descriptions.
 }

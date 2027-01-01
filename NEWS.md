@@ -1,11 +1,21 @@
 # nflfastR (development version)
 
+- The data frame `field_descriptions` is deprecated and no longer updated. All variables are now described in the [nflverse data dictionary](https://nflverse.com/dictionary/), which the articles on field descriptions and stats variables link to. (#719)
 - `build_nflfastR_pbp()` no longer returns an empty `play_type` on the 27 plays of 2001 and 2002 that miss the play type of the raw data. Declined pre-snap penalties are now `"no_play"` like in later seasons, and notes (injuries, substitutions, empty descriptions) are `NA`. (#678)
-- `build_nflfastR_pbp()` now reports `ep` and `wp` on seven kneels and one pass whose descriptions mention the end of the game. This also restores play and success flags and can change EPA, WPA, team totals and nearby plays' win probabilities. (#715)
-- `build_nflfastR_pbp()` now leaves `posteam_type` missing on the two weather delay rows in `2025_01_CAR_JAX` where `posteam` is missing. (#715)
+- `build_nflfastR_pbp()` now sets `own_kickoff_recovery` to 1 if the kicking team recovers its kickoff for a touchdown. The result of the drive and series of these two kickoffs (`2016_17_BUF_NYJ` and `2025_02_SEA_PIT`) is now `"Touchdown"` instead of `"Opp touchdown"`. (@aidanvyas, #711)
+- `build_nflfastR_pbp()` no longer removes `ep` and `wp` from seven kneels and one pass whose descriptions mention the end of the game, e.g. the last play of `2013_19_NO_SEA`. This also corrects `epa` and `wpa` of these plays and the plays before them. (@aidanvyas, #715)
+- `build_nflfastR_pbp()` no longer returns a `posteam_type` on two rows of `2025_01_CAR_JAX` without a `posteam`. (@aidanvyas, #715)
 - `build_nflfastR_pbp()` now sets `qb_dropback` to 1 on all scrambles of the seasons 2001 to 2005. It was 0 on 2,612 scrambles that are only known from charting data. Seven plays of these seasons (four runs of running backs and three pre-snap penalties) are no longer marked as scrambles. (#688)
+- `build_nflfastR_pbp()` no longer returns play 1857 of `2017_11_TEN_PIT`, a deleted version of play 1914 that counted the same 8-yard completion from Ben Roethlisberger to Le'Veon Bell twice. `calculate_stats()` also counts it only once with the corrected play-by-play data. (@aidanvyas, #691)
+- `build_nflfastR_pbp()` and `fast_scraper()` no longer fail if the parser filters out all plays of the requested games, e.g. of a game that just started. They now return an empty data frame. (@aidanvyas, #713)
+- `build_nflfastR_pbp()` corrects the game clock on ten plays in `2007_06_OAK_SD`, two in `2001_05_PIT_KC` and one each in `2007_02_HOU_CAR` and `2009_13_PHI_ATL`. This changes `time`, the seconds remaining and `ep` in all four games, and `wp` in `2007_06_OAK_SD` and `2009_13_PHI_ATL`. (@aidanvyas, #692)
+- `build_nflfastR_pbp()` now reports the correct quarter for 64 plays in 13 games from 2003 to 2014. These plays were assigned to the preceding quarter, so `game_seconds_remaining` and `half_seconds_remaining` were each 900 seconds too high. (@aidanvyas, #694)
+- `build_nflfastR_pbp()` now removes 12 duplicate records from `2011_13_DET_NO`, including 11 second-quarter plays that appeared among the third-quarter plays. `calculate_stats()` no longer counts them twice with the corrected play-by-play. (@aidanvyas, #693)
+- `build_nflfastR_pbp()` no longer counts 12 third-down conversions or 8 penalty plays as failed third- or fourth-down attempts in `2018_01_ATL_PHI`. (@aidanvyas, #699)
 - `calculate_stats()` no longer returns player stats without a `player_id`. They summed the play stats without a player (mostly team stats like first downs, penalties and timeouts) of all games of a week or season into a single row, labeled with one game and team. Team stats still count them. (#676)
 - `calculate_stats()` now computes `target_share`, `air_yards_share` and `wopr` of season summaries of players with more than one team with the totals of the team the player had the most targets for. They previously divided all of the player's targets and air yards by the totals of the team in his first play stats row, which could be a team he barely played for. All three are now `NA` instead of `NaN` or `Inf` if the team has no targets or air yards, which are missing in the play stats of early seasons (targets in 2003-2008, air yards mostly before 2006). (#679)
+- `calculate_stats()` now counts the yards of punts returned from the end zone in `pt_yards` and `pt_net_yards`. This can also increase `pt_long`. (@aidanvyas, #707)
+- `clean_pbp()` now distinguishes the Houston receivers David Johnson (`Da.Johnson`) and Duke Johnson (`Du.Johnson`) in 2020, like it already did for rushers. 19 targets of David had Duke's `receiver_id` and `fantasy_id`. (@aidanvyas, #710)
 
 # nflfastR 7.0.0
 

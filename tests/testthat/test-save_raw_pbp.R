@@ -44,7 +44,7 @@ test_that("verify_game_ids() flags invalid game IDs", {
     error = TRUE
   )
   expect_snapshot(
-    verify_game_ids(c("Hello World", "2028_01_LAC_JAX")),
+    verify_game_ids(c("Hello World", "2099_01_LAC_JAX")),
     error = TRUE
   )
 })
