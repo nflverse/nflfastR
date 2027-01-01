@@ -1,3 +1,19 @@
+game_id: 2001_05_PIT_KC
+play_id: 1851
+action: set
+column: time
+from: 00:32
+to: 00:40
+reason: wrong game clock, a timeout stopped the clock at 0:40
+
+game_id: 2001_05_PIT_KC
+play_id: 1929
+action: set
+column: time
+from: 00:40
+to: 00:32
+reason: wrong game clock, CBS shows 0:32 before the free kick after the safety
+
 game_id: 2002_13_STL_PHI
 play_id: 1981
 action: set
@@ -7,12 +23,404 @@ to: LA
 reason: injury timeout of the defense in a drive of the Rams, the wrong
   posteam splits the drive (#496)
 
+game_id: 2003_07_KC_OAK
+play_id: 2809
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2003_07_KC_OAK
+play_id: 2828
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2003_07_KC_OAK
+play_id: 2849
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2003_07_KC_OAK
+play_id: 2870
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2003_07_KC_OAK
+play_id: 2891
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2003_07_KC_OAK
+play_id: 2912
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2003_07_KC_OAK
+play_id: 2933
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2003_07_KC_OAK
+play_id: 2954
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2003_07_KC_OAK
+play_id: 2975
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2004_04_STL_SF
+play_id: 2751
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2004_04_STL_SF
+play_id: 2781
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2005_07_DET_CLE
+play_id: 863
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2005_07_DET_CLE
+play_id: 888
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2005_07_DET_CLE
+play_id: 910
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_03_GB_DET
+play_id: 1020
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_03_GB_DET
+play_id: 1042
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
 game_id: 2006_15_CLE_BAL
 action: set
 column: start_time
 from: 12/31/69, 19:00:00
 to: 12/17/06, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2006_17_CAR_NO
+play_id: 2765
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 2787
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 2809
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 2835
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 2857
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 2881
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 2905
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 2927
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 2949
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 2973
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 2992
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 3014
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 3036
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 3058
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 3081
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 3105
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2006_17_CAR_NO
+play_id: 3127
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2007_02_HOU_CAR
+play_id: 1962
+action: set
+column: time
+from: 01:11
+to: 00:39
+reason: wrong game clock, the clock was stopped until the punt at 0:39
+
+game_id: 2007_04_HOU_ATL
+play_id: 978
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2007_06_OAK_SD
+play_id: 1171
+action: set
+column: time
+from: 11:09
+to: 10:41
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 1195
+action: set
+column: time
+from: 11:09
+to: 10:00
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 1217
+action: set
+column: time
+from: 11:09
+to: 09:21
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 1241
+action: set
+column: time
+from: 11:09
+to: 08:41
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 1260
+action: set
+column: time
+from: 11:09
+to: 08:05
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 2418
+action: set
+column: time
+from: 05:45
+to: 05:07
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 2440
+action: set
+column: time
+from: 05:45
+to: 04:28
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 3485
+action: set
+column: time
+from: 02:43
+to: 02:37
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 3514
+action: set
+column: time
+from: 02:43
+to: 02:12
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 3744
+action: set
+column: time
+from: 00:23
+to: 00:03
+reason: wrong game clock, time of the game book
+
+game_id: 2007_09_CIN_BUF
+play_id: 963
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2007_09_CIN_BUF
+play_id: 1003
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2007_09_CIN_BUF
+play_id: 1031
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2007_09_CIN_BUF
+play_id: 1057
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
 
 game_id: 2007_14_IND_BAL
 action: set
@@ -35,6 +443,22 @@ from: 12/31/69, 19:00:00
 to: 10/5/08, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2008_06_DAL_ARI
+play_id: 3394
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2008_06_DAL_ARI
+play_id: 3418
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
 game_id: 2008_06_STL_WAS
 action: set
 column: start_time
@@ -48,6 +472,86 @@ column: start_time
 from: 12/31/69, 19:00:00
 to: 10/26/08, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2008_09_NYJ_BUF
+play_id: 1184
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2008_09_NYJ_BUF
+play_id: 1207
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2008_09_NYJ_BUF
+play_id: 1228
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2008_09_NYJ_BUF
+play_id: 1250
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2008_09_NYJ_BUF
+play_id: 1278
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2008_09_NYJ_BUF
+play_id: 1305
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2008_09_NYJ_BUF
+play_id: 1326
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2008_09_NYJ_BUF
+play_id: 1355
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2008_09_NYJ_BUF
+play_id: 1376
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2008_09_NYJ_BUF
+play_id: 1405
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
 
 game_id: 2008_13_DEN_NYJ
 action: set
@@ -112,6 +616,14 @@ from: 12/31/69, 19:00:00
 to: 11/29/09, 20:30:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2009_13_PHI_ATL
+play_id: 1076
+action: set
+column: time
+from: 00:30
+to: 00:01
+reason: wrong game clock, time of the game book
+
 game_id: 2009_14_DET_BAL
 action: set
 column: start_time
@@ -132,6 +644,70 @@ column: start_time
 from: 12/31/69, 19:00:00
 to: 9/26/10, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2010_04_SF_ATL
+play_id: 2969
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2010_04_SF_ATL
+play_id: 2990
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2010_04_SF_ATL
+play_id: 3014
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2010_04_SF_ATL
+play_id: 3035
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2010_04_SF_ATL
+play_id: 3056
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2010_04_SF_ATL
+play_id: 3077
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2010_04_SF_ATL
+play_id: 3101
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2010_04_SF_ATL
+play_id: 3125
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
 
 game_id: 2010_05_DEN_BAL
 action: set
@@ -155,6 +731,14 @@ from: CAR
 to: CLE
 reason: review in a drive of the Browns, the wrong posteam splits the
   drive (#496)
+
+game_id: 2010_12_CIN_NYJ
+play_id: 833
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
 
 game_id: 2010_12_TB_BAL
 action: set
@@ -526,6 +1110,46 @@ from: 12/31/69, 19:00:00
 to: 9/28/14, 13:02:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
 
+game_id: 2014_04_GB_CHI
+play_id: 3318
+action: set
+column: quarter
+from: 3
+to: 4
+reason: wrong quarter, the game clock goes back
+
+game_id: 2014_05_NYJ_SD
+play_id: 999
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2014_05_NYJ_SD
+play_id: 1038
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2014_05_NYJ_SD
+play_id: 1067
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
+game_id: 2014_05_NYJ_SD
+play_id: 1088
+action: set
+column: quarter
+from: 1
+to: 2
+reason: wrong quarter, the game clock goes back
+
 game_id: 2014_07_ATL_BAL
 action: set
 column: start_time
@@ -572,6 +1196,11 @@ column: quarter
 from: 2
 to: 1
 reason: wrong quarter, the game clock goes back (#609)
+
+game_id: 2017_11_TEN_PIT
+play_id: 1857
+action: drop_play
+reason: deleted version of play 1914 that kept its play stats (#682)
 
 game_id: 2018_08_IND_OAK
 play_id: 874
