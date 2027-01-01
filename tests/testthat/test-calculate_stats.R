@@ -76,6 +76,27 @@ test_that("calculate_stats output doesn't depend on the input type and order", {
   }
 })
 
+test_that("calculate_stats counts punts returned from the end zone", {
+  pbp <- subset(load_expected_pbp(), play_type == "punt")[1, ]
+  playstats <- data.frame(
+    game_id = pbp$game_id,
+    season = pbp$season,
+    week = pbp$week,
+    play_id = pbp$play_id,
+    stat_id = c(31L, 33L),
+    yards = c(51L, 10L),
+    team_abbr = c(pbp$posteam, pbp$defteam),
+    player_name = c("P.Kicker", "R.Returner"),
+    gsis_player_id = c("00-0000001", "00-0000002")
+  )
+  local_mocked_bindings(stats_load_from_url = function(urls) playstats)
+  teams <- calculate_stats(stat_type = "team", pbp = pbp)
+  punting <- teams[teams$pt_att == 1L, ]
+  expect_equal(punting$pt_yards, 51)
+  expect_equal(punting$pt_long, 51)
+  expect_equal(punting$pt_net_yards, 41)
+})
+
 test_that("calculate_stats marks custom pbp", {
   skip_on_cran()
   skip_if_offline("github.com")

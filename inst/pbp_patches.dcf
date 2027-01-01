@@ -1,3 +1,19 @@
+game_id: 2001_05_PIT_KC
+play_id: 1851
+action: set
+column: time
+from: 00:32
+to: 00:40
+reason: wrong game clock, a timeout stopped the clock at 0:40
+
+game_id: 2001_05_PIT_KC
+play_id: 1929
+action: set
+column: time
+from: 00:40
+to: 00:32
+reason: wrong game clock, CBS shows 0:32 before the free kick after the safety
+
 game_id: 2002_13_STL_PHI
 play_id: 1981
 action: set
@@ -278,6 +294,14 @@ from: 3
 to: 4
 reason: wrong quarter, the game clock goes back
 
+game_id: 2007_02_HOU_CAR
+play_id: 1962
+action: set
+column: time
+from: 01:11
+to: 00:39
+reason: wrong game clock, the clock was stopped until the punt at 0:39
+
 game_id: 2007_04_HOU_ATL
 play_id: 978
 action: set
@@ -285,6 +309,86 @@ column: quarter
 from: 1
 to: 2
 reason: wrong quarter, the game clock goes back
+
+game_id: 2007_06_OAK_SD
+play_id: 1171
+action: set
+column: time
+from: 11:09
+to: 10:41
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 1195
+action: set
+column: time
+from: 11:09
+to: 10:00
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 1217
+action: set
+column: time
+from: 11:09
+to: 09:21
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 1241
+action: set
+column: time
+from: 11:09
+to: 08:41
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 1260
+action: set
+column: time
+from: 11:09
+to: 08:05
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 2418
+action: set
+column: time
+from: 05:45
+to: 05:07
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 2440
+action: set
+column: time
+from: 05:45
+to: 04:28
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 3485
+action: set
+column: time
+from: 02:43
+to: 02:37
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 3514
+action: set
+column: time
+from: 02:43
+to: 02:12
+reason: wrong game clock, time of the game book
+
+game_id: 2007_06_OAK_SD
+play_id: 3744
+action: set
+column: time
+from: 00:23
+to: 00:03
+reason: wrong game clock, time of the game book
 
 game_id: 2007_09_CIN_BUF
 play_id: 963
@@ -511,6 +615,14 @@ column: start_time
 from: 12/31/69, 19:00:00
 to: 11/29/09, 20:30:00
 reason: kickoff time missing in the raw data, time of the game book (#572)
+
+game_id: 2009_13_PHI_ATL
+play_id: 1076
+action: set
+column: time
+from: 00:30
+to: 00:01
+reason: wrong game clock, time of the game book
 
 game_id: 2009_14_DET_BAL
 action: set
@@ -1013,6 +1125,11 @@ column: quarter
 from: 2
 to: 1
 reason: wrong quarter, the game clock goes back (#609)
+
+game_id: 2017_11_TEN_PIT
+play_id: 1857
+action: drop_play
+reason: deleted version of play 1914 that kept its play stats (#682)
 
 game_id: 2018_08_IND_OAK
 play_id: 874
