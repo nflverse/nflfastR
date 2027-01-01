@@ -454,7 +454,7 @@ team_name_fn <- function(var) {
   ) {
     return(var)
   }
-  stringi::stri_replace_all_regex(
+  stringi::stri_replace_all_fixed(
     var,
     names(team_name_replacements),
     unname(team_name_replacements),
