@@ -96,7 +96,6 @@ summarize_xyac <- function(passes, preds) {
   n_pass <- length(passes$index)
   each <- function(x) rep(x, each = n_yac)
 
-  index <- each(passes$index)
   yac <- rep_len(-5:70, n_pass * n_yac)
   prob <- preds
   distance_to_goal <- each(passes$distance_to_goal)
@@ -124,10 +123,9 @@ summarize_xyac <- function(passes, preds) {
   prob[is_loss] <- cum_prob[is_loss]
 
   keep <- yac >= max_loss & yac <= max_gain
-  index <- index[keep]
   yac <- yac[keep]
   prob <- prob[keep]
-  pass_row <- each(seq_len(n_pass))[keep]
+  pass_row <- dist$pass[keep]
   per_pass <- function(x) x[pass_row]
 
   # get updated end result for each possibility

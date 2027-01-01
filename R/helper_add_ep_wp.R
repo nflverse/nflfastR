@@ -499,7 +499,7 @@ get_preds_wp <- function(pbp) {
 #get predictions for a set of pbp data
 #for predict stage. See R/helper_add_vegas_wp.R for the model
 get_preds_wp_spread <- function(pbp) {
-  # only the columns the model uses (the scenario data have all columns)
+  # The calculator can pass extra columns.
   cols <- intersect(wp_input_columns, names(pbp))
   wp_vegas_predict(lapply(stats::setNames(nm = cols), function(col) pbp[[col]]))
 }
@@ -1234,7 +1234,7 @@ add_wp_variables <- function(pbp_data) {
   # make df of post-PAT plays
   # the scenario data are lists of columns (modifying them doesn't touch
   # pbp_data)
-  pat_data <- as.list(pbp_data)
+  pat_data <- as.list(pbp_data)[c(wp_input_columns, "elapsed_share")]
   # swap timeouts
   pat_data$posteam_timeouts_remaining <- pbp_data$defteam_timeouts_remaining
   pat_data$defteam_timeouts_remaining <- pbp_data$posteam_timeouts_remaining
@@ -1251,12 +1251,6 @@ add_wp_variables <- function(pbp_data) {
     0,
     default = pbp_data$receive_2h_ko
   )
-  # switch posteam
-  pat_data$posteam <- data.table::fifelse(
-    pbp_data$home_team == pbp_data$posteam,
-    pbp_data$away_team,
-    pbp_data$home_team
-  )
   # the other team's first snap after the kickoff
   pat_data$yardline_100 <- wp_kickoff_start(pbp_data$season)
   pat_data$home <- data.table::fcase(
@@ -1267,12 +1261,9 @@ add_wp_variables <- function(pbp_data) {
   )
   pat_data$posteam_spread <- data.table::fifelse(
     pat_data$home == 1,
-    pat_data$spread_line,
-    -1 * pat_data$spread_line
+    pbp_data$spread_line,
+    -1 * pbp_data$spread_line
   )
-  pat_data$elapsed_share <- (3600 - pat_data$game_seconds_remaining) / 3600
-  pat_data$spread_time <- pat_data$posteam_spread *
-    exp(-4 * pat_data$elapsed_share)
 
   # the PAT data if the team scores 0, 1 or 2 points
   pat_scored <- function(points) {
@@ -1317,14 +1308,10 @@ add_wp_variables <- function(pbp_data) {
   ## now we need to fix WP on kickoffs, which will be the WP of the receiving
   ## team's first snap: 1st and 10 at the typical start after a kickoff in the
   ## kickoff rules of that season (see wp_kickoff_start())
-  kickoff_data <- as.list(pbp_data)
+  kickoff_data <- as.list(pbp_data)[wp_input_columns]
   kickoff_data$yardline_100 <- wp_kickoff_start(kickoff_data$season)
   # Now first down:
   kickoff_data$down <- rep(1, nrow(pbp_data))
-  kickoff_data$down1 <- rep(1, nrow(pbp_data))
-  kickoff_data$down2 <- rep(0, nrow(pbp_data))
-  kickoff_data$down3 <- rep(0, nrow(pbp_data))
-  kickoff_data$down4 <- rep(0, nrow(pbp_data))
   # 10 ydstogo:
   kickoff_data$ydstogo <- rep(10, nrow(pbp_data))
 

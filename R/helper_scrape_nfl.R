@@ -263,23 +263,6 @@ get_pbp_nfl <- function(
 
   patch_set_values(combined, id, late = TRUE)
 
-  # nfl didn't fill in first downs on this game
-  if (id == "2018_01_ATL_PHI") {
-    combined[pass_attempt == 1 & first_down == 1, first_down_pass := 1]
-    combined[rush_attempt == 1 & first_down == 1, first_down_rush := 1]
-    combined[first_down == 1 & down == 3, third_down_converted := 1]
-    combined[first_down == 1 & down == 4, fourth_down_converted := 1]
-    combined[first_down == 0 & down == 3, third_down_failed := 1]
-    combined[
-      first_down == 0 &
-        down == 4 &
-        play_type_nfl != "FIELD_GOAL" &
-        play_type_nfl != "PUNT" &
-        play_type_nfl != "PENALTY",
-      fourth_down_failed := 1
-    ]
-  }
-
   # Copies can have different play IDs. Include the yard line because the
   # two incompletions at 0:17 in 2002_01_IND_JAX were 23 yards apart.
   key <- c("quarter", "time", "play_description", "down", "yardline")

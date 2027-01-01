@@ -44,6 +44,15 @@ test_that("build_nflfastR_pbp() shows warnings of the build steps", {
   )
 })
 
+test_that("build_nflfastR_pbp() returns an empty result if no plays are left", {
+  plays <- get_pbp_nfl("2019_01_GB_CHI", dir = test_dir)
+  local_mocked_bindings(load_game = function(...) plays[0, ])
+  games <- readRDS(test_path("games.rds"))
+  pbp <- build_nflfastR_pbp("2019_01_GB_CHI", games = games)
+  expect_s3_class(pbp, "nflverse_data")
+  expect_identical(dim(pbp), c(0L, 0L))
+})
+
 test_that("build_nflfastR_pbp skips xyac with add_xyac = FALSE", {
   g <- readRDS(file.path(test_dir, "games.rds"))
   pbp <- build_nflfastR_pbp(

@@ -26,8 +26,8 @@
 #'
 #' @return A tibble of player/team stats summarized by season/week.
 #' @seealso [nfl_stats_variables] for a description of all variables.
-#' @seealso <https://nflfastr.com/articles/stats_variables.html> for a searchable
-#' table of the stats variable descriptions.
+#' @seealso The [nflverse data dictionary](https://nflverse.com/dictionary/) for
+#' searchable tables of the stats variable descriptions.
 #' @export
 #'
 #' @examples
@@ -388,9 +388,9 @@ calculate_stats <- function(
 
         # Punts #####################
         # stat ID 2 counts blocked punts that do not count as punt
-        pt_att = stat_id %in% c(29, 31, 32), # 31 probably unnecessary
+        pt_att = stat_id %in% c(29, 31, 32),
         pt_blocked = stat_id == 2,
-        pt_yards = (stat_id %in% c(29, 32)) * yards,
+        pt_yards = (stat_id %in% c(29, 31, 32)) * yards,
         pt_inside_20 = stat_id == 30,
         # the following stats are a bit special as we need opponent team
         # stats to get the counts right. That's what the a_punt_* flags are

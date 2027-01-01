@@ -1,10 +1,7 @@
 #' Compute expected points
 #'
-#' for provided plays. Returns the data with
-#' probabilities of each scoring event and EP added. The following columns
-#' must be present: season, home_team, posteam, roof (coded as 'open',
-#' 'closed', or 'retractable'), half_seconds_remaining, yardline_100,
-#' ydstogo, posteam_timeouts_remaining, defteam_timeouts_remaining
+#' Estimate expected points and the probabilities of each scoring event.
+#' See Details for the required columns.
 #'
 #' @param pbp_data Play-by-play dataset to estimate expected points for.
 #' @details Computes expected points for provided plays. Returns the data with
@@ -134,13 +131,8 @@ drop.cols.ep <- c(
 
 #' Compute win probability
 #'
-#' for provided plays. Returns the data with
-#' probabilities of winning the game. The following columns
-#' must be present: receive_h2_ko (1 if game is in 1st half and possession
-#' team will receive 2nd half kickoff, 0 otherwise),
-#' home_team, posteam, half_seconds_remaining, game_seconds_remaining,
-#' spread_line (how many points home team was favored by), down, ydstogo,
-#' yardline_100, posteam_timeouts_remaining, defteam_timeouts_remaining
+#' Estimate win probabilities with and without the pregame spread.
+#' See Details for the required columns.
 #'
 #' @param pbp_data Play-by-play dataset to estimate win probability for.
 #' @details Computes win probability for provided plays. Returns the data with
