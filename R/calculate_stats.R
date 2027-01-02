@@ -304,7 +304,10 @@ calculate_stats <- function(
         def_interceptions = stat_id %in% 25:26,
         def_interception_yards = (stat_id %in% 25:28) * yards,
         def_pass_defended = stat_id == 85,
-        def_tds = team == def & special != 1 & is_td,
+        # fumble_recovery_tds also counts the fumble recoveries
+        def_tds = team == def &
+          special != 1 &
+          (is_td | stat_id %in% c(56, 58, 60, 62)),
         # stat ID 54 is a fumble out of bounds. It's never counted alone,
         # always in combination with 52 or 53.
         def_fumbles = (team == def) & stat_id %in% 52:53,
